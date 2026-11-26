@@ -345,7 +345,7 @@ export default function Register({
   if (activeAccountEmail) {
     const loginWithEmail = `${loginHref}?email=${encodeURIComponent(activeAccountEmail)}`;
     return (
-      <section className="bg-surface px-5 py-14 sm:py-20">
+      <section className="bg-brand px-5 py-14 sm:py-20">
         <div className="mx-auto w-full max-w-md rounded-3xl border border-line bg-white p-7 sm:p-10">
           <h1 className="font-display text-3xl font-bold text-ink">Nalog je već aktiviran</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
@@ -368,7 +368,7 @@ export default function Register({
 
   if (registeredEmail) {
     return (
-      <section className="bg-surface px-5 py-14 sm:py-20">
+      <section className="bg-brand px-5 py-14 sm:py-20">
         <div className="mx-auto w-full max-w-md rounded-3xl border border-line bg-white p-7 sm:p-10">
           <h1 className="font-display text-3xl font-bold text-ink">Proveri email</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
@@ -412,7 +412,7 @@ export default function Register({
   }
 
   return (
-    <section className="bg-surface px-5 py-14 sm:py-20">
+    <section className="bg-brand px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-xl">
         {/* Stepper progress */}
         <RegisterStepper step={step} t={t} />

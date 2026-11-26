@@ -1,11 +1,10 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import { HomePrograms, HomeSteps, HomePricing, HomeVoices, HomeFaq, HomeOffers, HomeEarnings, HomeDestinations, HomeObjections, StickyApply } from "./components/Home";
-import CtaBand from "./components/CtaBand";
-import Footer from "./components/Footer";
+import SiteHeader from "./site/SiteHeader";
+import SiteFooter from "./site/SiteFooter";
+import HomePage from "./site/HomePage";
+import { SplitReveal } from "./site/motion";
+import { Btn } from "./site/ui";
 import navItems from "./data/navItems";
-import { useSiteMotion } from "./lib/siteMotion";
 // Direktno iz session modula (ne iz zbirnog index-a) da početni paket ne povuče ceo store.
 import {
   getCurrentUser,
@@ -18,13 +17,13 @@ import {
 } from "./data/candidateStore/session";
 
 // Sve osim početne se učitava tek kad zatreba — posetilac ne preuzima admin panel i portal.
-const ProgramsPage = lazy(() => import("./components/ProgramsPage"));
-const Discounts = lazy(() => import("./components/Discounts"));
-const Cooperation = lazy(() => import("./components/Cooperation"));
-const ExperiencesPage = lazy(() => import("./components/ExperiencesPage"));
-const News = lazy(() => import("./components/News"));
-const NewsArticle = lazy(() => import("./components/NewsArticle"));
-const Contact = lazy(() => import("./components/Contact"));
+const ProgramsPage = lazy(() => import("./site/ProgramsPage"));
+const Discounts = lazy(() => import("./site/DiscountsPage"));
+const Cooperation = lazy(() => import("./site/CooperationPage"));
+const ExperiencesPage = lazy(() => import("./site/ExperiencesPage"));
+const News = lazy(() => import("./site/NewsPage"));
+const NewsArticle = lazy(() => import("./site/NewsArticlePage"));
+const Contact = lazy(() => import("./site/ContactPage"));
 const Login = lazy(() => import("./components/Login"));
 const ForgotPassword = lazy(() => import("./components/ForgotPassword"));
 const ResetPassword = lazy(() => import("./components/ResetPassword"));
@@ -37,6 +36,8 @@ const ChatWidget = lazy(() => import("./components/ChatWidget"));
 
 const ADMIN_SESSION_KEY = "aa_admin_session";
 const PORTAL_PATHS = ["/prijava", "/registracija", "/profil", "/nalog", "/admin"];
+// Strane sa formularom (bez velikog uvoda) — ispod plutajućeg zaglavlja treba im razmak.
+const FORM_PAGES = ["/prijava", "/profil", "/nalog", "/admin", "/zaboravljena-lozinka", "/nova-lozinka", "/potvrda-emaila", "/registracija", "/prijava-online"];
 
 const TITLES = {
   "/": "American Adventure — Work & Travel",
@@ -90,26 +91,23 @@ function writeAdminSession(on) {
   }
 }
 
-/** Nepostojeća adresa: jasno šta se desilo i kuda dalje. */
+/** Nepostojeća adresa: jasno šta se desilo i kuda dalje. Sunce je „zašlo" iza horizonta. */
 function NotFound({ onNavigate }) {
   const go = (href) => (e) => onNavigate(e, href);
   return (
-    <section className="bg-brand">
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-24">
-        <p className="font-sign text-lg font-bold text-ink">Greška 404</p>
-        <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.6rem,6.4vw,5.4rem)] font-extrabold leading-[0.92] text-ink">
-          Ova strana ne postoji
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80">
-          Adresa je pogrešno upisana ili je strana premeštena. Kreni sa početne ili pogledaj programe.
-        </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href="/" onClick={go("/")} className="inline-flex h-13 items-center justify-center rounded-full bg-ink px-7 text-base font-semibold text-white hover:bg-neutral-950">
+    <section className="relative isolate overflow-hidden bg-brand">
+      <span className="pointer-events-none absolute -bottom-[34vw] left-1/2 -z-10 h-[60vw] w-[60vw] -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
+      <div className="mx-auto max-w-[1400px] px-5 pb-[22vw] pt-36 sm:px-8 sm:pt-44 lg:px-12">
+        <p className="text-[17px] font-semibold text-ink">Greška 404</p>
+        <SplitReveal as="h1" immediate text="Ova strana ne postoji" className="font-poster mt-4 max-w-[12ch] text-[clamp(3.6rem,11vw,10rem)] font-black leading-[0.82] text-ink" />
+        <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/80">Adresa je pogrešno upisana ili je strana premeštena. Kreni sa početne ili pogledaj programe.</p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Btn variant="ink" size="lg" href="/" onClick={go("/")}>
             Na početnu
-          </a>
-          <a href="/programi" onClick={go("/programi")} className="inline-flex h-13 items-center justify-center rounded-full border-2 border-ink px-7 text-base font-semibold text-ink hover:bg-ink hover:text-brand">
+          </Btn>
+          <Btn variant="line" size="lg" href="/programi" onClick={go("/programi")} className="text-ink">
             Programi
-          </a>
+          </Btn>
         </div>
       </div>
     </section>
@@ -233,9 +231,6 @@ export default function App() {
   // Ruta
   const basePath = activeHref.split("?")[0].split("#")[0];
   const hash = activeHref.includes("#") ? activeHref.split("#")[1] : "";
-  // Animacije javnog sajta (portal i admin ih nemaju: tamo se ref ne kači).
-  const siteRef = useRef(null);
-  useSiteMotion(siteRef, activeHref);
   const params = new URLSearchParams(activeHref.includes("?") ? activeHref.split("?")[1].split("#")[0] : "");
   const programParam = params.get("program") || params.get("p") || "";
   const searchParam = params.get("search") || "";
@@ -331,7 +326,7 @@ export default function App() {
         );
       case "/akcije":
       case "/popusti":
-        return <Discounts onRegister={() => navigateTo("/prijava-online")} onNavigate={handleNavigate} />;
+        return <Discounts onNavigate={handleNavigate} />;
       case "/saradnja":
         return <Cooperation />;
       case "/foto-story":
@@ -370,22 +365,7 @@ export default function App() {
         );
       case "/":
       case "":
-        return (
-          <>
-            <Hero onNavigate={handleNavigate} />
-            <HomeOffers onNavigate={handleNavigate} />
-            <HomeEarnings onNavigate={handleNavigate} />
-            <HomeDestinations onNavigate={handleNavigate} />
-            <HomeObjections />
-            <HomeSteps />
-            <HomePricing onNavigate={handleNavigate} />
-            <HomeVoices onNavigate={handleNavigate} />
-            <HomePrograms onNavigate={handleNavigate} />
-            <HomeFaq onNavigate={handleNavigate} />
-            <CtaBand id="zavrsni-poziv" onNavigate={handleNavigate} />
-            <StickyApply onNavigate={handleNavigate} />
-          </>
-        );
+        return <HomePage onNavigate={handleNavigate} />;
       default:
         return <NotFound onNavigate={handleNavigate} />;
     }
@@ -393,7 +373,7 @@ export default function App() {
 
   return (
     <>
-      <Header
+      <SiteHeader
         navItems={navItems}
         activeHref={activeHref}
         onSearch={(query) => navigateTo(searchTarget(query))}
@@ -406,13 +386,13 @@ export default function App() {
         logoHref="/"
       />
 
-      {/* Koliko je strane pročitano (animira useSiteMotion) */}
-      <div id="read-progress" aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-brand motion-reduce:hidden" />
-      <main ref={siteRef} data-site>
+      <main className="site">
+        {/* Zaglavlje pluta iznad sadržaja; strane bez sopstvenog uvoda dobijaju razmak. */}
+        {FORM_PAGES.includes(basePath) && <div className="h-24 bg-brand sm:h-28" aria-hidden="true" />}
         <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <SiteFooter onNavigate={handleNavigate} />
 
       <Suspense fallback={null}>
         <ChatWidget />

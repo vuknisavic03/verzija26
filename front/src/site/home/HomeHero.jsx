@@ -1,0 +1,231 @@
+// HomeHero.jsx — žuto nebo, ogroman natpis i Amerika u krugu sunca.
+// Dok skroluješ, krug se širi preko celog ekrana i uvodi te u video; na kraju izađu brojke.
+// Uz smanjen pokret: isti sadržaj, bez scene (krug miruje, brojke ispod).
+import { useRef } from "react";
+import { useTranslation } from "../../i18n/LanguageContext";
+import { CountUp, Marquee, SplitReveal, useReducedMotion, useScrollProgress } from "../motion";
+import { APPLY, Btn, CheckMark, cx } from "../ui";
+
+const PROMISES = ["Prijava je besplatna", "Novac nazad ako viza ne bude odobrena", "Plaćanje na rate"];
+const BOARD = [
+  { value: "8.123", label: "učesnika do sada" },
+  { value: "83", label: "grada u Americi" },
+  { value: "45", label: "američkih država" },
+];
+const PLACES = ["Ocean City", "Honolulu", "Cape Cod", "Wisconsin Dells", "Block Island", "Old Orchard Beach"];
+
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const smooth = (a, b, x) => {
+  const k = clamp01((x - a) / (b - a));
+  return k * k * (3 - 2 * k);
+};
+const lerp = (a, b, k) => a + (b - a) * k;
+
+function Video({ poster }) {
+  return (
+    <>
+      <video
+        className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+        poster={poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
+      <img src={poster} alt="" className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block" />
+    </>
+  );
+}
+
+/** Kružni natpis oko sunca (dekoracija). */
+function Ring({ className = "" }) {
+  return (
+    <svg viewBox="0 0 200 200" className={cx("animate-[spin-slow_38s_linear_infinite]", className)} aria-hidden="true">
+      <defs>
+        <path id="hero-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
+      </defs>
+      <text className="font-poster" fontSize="13" fontWeight="800" letterSpacing="2.2" fill="currentColor">
+        <textPath href="#hero-ring">Prijave za leto 2027. su otvorene ✺ Prijave za leto 2027. su otvorene ✺</textPath>
+      </text>
+    </svg>
+  );
+}
+
+export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg" }) {
+  const { t } = useTranslation();
+  const reduced = useReducedMotion();
+  const go = (href) => (e) => onNavigate(e, href);
+
+  const scene = useRef(null);
+  const lens = useRef(null);
+  const shade = useRef(null);
+  const copy = useRef(null);
+  const ring = useRef(null);
+  const stats = useRef(null);
+  const anchorM = useRef(null);
+  const anchorD = useRef(null);
+
+  useScrollProgress(
+    scene,
+    (p) => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const desktop = vw >= 1024;
+      // Početni krug upisan je u prazno polje rasporeda (offset* ne zavisi od transform-a).
+      const a = desktop ? anchorD.current : anchorM.current;
+      const aw = a?.offsetWidth || vw * 0.4;
+      const ah = a?.offsetHeight || vh * 0.4;
+      const pad = desktop ? 52 : ah < 260 ? 22 : 34;
+      const r0 = Math.max(desktop ? 120 : 40, Math.min(aw, ah) / 2 - pad);
+      const cx0 = a ? a.offsetLeft + aw / 2 : vw * 0.75;
+      const cy0 = a ? a.offsetTop + ah / 2 : vh * 0.6;
+      const g = smooth(0.04, 0.72, p);
+      const r = lerp(r0, Math.hypot(vw, vh) * 0.62, g);
+      const x = lerp(cx0, vw / 2, g);
+      const y = lerp(cy0, vh / 2, g);
+      if (lens.current) lens.current.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+      if (ring.current) {
+        const size = r0 * 2 + pad * 2;
+        ring.current.style.width = `${size}px`;
+        ring.current.style.height = `${size}px`;
+        ring.current.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, 0) scale(${r / r0})`;
+        ring.current.style.opacity = String(1 - smooth(0.02, 0.22, p));
+      }
+      const out = smooth(0.02, 0.34, p);
+      if (copy.current) {
+        copy.current.style.opacity = String(1 - out);
+        copy.current.style.transform = `translate3d(0, ${-out * 90}px, 0)`;
+        copy.current.style.pointerEvents = out > 0.5 ? "none" : "";
+      }
+      if (shade.current) shade.current.style.opacity = String(smooth(0.4, 0.8, p));
+      const s = smooth(0.66, 0.9, p);
+      if (stats.current) {
+        stats.current.style.opacity = String(s);
+        stats.current.style.transform = `translate3d(0, ${(1 - s) * 40}px, 0)`;
+        stats.current.style.pointerEvents = s > 0.5 ? "" : "none";
+      }
+    },
+    { mode: "pin", enabled: !reduced }
+  );
+
+  const title = t("hero.title");
+
+  const headline = (
+    <div ref={copy} className={cx("relative z-10 flex flex-col justify-between pb-6 pt-24 sm:pb-12 sm:pt-32 lg:pt-36", reduced ? "gap-10" : "h-full gap-6")}>
+      {/* Prazna polja u koja se upisuje početni krug (telefon: između naslova i akcija; desktop: desno). */}
+      <div ref={anchorD} className="pointer-events-none absolute right-[3%] top-[18%] hidden h-[74%] w-[40%] lg:block" aria-hidden="true" />
+      <div className="px-5 sm:px-8 lg:px-12">
+        <SplitReveal
+          as="h1"
+          immediate
+          text={title}
+          className="font-poster max-w-[11ch] text-[clamp(3.6rem,12.4vw,6rem)] font-black leading-[0.8] tracking-[-0.015em] text-ink sm:text-[clamp(4rem,10vw,7rem)] lg:max-w-[12ch] lg:text-[clamp(5rem,8.4vw,9.4rem)]"
+        />
+      </div>
+      <div ref={anchorM} className="pointer-events-none min-h-0 flex-1 lg:hidden" aria-hidden="true" />
+      <div className={cx("flex flex-col gap-5 px-5 sm:gap-6 sm:px-8 lg:px-12", !reduced && "lg:max-w-[58%]")}>
+        <p className="max-w-[34rem] text-[16px] leading-relaxed text-ink/80 sm:text-lg">{t("hero.subtitle")}</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Btn size="lg" variant="ink" href={APPLY} onClick={go(APPLY)}>
+            {t("hero.ctaApply")}
+          </Btn>
+          <Btn size="lg" variant="line" href="#zarada" className="text-ink max-lg:[@media(max-height:760px)]:hidden">
+            Izračunaj zaradu
+          </Btn>
+        </div>
+        <ul className="hidden flex-wrap gap-x-6 gap-y-2 sm:flex">
+          {PROMISES.map((x) => (
+            <li key={x} className="flex items-center gap-2 text-[15px] font-medium text-ink">
+              <CheckMark className="h-4 w-4" />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+
+  const statList = (light) => (
+    <dl className="grid grid-cols-3 gap-4 sm:gap-10">
+      {BOARD.map((b) => (
+        <div key={b.label} className={cx("border-t-[3px] pt-4", light ? "border-brand" : "border-ink")}>
+          <dd className={cx("font-poster text-[clamp(2.8rem,8vw,7.5rem)] font-black leading-[0.85]", light ? "text-brand" : "text-ink")}>
+            <CountUp value={b.value} />
+          </dd>
+          <dt className={cx("mt-2 text-[13px] leading-snug sm:text-base", light ? "text-white/85" : "text-ink/75")}>{b.label}</dt>
+        </div>
+      ))}
+    </dl>
+  );
+
+  if (reduced) {
+    return (
+      <>
+        <section className="site relative overflow-hidden bg-brand">
+          <div className="relative grid lg:grid-cols-12">
+            <div className="lg:col-span-7">{headline}</div>
+            <div className="relative px-5 pb-14 pt-4 sm:px-8 lg:col-span-5 lg:flex lg:items-center lg:pt-28">
+              <div className="relative mx-auto aspect-square w-full max-w-[30rem] overflow-hidden rounded-full">
+                <Video poster={poster} />
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="site bg-ink py-14 text-white">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">{statList(true)}</div>
+        </section>
+        <PlacesBand />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <section ref={scene} className="site relative h-[230svh] bg-brand" aria-label={title}>
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          {/* Amerika u krugu sunca */}
+          <div ref={lens} className="absolute inset-0 bg-ink will-change-[clip-path]" style={{ clipPath: "circle(0px at 76% 60%)" }}>
+            <Video poster={poster} />
+            <div ref={shade} className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/25 opacity-0" aria-hidden="true" />
+          </div>
+          <div ref={ring} className="pointer-events-none absolute left-0 top-0 text-ink will-change-transform" aria-hidden="true">
+            <Ring className="h-full w-full" />
+          </div>
+
+          {headline}
+
+          {/* Brojke na kraju scene */}
+          <div ref={stats} className="absolute inset-x-0 bottom-0 z-20 pb-10 text-white opacity-0 sm:pb-14">
+            <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+              <p className="font-poster mb-6 max-w-[16ch] text-[clamp(2.2rem,5vw,4.6rem)] font-extrabold leading-[0.88]">Posao, plata i putovanje. Do sada:</p>
+              {statList(true)}
+            </div>
+          </div>
+        </div>
+      </section>
+      <PlacesBand />
+    </>
+  );
+}
+
+/** Traka sa mestima: ime, sunce, ime… */
+function PlacesBand() {
+  return (
+    <div className="site relative z-10 overflow-hidden bg-ink py-5 text-white sm:py-7">
+      <Marquee speed={42}>
+        {PLACES.map((p) => (
+          <span key={p} className="flex items-center">
+            <span className="font-poster whitespace-nowrap px-6 text-[clamp(2rem,4.6vw,4rem)] font-extrabold leading-none sm:px-10">{p}</span>
+            <span className="h-4 w-4 rounded-full bg-brand sm:h-6 sm:w-6" />
+          </span>
+        ))}
+      </Marquee>
+    </div>
+  );
+}

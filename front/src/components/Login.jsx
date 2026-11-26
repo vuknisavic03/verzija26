@@ -81,7 +81,7 @@ export default function Login({
   };
 
   return (
-    <section className="bg-surface px-5 py-14 sm:py-20">
+    <section className="bg-brand px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-md">
         <div className="rounded-3xl border border-line bg-white p-7 sm:p-10">
           <h1 className="font-display text-3xl font-bold text-ink">{t("login.title")}</h1>
