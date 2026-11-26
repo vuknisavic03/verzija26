@@ -105,6 +105,37 @@
   --shadow-2xl: 0 32px 72px -16px rgb(35 31 32 / 0.28);
 
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-kenburns: kenburns 18s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-fly: fly 2.6s cubic-bezier(0.5, 0, 0.3, 1) 0.4s both;
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes fly {
+    from {
+      opacity: 0;
+      transform: translateX(-120px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -266,5 +297,68 @@ body[data-menu="open"] .chat-fab {
   }
   select:not([multiple]):not([size]):disabled {
     opacity: 0.6;
+  }
+}
+
+/* ---------- Animacije javnog sajta (lib/siteMotion.js) ----------
+   Elementi su skriveni tek kad JS uključi animacije (klasa motion-ready),
+   pa bez JS-a i uz smanjen pokret sve ostaje odmah vidljivo. */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready [data-reveal="title"] {
+  transform: translate3d(0, 36px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease-out;
+}
+.motion-ready [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+.motion-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Hover: kartice i slike blago reaguju. */
+main[data-site] :is(article, [class*="grid"] > a) {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  main[data-site] :is(article, [class*="grid"] > a):hover {
+    transform: translateY(-4px);
+  }
+  main[data-site] a:hover img {
+    transform: scale(1.04);
+  }
+}
+main[data-site] a img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Dugmad: kratak „pritisak" na klik. */
+main[data-site] :is(button, a[class*="rounded-full"]):active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  main[data-site] :is(article, [class*="grid"] > a):hover,
+  main[data-site] a:hover img {
+    transform: none;
   }
 }

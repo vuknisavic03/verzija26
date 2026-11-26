@@ -15,9 +15,9 @@ export default function Hero({ applyHref = "/prijava-online?program=work-and-tra
   const go = (href) => (e) => onNavigate(e, href);
 
   return (
-    <section className="relative isolate -mt-16 overflow-hidden bg-ink lg:-mt-[72px]">
+    <section data-hero className="relative isolate -mt-16 overflow-hidden bg-ink lg:-mt-[72px]">
       <video
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full animate-kenburns object-cover motion-reduce:hidden"
         poster={poster}
         autoPlay
         muted
@@ -42,15 +42,15 @@ export default function Hero({ applyHref = "/prijava-online?program=work-and-tra
           <p className="font-sign flex max-w-md items-center gap-3 text-lg font-bold text-white">
             <span>Beograd</span>
             <span className="perforation flex-1 text-white/45" aria-hidden="true" />
-            <PlaneIcon className="h-5 w-5 text-brand" />
+            <PlaneIcon className="h-5 w-5 animate-fly text-brand" />
             <span className="perforation flex-1 text-white/45" aria-hidden="true" />
             <span>Amerika</span>
           </p>
 
-          <h1 className="font-display mt-7 text-[clamp(2.9rem,6.6vw,6rem)] font-extrabold leading-[0.9] text-white">{t("hero.title")}</h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t("hero.subtitle")}</p>
+          <h1 style={{ animationDelay: "120ms" }} className="font-display mt-7 animate-rise text-[clamp(2.9rem,6.6vw,6rem)] font-extrabold leading-[0.9] text-white">{t("hero.title")}</h1>
+          <p style={{ animationDelay: "260ms" }} className="mt-7 max-w-xl animate-rise text-lg leading-relaxed text-white/85 sm:text-xl">{t("hero.subtitle")}</p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div style={{ animationDelay: "400ms" }} className="mt-9 flex animate-rise flex-col gap-3 sm:flex-row">
             <Button size="lg" href={applyHref} onClick={go(applyHref)}>
               {t("hero.ctaApply")}
             </Button>
@@ -62,7 +62,7 @@ export default function Hero({ applyHref = "/prijava-online?program=work-and-tra
             </a>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          <ul style={{ animationDelay: "540ms" }} className="mt-8 flex animate-rise flex-wrap gap-x-6 gap-y-2">
             {PROMISES.map((x) => (
               <li key={x} className="flex items-center gap-2 text-[15px] font-medium text-white">
                 <CheckIcon className="h-4 w-4 text-brand" strokeWidth={3} />
@@ -72,7 +72,7 @@ export default function Hero({ applyHref = "/prijava-online?program=work-and-tra
           </ul>
         </div>
 
-        <div className="lg:col-span-5 lg:pl-4">
+        <div style={{ animationDelay: "500ms" }} className="animate-rise lg:col-span-5 lg:pl-4">
           <BoardingPass onNavigate={onNavigate} />
         </div>
       </div>
@@ -82,7 +82,9 @@ export default function Hero({ applyHref = "/prijava-online?program=work-and-tra
         <dl className="mx-auto grid w-full max-w-7xl grid-cols-3 px-5 sm:px-8">
           {BOARD.map((b) => (
             <div key={b.label} className="border-l border-white/15 py-5 pl-4 first:border-l-0 first:pl-0 sm:py-6 sm:pl-8">
-              <dd className="font-sign text-4xl font-extrabold leading-none text-brand sm:text-6xl">{b.value}</dd>
+              <dd data-count={b.value} className="font-sign text-4xl font-extrabold tabular-nums leading-none text-brand sm:text-6xl">
+                {b.value}
+              </dd>
               <dt className="mt-1.5 text-[13px] leading-snug text-white/80 sm:text-[15px]">{b.label}</dt>
             </div>
           ))}

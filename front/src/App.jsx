@@ -5,6 +5,7 @@ import { HomePrograms, HomeSteps, HomePricing, HomeVoices, HomeFaq, HomeOffers, 
 import CtaBand from "./components/CtaBand";
 import Footer from "./components/Footer";
 import navItems from "./data/navItems";
+import { useSiteMotion } from "./lib/siteMotion";
 // Direktno iz session modula (ne iz zbirnog index-a) da početni paket ne povuče ceo store.
 import {
   getCurrentUser,
@@ -232,6 +233,9 @@ export default function App() {
   // Ruta
   const basePath = activeHref.split("?")[0].split("#")[0];
   const hash = activeHref.includes("#") ? activeHref.split("#")[1] : "";
+  // Animacije javnog sajta (portal i admin ih nemaju: tamo se ref ne kači).
+  const siteRef = useRef(null);
+  useSiteMotion(siteRef, activeHref);
   const params = new URLSearchParams(activeHref.includes("?") ? activeHref.split("?")[1].split("#")[0] : "");
   const programParam = params.get("program") || params.get("p") || "";
   const searchParam = params.get("search") || "";
@@ -402,7 +406,9 @@ export default function App() {
         logoHref="/"
       />
 
-      <main>
+      {/* Koliko je strane pročitano (animira useSiteMotion) */}
+      <div id="read-progress" aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-brand motion-reduce:hidden" />
+      <main ref={siteRef} data-site>
         <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
       </main>
 
