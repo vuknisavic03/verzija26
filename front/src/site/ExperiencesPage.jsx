@@ -5,7 +5,7 @@ import { useTranslation } from "../i18n/LanguageContext";
 import experiencesData from "../data/experiencesPage";
 import ClosingCta from "./ClosingCta";
 import { Fold, PageIntro, Btn, Title, Wrap, cx } from "./ui";
-import { Reveal } from "./motion";
+import { Drop, Reveal } from "./motion";
 
 const RATING_TONE = {
   Pozitivno: "bg-emerald-100 text-emerald-800",
@@ -16,7 +16,7 @@ const RATING_TONE = {
 function Rating({ label, value }) {
   if (!value) return null;
   return (
-    <span className={cx("inline-flex items-center rounded-full px-3 py-1 text-[12.5px] font-semibold", RATING_TONE[value] || RATING_TONE.Neutralno)}>
+    <span className={cx("inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold", RATING_TONE[value] || RATING_TONE.Neutralno)}>
       {label}: {value.toLowerCase()}
     </span>
   );
@@ -39,7 +39,7 @@ function Story({ item, index, tr }) {
   const muted = dark ? "text-white/60" : "text-ink/60";
 
   return (
-    <figure className={cx("mb-4 flex break-inside-avoid flex-col rounded-[2rem] p-7 sm:p-8", TONES[tone])}>
+    <Drop as="figure" delay={(index % 3) * 90} rotate={index % 2 ? 3 : -3} className={cx("mb-4 flex break-inside-avoid flex-col rounded-[2rem] p-7 sm:p-8", TONES[tone])}>
       <span className={cx("font-poster block h-10 text-[5rem] font-black leading-[0.9]", tone === "sun" ? "text-ink" : "text-brand")} aria-hidden="true">
         “
       </span>
@@ -82,7 +82,7 @@ function Story({ item, index, tr }) {
           </Fold>
         </div>
       )}
-    </figure>
+    </Drop>
   );
 }
 
@@ -191,10 +191,10 @@ export function UsaHighlights({ onNavigate = () => {} }) {
             <ul key="facts" className="mt-14 grid gap-x-12 gap-y-2 md:grid-cols-2">
               {USA_FACTS.map((fact, i) => (
                 <Reveal as="li" key={fact.id} delay={(i % 2) * 80} className="border-t border-white/12 py-7">
-                  <p className="text-[13px] font-semibold text-brand">{fact.tag}</p>
+                  <p className="text-[14px] font-semibold text-brand">{fact.tag}</p>
                   <h3 className="font-poster mt-2 text-[2.3rem] font-extrabold leading-[0.95]">{fact.title}</h3>
                   <p className="mt-3 text-[16px] leading-relaxed text-white/85">{fact.summary}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-white/55">{fact.text}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-white/65">{fact.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -204,16 +204,16 @@ export function UsaHighlights({ onNavigate = () => {} }) {
                 <Reveal as="li" key={state.id} delay={(i % 4) * 70} className="group flex flex-col rounded-[1.75rem] bg-white/[0.06] p-6 transition-colors duration-300 hover:bg-white/[0.1]">
                   <div className="flex items-start justify-between gap-3">
                     <span className="font-poster text-[4.2rem] font-black leading-[0.8] text-brand">{state.abbr}</span>
-                    <span className="pt-1 text-right text-[13px] text-white/50">{state.type}</span>
+                    <span className="pt-1 text-right text-[14px] text-white/60">{state.type}</span>
                   </div>
                   <h3 className="mt-5 text-[17px] font-semibold">{state.name}</h3>
                   <dl className="mt-3 space-y-1.5 text-[14px]">
                     <div className="flex gap-2">
-                      <dt className="shrink-0 text-white/45">Gradovi</dt>
+                      <dt className="shrink-0 text-white/60">Gradovi</dt>
                       <dd className="text-white/85">{state.cities}</dd>
                     </div>
                     <div className="flex gap-2">
-                      <dt className="shrink-0 text-white/45">Okvirno</dt>
+                      <dt className="shrink-0 text-white/60">Okvirno</dt>
                       <dd className="font-semibold tabular-nums">{state.wageRange}</dd>
                     </div>
                   </dl>

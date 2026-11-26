@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Reveal } from "../motion";
 import { Fold, PlusSun, Title, Wrap, cx } from "../ui";
+import { DriftingClouds } from "../decor";
 
 const OBJECTIONS = [
   { q: "Nemam novca unapred", a: "Program se plaća na rate. Uz „Platiš kad zaradiš“ veći deo plaćaš po povratku, a uz opciju „20% do vize“ ostatak tek kad dobiješ vizu." },
@@ -19,6 +20,15 @@ export default function Objections() {
 
   return (
     <section className="site relative isolate overflow-hidden bg-brand py-24 text-ink sm:py-32">
+      <DriftingClouds
+        className="-z-10 text-white/80"
+        items={[
+          [6, 260, 80, 0],
+          [36, 180, 95, 40],
+          [62, 340, 120, 75],
+          [84, 220, 88, 20],
+        ]}
+      />
       <Wrap>
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <Title text="Šta te koči?" size="xxl" className="lg:col-span-8" />
@@ -42,7 +52,7 @@ export default function Objections() {
                   onMouseEnter={() => setActive(i)}
                   className={cx(
                     "group flex w-full items-center gap-5 border-b-2 border-ink/15 py-5 text-left transition-colors duration-300",
-                    active === i ? "text-ink" : "text-ink/45 hover:text-ink/80"
+                    active === i ? "text-ink" : "text-ink/60 hover:text-ink/85"
                   )}
                 >
                   <span className={cx("h-4 w-4 shrink-0 rounded-full bg-ink transition-transform duration-500", active === i ? "scale-100" : "scale-0")} aria-hidden="true" />

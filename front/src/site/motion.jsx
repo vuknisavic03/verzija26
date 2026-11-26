@@ -101,6 +101,17 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, chil
   );
 }
 
+/** Kao Reveal, ali element „padne" na mesto uz blagu rotaciju (--rot). */
+export function Drop({ as: Tag = "div", delay = 0, rotate = -3, className = "", style, children, ...props }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "0px 0px -6% 0px" });
+  return (
+    <Tag ref={ref} data-in={inView} className={`rv-drop ${className}`} style={{ "--d": `${delay}ms`, "--rot": `${rotate}deg`, ...style }} {...props}>
+      {children}
+    </Tag>
+  );
+}
+
 /**
  * Naslov čije reči izlaze iz proreza. Prima običan string (ili niz stringova = redovi).
  * Ostaje čitljiv čitačima ekrana (aria-label na omotaču, reči su aria-hidden).
@@ -138,9 +149,10 @@ export function SplitReveal({ as: Tag = "h2", text, className = "", delay = 0, i
 }
 
 /** Brojač koji odbrojava do vrednosti kad uđe u ekran (format „8.123"). */
-export function CountUp({ value, duration = 1600, className = "" }) {
+export function CountUp({ value, duration = 1600, className = "", active, prefix = "", suffix = "" }) {
   const ref = useRef(null);
-  const inView = useInView(ref);
+  const seen = useInView(ref);
+  const inView = active === undefined ? seen : active;
   const target = Number(String(value).replace(/\D/g, "")) || 0;
   const [n, setN] = useState(() => (prefersReducedMotion() ? target : 0));
   useEffect(() => {
@@ -161,7 +173,9 @@ export function CountUp({ value, duration = 1600, className = "" }) {
   }, [inView, target, duration]);
   return (
     <span ref={ref} className={className}>
+      {prefix}
       {n.toLocaleString("de-DE")}
+      {suffix}
     </span>
   );
 }
@@ -193,20 +207,115 @@ export function useTween(value, duration = 520) {
   return shown;
 }
 
-/** Beskrajna traka: sadržaj se ponavlja dva puta, pa se pomera za pola. */
-export function Marquee({ children, speed = 38, className = "", reverse = false }) {
+/**
+ * Beskrajna traka: sadržaj se ponavlja dva puta, pa se pomera za pola.
+ * Reaguje na skrol: kad skroluješ brže, traka ubrza i nagne se; skrol nagore je vraća unazad.
+ */
+export function Marquee({ children, speed = 38, className = "", reverse = false, react = true }) {
   const items = Children.toArray(children);
+  const wrap = useRef(null);
+  const track = useRef(null);
   const copy = (key) =>
     items.map((child, i) => (isValidElement(child) ? cloneElement(child, { key: `${key}-${i}` }) : <span key={`${key}-${i}`}>{child}</span>));
+
+  useEffect(() => {
+    if (!react || prefersReducedMotion() || !track.current || !wrap.current) return;
+    let raf = 0;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let vel = 0;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) {
+        lastY = window.scrollY;
+        lastT = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    });
+    io.observe(wrap.current);
+    const tick = (t) => {
+      raf = 0;
+      const y = window.scrollY;
+      const dt = Math.max(1, t - lastT);
+      const v = (y - lastY) / dt; // px/ms
+      lastY = y;
+      lastT = t;
+      vel += (v - vel) * 0.12;
+      const anim = track.current?.getAnimations?.()[0];
+      if (anim) anim.playbackRate = Math.max(-3, Math.min(5, 1 + vel * 2.2));
+      if (wrap.current) wrap.current.style.transform = `skewX(${Math.max(-10, Math.min(10, -vel * 5))}deg)`;
+      if (visible || Math.abs(vel) > 0.001) raf = requestAnimationFrame(tick);
+    };
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [react]);
+
   return (
     <div className={`marquee overflow-hidden ${className}`} aria-hidden="true">
-      <div
-        className="marquee-track flex w-max items-center"
-        style={{ "--marquee-speed": `${speed}s`, animationDirection: reverse ? "reverse" : "normal" }}
-      >
-        <div className="flex shrink-0 items-center">{copy("a")}</div>
-        <div className="flex shrink-0 items-center">{copy("b")}</div>
+      <div ref={wrap} className="will-change-transform">
+        <div
+          ref={track}
+          className="marquee-track flex w-max items-center"
+          style={{ "--marquee-speed": `${speed}s`, animationDirection: reverse ? "reverse" : "normal" }}
+        >
+          <div className="flex shrink-0 items-center">{copy("a")}</div>
+          <div className="flex shrink-0 items-center">{copy("b")}</div>
+        </div>
       </div>
     </div>
   );
+}
+
+const finePointer = () => typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+
+/** Magnet: element se blago pomera ka mišu dok je kursor iznad njega (samo miš, bez smanjenog pokreta). */
+export function useMagnetic(ref, strength = 0.28) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !finePointer() || prefersReducedMotion()) return;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - (r.left + r.width / 2);
+      const y = e.clientY - (r.top + r.height / 2);
+      el.style.translate = `${x * strength}px ${y * strength * 1.2}px`;
+    };
+    const leave = () => {
+      el.style.translate = "0px 0px";
+    };
+    el.style.transition = "translate .45s cubic-bezier(.16,1,.3,1), color .3s, box-shadow .3s, transform .3s";
+    el.addEventListener("mousemove", move);
+    el.addEventListener("mouseleave", leave);
+    return () => {
+      el.removeEventListener("mousemove", move);
+      el.removeEventListener("mouseleave", leave);
+    };
+  }, [ref, strength]);
+}
+
+/** Nagib u 3D prema mišu (kartice, stubovi cena). */
+export function useTilt(ref, max = 7) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !finePointer() || prefersReducedMotion()) return;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(1000px) rotateY(${x * max}deg) rotateX(${-y * max}deg)`;
+      el.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
+      el.style.setProperty("--my", `${(y + 0.5) * 100}%`);
+    };
+    const leave = () => {
+      el.style.transform = "";
+    };
+    el.addEventListener("mousemove", move);
+    el.addEventListener("mouseleave", leave);
+    return () => {
+      el.removeEventListener("mousemove", move);
+      el.removeEventListener("mouseleave", leave);
+    };
+  }, [ref, max]);
 }

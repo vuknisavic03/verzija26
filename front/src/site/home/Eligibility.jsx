@@ -1,8 +1,9 @@
 // Eligibility.jsx — provera uslova kao kviz: jedno pitanje na ekranu, veliki odgovori.
 // Ista logika kao ranije: prvo „Ne" odmah daje ishod; tri „Da" znače da ispunjavaš uslove.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { APPLY, Btn, CheckMark, Title, Wrap, cx } from "../ui";
 import { Reveal } from "../motion";
+import { Confetti } from "../decor";
 
 const ELIG_Q = [
   { id: "student", q: "Redovan si student?", hint: "Fakultet, viša škola, master ili doktorske studije" },
@@ -19,6 +20,10 @@ export default function Eligibility({ onNavigate }) {
   const failed = ELIG_Q.find((x) => a[x.id] === false);
   const ok = answered === ELIG_Q.length && !failed;
   const done = ok || Boolean(failed);
+  const [cheer, setCheer] = useState(0);
+  useEffect(() => {
+    if (ok) setCheer((n) => n + 1);
+  }, [ok]);
 
   const answer = (id, v) => {
     const next = { ...a, [id]: v };
@@ -73,7 +78,7 @@ export default function Eligibility({ onNavigate }) {
                           "flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold transition-all duration-300 disabled:cursor-default",
                           v === true && (ok ? "bg-ink text-brand" : "bg-brand text-ink"),
                           v === false && "bg-white text-ink",
-                          v === undefined && (current ? "bg-white/15 text-white ring-2 ring-white/60" : "bg-white/[0.06] text-white/45")
+                          v === undefined && (current ? "bg-white/15 text-white ring-2 ring-white/60" : "bg-white/[0.06] text-white/60")
                         )}
                       >
                         {i + 1}
@@ -85,10 +90,11 @@ export default function Eligibility({ onNavigate }) {
                 })}
               </ol>
 
+              <Confetti fire={cheer} />
               <div className={cx("relative mt-10 min-h-[19rem] sm:min-h-[21rem]", ok && "text-ink")} aria-live="polite">
                 {!done ? (
                   <div key={ELIG_Q[step].id} className="animate-[quiz-in_.6s_cubic-bezier(0.16,1,0.3,1)_both]">
-                    <p className="text-[15px] font-medium text-white/50">
+                    <p className="text-[15px] font-medium text-white/60">
                       Pitanje {step + 1} od {ELIG_Q.length}
                     </p>
                     <p className="font-poster mt-3 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.9]">{ELIG_Q[step].q}</p>

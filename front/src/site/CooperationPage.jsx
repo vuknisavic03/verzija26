@@ -117,7 +117,7 @@ export default function CooperationPage({
       <section id="kompanije-usa" className={section}>
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <Title text="Poslodavci iz SAD" size="xl" className="text-ink" />
+            <Title text="Poslodavci iz SAD" size="lg" className="text-ink" />
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
               Da li ste američki poslodavac, hotelski lanac, akva park ili nacionalni park u potrazi za pouzdanom i marljivom sezonskom radnom snagom?
             </p>
@@ -151,7 +151,7 @@ export default function CooperationPage({
       <section id="brand-ambasadori" className={cx(section, "bg-brand text-ink")}>
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <Title text={tx("coop.ambTitle", "Postani Brand Ambasador")} size="xl" />
+            <Title text={tx("coop.ambTitle", "Postani Brand Ambasador")} size="lg" />
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
               {tx(
                 "coop.ambBody",
@@ -180,7 +180,7 @@ export default function CooperationPage({
       <section id="fransiza" className={cx(section, "bg-ink text-white")}>
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <Title text="Otvori American Adventure kancelariju" size="xl" />
+            <Title text="Otvori American Adventure kancelariju" size="lg" />
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
               Širimo mrežu i tražimo partnere za otvaranje novih centara u univerzitetskim gradovima Srbije (Novi Sad, Niš, Kragujevac, Subotica) i u regionu (Banja Luka, Podgorica, Skoplje, Sarajevo).
             </p>
@@ -203,7 +203,7 @@ export default function CooperationPage({
       <section id="univerziteti" className={section}>
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <Title text={tx("coop.uniTitle", "Saradnja sa univerzitetima")} size="xl" className="text-ink" />
+            <Title text={tx("coop.uniTitle", "Saradnja sa univerzitetima")} size="lg" className="text-ink" />
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
               {tx(
                 "coop.uniBody",

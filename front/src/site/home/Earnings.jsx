@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useTween } from "../motion";
 import { APPLY, Btn, Title, Wrap, cx } from "../ui";
+import { Sunburst } from "../decor";
 
 const CALC_PACKAGES = {
   full: { label: "Full", price: 2275, rate: 14, hours: 40, living: 200 },
@@ -122,12 +123,13 @@ export default function Earnings({ onNavigate }) {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <p className="text-[17px] text-white/65">Ostaje ti</p>
+            <div className="relative isolate lg:col-span-7">
+              <Sunburst className="absolute -left-24 -top-36 -z-10 h-[30rem] w-[30rem] text-brand/[0.07] sm:-left-10" />
+              <p className="text-[17px] text-white/70">Ostaje ti</p>
               <p
                 className={cx(
-                  "font-poster mt-5 text-[clamp(5.5rem,17vw,14rem)] font-black leading-[0.8] tracking-[-0.02em] tabular-nums",
-                  r.left < 0 ? "text-white/45" : "text-brand"
+                  "font-poster mt-6 text-[clamp(5.5rem,17vw,14rem)] font-black leading-[0.9] tracking-[-0.02em] tabular-nums",
+                  r.left < 0 ? "text-white/60" : "text-brand"
                 )}
                 aria-live="polite"
               >
@@ -163,7 +165,7 @@ export default function Earnings({ onNavigate }) {
                 </div>
               </dl>
 
-              <p className="mt-6 max-w-xl text-[13px] leading-relaxed text-white/45">
+              <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-white/60">
                 Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}
                 {pkg === "lifeguard" ? ", a uključena je i obuka od $150" : ""}. Broj sati nije garantovan, poslodavac navodi prosek.
               </p>

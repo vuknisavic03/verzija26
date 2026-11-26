@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useReducedMotion, useScrollProgress } from "./motion";
 import { APPLY, Btn, Title, Wrap } from "./ui";
+import { FlyBy } from "./decor";
 
 export default function ClosingCta({
   title = "Prijave za leto 2027. su otvorene",
@@ -28,6 +29,16 @@ export default function ClosingCta({
   return (
     <section id={id} className="site scroll-mt-24 bg-white px-2 pb-2 pt-2 sm:px-4 sm:pb-4">
       <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink pt-20 text-white sm:rounded-[3.5rem] sm:pt-28">
+        <FlyBy
+          path="M -60 250 C 200 120, 420 260, 640 150 S 900 40, 1080 70"
+          viewBox="0 0 1000 500"
+          duration={7}
+          once={false}
+          size={30}
+          className="inset-0 -z-10 h-full w-full"
+          planeClass="text-brand"
+          trailClass="text-white/20"
+        />
         <Wrap>
           <Title text={title} size="xxl" className="max-w-[14ch]" />
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">{text}</p>

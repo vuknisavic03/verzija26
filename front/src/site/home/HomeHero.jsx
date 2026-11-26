@@ -1,10 +1,11 @@
 // HomeHero.jsx — žuto nebo, ogroman natpis i Amerika u krugu sunca.
 // Dok skroluješ, krug se širi preko celog ekrana i uvodi te u video; na kraju izađu brojke.
 // Uz smanjen pokret: isti sadržaj, bez scene (krug miruje, brojke ispod).
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { CountUp, Marquee, SplitReveal, useReducedMotion, useScrollProgress } from "../motion";
-import { APPLY, Btn, CheckMark, cx } from "../ui";
+import { APPLY, Btn, CheckMark, PLANE_PATH, cx } from "../ui";
+import { DriftingClouds } from "../decor";
 
 const PROMISES = ["Prijava je besplatna", "Novac nazad ako viza ne bude odobrena", "Plaćanje na rate"];
 const BOARD = [
@@ -46,13 +47,22 @@ function Video({ poster }) {
 /** Kružni natpis oko sunca (dekoracija). */
 function Ring({ className = "" }) {
   return (
-    <svg viewBox="0 0 200 200" className={cx("animate-[spin-slow_38s_linear_infinite]", className)} aria-hidden="true">
+    <svg viewBox="0 0 200 200" className={cx("overflow-visible", className)} aria-hidden="true">
       <defs>
         <path id="hero-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
       </defs>
-      <text className="font-poster" fontSize="13" fontWeight="800" letterSpacing="2.2" fill="currentColor">
-        <textPath href="#hero-ring">Prijave za leto 2027. su otvorene ✺ Prijave za leto 2027. su otvorene ✺</textPath>
-      </text>
+      <g className="origin-center animate-[spin-slow_38s_linear_infinite]" style={{ transformBox: "view-box" }}>
+        <text className="font-poster" fontSize="13" fontWeight="800" letterSpacing="2.2" fill="currentColor">
+          <textPath href="#hero-ring">Prijave za leto 2027. su otvorene • Prijave za leto 2027. su otvorene •</textPath>
+        </text>
+      </g>
+      {/* Avion obleće sunce u suprotnom smeru, po isprekidanoj orbiti */}
+      <circle cx="100" cy="100" r="106" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="1.5 5" strokeLinecap="round" />
+      <g className="origin-center animate-[spin-slow_14s_linear_infinite_reverse]" style={{ transformBox: "view-box" }}>
+        <g transform="translate(100 -6) rotate(180) translate(-9 -9) scale(0.75)">
+          <path d={PLANE_PATH} transform="rotate(90 12 12)" fill="currentColor" />
+        </g>
+      </g>
     </svg>
   );
 }
@@ -68,7 +78,10 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
   const copy = useRef(null);
   const ring = useRef(null);
   const stats = useRef(null);
+  const media = useRef(null);
   const anchorM = useRef(null);
+  const [statsOn, setStatsOn] = useState(false);
+  const statsOnRef = useRef(false);
   const anchorD = useRef(null);
 
   useScrollProgress(
@@ -90,6 +103,11 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
       const x = lerp(cx0, vw / 2, g);
       const y = lerp(cy0, vh / 2, g);
       if (lens.current) lens.current.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+      // Sredina kadra (točak) prati krug dok je mali, pa se vraća na sredinu ekrana.
+      if (media.current) {
+        const k = 1 - g;
+        media.current.style.transform = `translate3d(${(cx0 - vw / 2) * k}px, ${(cy0 - vh / 2) * k}px, 0) scale(${1 + 0.16 * k})`;
+      }
       if (ring.current) {
         const size = r0 * 2 + pad * 2;
         ring.current.style.width = `${size}px`;
@@ -110,11 +128,19 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
         stats.current.style.transform = `translate3d(0, ${(1 - s) * 40}px, 0)`;
         stats.current.style.pointerEvents = s > 0.5 ? "" : "none";
       }
+      // Brojke kreću da broje tek kad se pojave.
+      if (s > 0.4 && !statsOnRef.current) {
+        statsOnRef.current = true;
+        setStatsOn(true);
+      }
     },
     { mode: "pin", enabled: !reduced }
   );
 
   const title = t("hero.title");
+  // Ako naslov ima dvotačku, prvi red je deo do nje (lepši prelom na svim jezicima).
+  const colon = title.indexOf(":");
+  const titleLines = colon > 0 && colon < title.length - 1 ? [title.slice(0, colon + 1), title.slice(colon + 1).trim()] : title;
 
   const headline = (
     <div ref={copy} className={cx("relative z-10 flex flex-col justify-between pb-6 pt-24 sm:pb-12 sm:pt-32 lg:pt-36", reduced ? "gap-10" : "h-full gap-6")}>
@@ -124,8 +150,8 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
         <SplitReveal
           as="h1"
           immediate
-          text={title}
-          className="font-poster max-w-[11ch] text-[clamp(3.6rem,12.4vw,6rem)] font-black leading-[0.8] tracking-[-0.015em] text-ink sm:text-[clamp(4rem,10vw,7rem)] lg:max-w-[12ch] lg:text-[clamp(5rem,8.4vw,9.4rem)]"
+          text={titleLines}
+          className="font-poster max-w-[13ch] text-[clamp(3rem,11.4vw,6rem)] font-black leading-[0.84] tracking-[-0.015em] text-ink sm:text-[clamp(4rem,10vw,7rem)] lg:max-w-[12ch] lg:text-[clamp(5rem,8.4vw,9.4rem)]"
         />
       </div>
       <div ref={anchorM} className="pointer-events-none min-h-0 flex-1 lg:hidden" aria-hidden="true" />
@@ -151,14 +177,14 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
     </div>
   );
 
-  const statList = (light) => (
+  const statList = (light, active) => (
     <dl className="grid grid-cols-3 gap-4 sm:gap-10">
       {BOARD.map((b) => (
         <div key={b.label} className={cx("border-t-[3px] pt-4", light ? "border-brand" : "border-ink")}>
           <dd className={cx("font-poster text-[clamp(2.8rem,8vw,7.5rem)] font-black leading-[0.85]", light ? "text-brand" : "text-ink")}>
-            <CountUp value={b.value} />
+            <CountUp value={b.value} active={active} />
           </dd>
-          <dt className={cx("mt-2 text-[13px] leading-snug sm:text-base", light ? "text-white/85" : "text-ink/75")}>{b.label}</dt>
+          <dt className={cx("mt-2 text-[14px] leading-snug sm:text-base", light ? "text-white/85" : "text-ink/75")}>{b.label}</dt>
         </div>
       ))}
     </dl>
@@ -178,7 +204,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
           </div>
         </section>
         <section className="site bg-ink py-14 text-white">
-          <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">{statList(true)}</div>
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">{statList(true, undefined)}</div>
         </section>
         <PlacesBand />
       </>
@@ -189,9 +215,19 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
     <>
       <section ref={scene} className="site relative h-[230svh] bg-brand" aria-label={title}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <DriftingClouds
+            className="text-white/70"
+            items={[
+              [14, 190, 70, 10],
+              [46, 130, 85, 45],
+              [74, 240, 100, 70],
+            ]}
+          />
           {/* Amerika u krugu sunca */}
-          <div ref={lens} className="absolute inset-0 bg-ink will-change-[clip-path]" style={{ clipPath: "circle(0px at 76% 60%)" }}>
-            <Video poster={poster} />
+          <div ref={lens} className="absolute inset-0 overflow-hidden bg-ink will-change-[clip-path]" style={{ clipPath: "circle(0px at 76% 60%)" }}>
+            <div ref={media} className="absolute inset-0 will-change-transform">
+              <Video poster={poster} />
+            </div>
             <div ref={shade} className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/25 opacity-0" aria-hidden="true" />
           </div>
           <div ref={ring} className="pointer-events-none absolute left-0 top-0 text-ink will-change-transform" aria-hidden="true">
@@ -203,8 +239,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
           {/* Brojke na kraju scene */}
           <div ref={stats} className="absolute inset-x-0 bottom-0 z-20 pb-10 text-white opacity-0 sm:pb-14">
             <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-              <p className="font-poster mb-6 max-w-[16ch] text-[clamp(2.2rem,5vw,4.6rem)] font-extrabold leading-[0.88]">Posao, plata i putovanje. Do sada:</p>
-              {statList(true)}
+              {statList(true, statsOn)}
             </div>
           </div>
         </div>

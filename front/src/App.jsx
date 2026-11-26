@@ -3,6 +3,7 @@ import SiteHeader from "./site/SiteHeader";
 import SiteFooter from "./site/SiteFooter";
 import HomePage from "./site/HomePage";
 import { SplitReveal } from "./site/motion";
+import { CursorSun } from "./site/decor";
 import { Btn } from "./site/ui";
 import navItems from "./data/navItems";
 // Direktno iz session modula (ne iz zbirnog index-a) da početni paket ne povuče ceo store.
@@ -393,6 +394,7 @@ export default function App() {
       </main>
 
       <SiteFooter onNavigate={handleNavigate} />
+      <CursorSun />
 
       <Suspense fallback={null}>
         <ChatWidget />

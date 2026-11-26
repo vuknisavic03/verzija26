@@ -7,7 +7,7 @@ import Offers from "./home/Offers";
 import Earnings from "./home/Earnings";
 import Destinations from "./home/Destinations";
 import Objections from "./home/Objections";
-import DayArc from "./home/DayArc";
+import FlightPath from "./home/FlightPath";
 import Pricing from "./home/Pricing";
 import Voices from "./home/Voices";
 import { Faq, ProgramsStrip, StickyApply } from "./home/Closing";
@@ -22,7 +22,7 @@ export default function HomePage({ onNavigate }) {
       <Earnings onNavigate={onNavigate} />
       <Destinations onNavigate={onNavigate} />
       <Objections />
-      <DayArc />
+      <FlightPath />
       <Pricing onNavigate={onNavigate} />
       <Voices onNavigate={onNavigate} />
       <ProgramsStrip onNavigate={onNavigate} />

@@ -7,6 +7,7 @@ import defaultNavItems from "../data/navItems";
 import programItems from "../data/programItems";
 import { useReducedMotion, useScrollProgress } from "./motion";
 import { Wrap, cx } from "./ui";
+import { FlyBy } from "./decor";
 
 const Icon = {
   Instagram: (p) => (
@@ -83,7 +84,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
     { mode: "pass" }
   );
 
-  const colTitle = "mb-5 text-[13px] font-medium text-white/45";
+  const colTitle = "mb-5 text-[14px] font-medium text-white/60";
   const colLink = "ln text-[15px] text-white/85 hover:text-white";
 
   return (
@@ -186,6 +187,16 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
 
       {/* Natpis i sunce koje izlazi iza njega */}
       <div ref={scene} className="relative mt-6 h-[30vw] overflow-hidden" aria-hidden="true">
+        <FlyBy
+          path="M -40 150 C 260 60, 640 170, 1040 40"
+          viewBox="0 0 1000 300"
+          duration={14}
+          once={false}
+          size={18}
+          className="inset-0 h-full w-full"
+          planeClass="text-white"
+          trailClass="text-white/15"
+        />
         <span ref={sun} className="absolute left-1/2 top-full block aspect-square w-[46vw] rounded-full bg-brand will-change-transform" style={{ transform: "translate3d(-50%, 0, 0)" }} />
         <p className="font-poster absolute inset-x-0 bottom-[-0.06em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.8] tracking-[-0.02em] text-white">American Adventure</p>
         <p ref={ink} className="font-poster absolute inset-x-0 bottom-[-0.06em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.8] tracking-[-0.02em] text-ink" style={{ clipPath: "circle(0 at 50% 50%)" }}>
@@ -194,7 +205,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
       </div>
 
       <div className="relative bg-ink">
-        <Wrap className="flex flex-col items-start justify-between gap-2 py-6 text-[13px] text-white/50 sm:flex-row sm:items-center">
+        <Wrap className="flex flex-col items-start justify-between gap-2 py-6 text-[14px] text-white/60 sm:flex-row sm:items-center">
           <p>
             © {year} American Adventure DOO. {t("footer.rights")}
           </p>

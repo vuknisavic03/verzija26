@@ -116,7 +116,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                   </div>
                   <div>
                     <label htmlFor="c-phone" className={label}>
-                      {t("contact.phone") || "Telefon"} <span className="font-normal text-ink/50">({t("contact.optional") || "opciono"})</span>
+                      {t("contact.phone") || "Telefon"} <span className="font-normal text-ink/60">({t("contact.optional") || "opciono"})</span>
                     </label>
                     <input id="c-phone" type="tel" value={form.phone} onChange={update("phone")} className={cx(field, "h-14")} autoComplete="tel" placeholder="+381 6…" />
                   </div>
@@ -159,18 +159,18 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                 <span className="pointer-events-none absolute -right-16 -top-16 -z-10 h-40 w-40 rounded-full bg-brand sm:-right-24 sm:-top-24 sm:h-64 sm:w-64" aria-hidden="true" />
                 <dl className="space-y-8">
                   <div>
-                    <dt className="text-[13px] font-medium text-white/50">{t("contact.infoTitle") || "Kancelarija u Beogradu"}</dt>
+                    <dt className="text-[14px] font-medium text-white/60">{t("contact.infoTitle") || "Kancelarija u Beogradu"}</dt>
                     <dd className="mt-2 max-w-[70%] text-[16px] leading-relaxed">
                       <span className="block font-semibold">{contact.agencyName}</span>
                       {contact.address}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[13px] font-medium text-white/50">Radno vreme</dt>
+                    <dt className="text-[14px] font-medium text-white/60">Radno vreme</dt>
                     <dd className="mt-2 text-[16px]">{contact.workingHours}</dd>
                   </div>
                   <div>
-                    <dt className="text-[13px] font-medium text-white/50">Telefoni</dt>
+                    <dt className="text-[14px] font-medium text-white/60">Telefoni</dt>
                     <dd className="mt-2 flex flex-col gap-1">
                       {contact.phones.map((phone) => (
                         <a key={phone} href={telHref(phone)} className="font-poster w-fit text-[2.4rem] font-extrabold leading-[1.05] text-brand transition-[letter-spacing] duration-300 hover:tracking-[0.02em]">
@@ -180,11 +180,11 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[13px] font-medium text-white/50">Email adrese</dt>
+                    <dt className="text-[14px] font-medium text-white/60">Email adrese</dt>
                     <dd className="mt-3 space-y-4">
                       {contact.emails.map((item) => (
                         <p key={item.email}>
-                          <span className="block text-[14px] text-white/55">{item.label}</span>
+                          <span className="block text-[14px] text-white/65">{item.label}</span>
                           <a href={`mailto:${item.email}`} className="ln break-all text-[16px] font-medium">
                             {item.email}
                           </a>

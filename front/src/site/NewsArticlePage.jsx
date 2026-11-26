@@ -74,7 +74,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
               {backLabel}
             </a>
             <Tag tone="sun">{item.category}</Tag>
-            <time className="text-[14px] font-medium text-ink/55">{item.date}</time>
+            <time className="text-[14px] font-medium text-ink/65">{item.date}</time>
           </div>
           <SplitReveal as="h1" immediate text={tr(item.title)} className="font-poster mt-8 max-w-[22ch] text-[clamp(2.8rem,6.2vw,6rem)] font-black leading-[0.88] text-ink" />
         </Wrap>

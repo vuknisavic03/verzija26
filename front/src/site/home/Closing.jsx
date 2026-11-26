@@ -4,14 +4,14 @@ import programItems from "../../data/programItems";
 import { SWT_FAQS } from "../../data/faq";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { Marquee, Reveal } from "../motion";
-import { APPLY, Btn, Fold, PlusSun, TLink, Title, Wrap, cx } from "../ui";
+import { APPLY, Btn, Fold, PLANE_PATH, PlusSun, TLink, Title, Wrap, cx } from "../ui";
 
 /** Nisi student? — žuta traka sa programima koja klizi. */
 export function ProgramsStrip({ onNavigate }) {
   const { t } = useTranslation();
   return (
     <section className="site overflow-hidden bg-brand py-16 text-ink sm:py-20">
-      <Marquee speed={60} className="opacity-90">
+      <Marquee speed={60}>
         {programItems.map((p) => (
           <span key={p.href} className="flex items-center">
             <span className="font-poster whitespace-nowrap px-5 text-[clamp(2.4rem,5vw,4.4rem)] font-extrabold leading-none sm:px-8">{p.key ? t(p.key) : p.label}</span>
@@ -19,8 +19,20 @@ export function ProgramsStrip({ onNavigate }) {
           </span>
         ))}
       </Marquee>
+      <Marquee speed={75} reverse className="mt-2">
+        {programItems.map((p) => (
+          <span key={p.href} className="flex items-center">
+            <span className="font-poster whitespace-nowrap px-5 text-[clamp(2.4rem,5vw,4.4rem)] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_var(--color-ink)] sm:px-8">
+              {p.key ? t(p.key) : p.label}
+            </span>
+            <svg viewBox="0 0 24 24" className="h-6 w-6 rotate-180 text-ink sm:h-8 sm:w-8" fill="currentColor" aria-hidden="true">
+              <path d={PLANE_PATH} transform="rotate(90 12 12)" />
+            </svg>
+          </span>
+        ))}
+      </Marquee>
       <Wrap className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="max-w-xl text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">Nisi student? Imamo program i za tebe.</h2>
+        <Title text="Nisi student? Imamo program i za tebe." size="lg" className="max-w-2xl" />
         <Btn variant="ink" size="lg" href="/programi" onClick={(e) => onNavigate(e, "/programi")} className="shrink-0">
           Svi programi i usluge
         </Btn>

@@ -137,7 +137,7 @@ export default function SiteHeader({
             <Logo className="h-9 w-auto sm:h-10" />
           </a>
 
-          <nav aria-label="American Adventure" className="mx-auto hidden h-full items-center lg:flex">
+          <nav aria-label="American Adventure" className="mx-auto hidden h-full items-center xl:flex">
             {navItems.map((item) => {
               const active = isActive(item);
               const link = (
@@ -192,7 +192,7 @@ export default function SiteHeader({
             })}
           </nav>
 
-          <div className="relative z-10 ml-auto flex items-center gap-1.5 lg:ml-0">
+          <div className="relative z-10 ml-auto flex items-center gap-1.5 xl:ml-0">
             <button
               type="button"
               onClick={() => {
@@ -204,7 +204,7 @@ export default function SiteHeader({
             >
               <SearchGlyph />
             </button>
-            <div className="hidden items-center gap-1.5 lg:flex">
+            <div className="hidden items-center gap-1.5 xl:flex">
               {loggedIn ? (
                 <Btn variant="sun" href={appHref} onClick={(e) => handleNav(e, appHref)} className="h-11">
                   {t(appLabelKey)}
@@ -228,7 +228,7 @@ export default function SiteHeader({
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               className={cx(
-                "relative flex h-11 w-11 items-center justify-center rounded-[14px] transition-colors lg:hidden",
+                "relative flex h-11 w-11 items-center justify-center rounded-[14px] transition-colors xl:hidden",
                 menuOpen ? "bg-brand text-ink" : "bg-white/10 text-white"
               )}
             >
@@ -243,7 +243,7 @@ export default function SiteHeader({
       <div
         id="site-menu"
         aria-hidden={!menuOpen}
-        className="site fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink text-white transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] lg:hidden"
+        className="site fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink text-white transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden"
         style={{ clipPath: menuOpen ? `circle(150% at ${origin})` : `circle(0% at ${origin})`, visibility: menuOpen ? "visible" : "hidden" }}
       >
         <span className="pointer-events-none absolute -bottom-[40vw] -left-[30vw] h-[90vw] w-[90vw] rounded-full bg-brand/95" aria-hidden="true" />

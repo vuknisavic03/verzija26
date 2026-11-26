@@ -46,11 +46,19 @@ export default function Voices({ onNavigate }) {
             </span>
           </div>
           <div className="lg:col-span-9">
-            <figure key={i} className="animate-[quiz-in_.8s_cubic-bezier(0.16,1,0.3,1)_both]" aria-live={running ? "off" : "polite"}>
-              <blockquote className="text-[clamp(1.6rem,3.1vw,2.75rem)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">{tr(v.quote)}</blockquote>
+            <figure key={i} aria-live={running ? "off" : "polite"}>
+              <blockquote className="text-[clamp(1.6rem,3.1vw,2.75rem)] font-medium leading-[1.25] tracking-[-0.02em] text-ink" aria-label={tr(v.quote)}>
+                {tr(v.quote)
+                  .split(" ")
+                  .map((w, k) => (
+                    <span key={k} aria-hidden="true" className="inline-block animate-[word-in_.7s_cubic-bezier(0.16,1,0.3,1)_both]" style={{ animationDelay: `${Math.min(k, 40) * 22}ms` }}>
+                      {w}&nbsp;
+                    </span>
+                  ))}
+              </blockquote>
               <figcaption className="mt-9 flex items-center gap-4">
                 <span className="font-poster text-[2rem] font-extrabold leading-none text-ink">{v.name}</span>
-                <span className="text-[15px] text-ink/55">
+                <span className="text-[15px] text-ink/65">
                   {v.place}, leto {v.year}.
                 </span>
               </figcaption>

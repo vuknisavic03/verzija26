@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Reveal, useReducedMotion, useScrollProgress } from "../motion";
 import { TLink, Title, cx } from "../ui";
+import { CircleReveal } from "../decor";
 
 const PLACES = [
   { name: "Ocean City", state: "Merilend", img: "/news/ocean-city.jpg", href: "/novosti/ocean-city-maryland" },
@@ -84,6 +85,7 @@ export default function Destinations({ onNavigate }) {
   const cards = PLACES.map((p, i) => (
     <li key={p.name} className={cx("w-[68vw] shrink-0 snap-start sm:w-[22rem] lg:w-[min(21rem,40svh)]", i % 2 === 1 && "lg:mt-20")}>
       <a href={p.href} onClick={go(p.href)} className="group block">
+        <CircleReveal delay={(i % 3) * 90}>
         <span className={cx("relative block aspect-[3/4.4] overflow-hidden bg-ink/10", SHAPES[i % SHAPES.length])}>
           <img src={p.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
           <span className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
@@ -93,9 +95,10 @@ export default function Destinations({ onNavigate }) {
             </svg>
           </span>
         </span>
+        </CircleReveal>
         <span className="mt-4 block px-1">
           <span className="font-poster block text-[2.1rem] font-extrabold leading-none text-ink">{p.name}</span>
-          <span className="mt-1 block text-[15px] text-ink/55">{p.state}</span>
+          <span className="mt-1 block text-[15px] text-ink/65">{p.state}</span>
         </span>
       </a>
     </li>

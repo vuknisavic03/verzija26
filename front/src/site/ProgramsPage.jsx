@@ -37,7 +37,7 @@ function JobTypes() {
         <SectionHead title="Poslovi i mesta" lead="Poslovi su sezonski, u turističkim mestima. Konkretne ponude sa satnicom i smeštajem dobijaš posle prijave." />
         <div className="space-y-10 lg:col-span-8">
           <div>
-            <h3 className="text-[15px] font-medium text-ink/55">Najčešće pozicije</h3>
+            <h3 className="text-[15px] font-medium text-ink/65">Najčešće pozicije</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {JOB_TYPES.map((x) => (
                 <li key={x} className={chip}>
@@ -47,7 +47,7 @@ function JobTypes() {
             </ul>
           </div>
           <div>
-            <h3 className="text-[15px] font-medium text-ink/55">Gde naši studenti rade</h3>
+            <h3 className="text-[15px] font-medium text-ink/65">Gde naši studenti rade</h3>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
               {JOB_PLACES.map((x) => (
                 <li key={x} className="font-poster text-[2.2rem] font-extrabold leading-tight text-ink">
@@ -191,16 +191,16 @@ function JobBoard({ initialSearch, onNavigate }) {
                 return (
                   <article key={job.id} className="flex flex-col rounded-[1.75rem] bg-ink/[0.04] p-6 transition-colors duration-300 hover:bg-brand/30">
                     <h3 className="text-[18px] font-semibold leading-snug text-ink">{job.title}</h3>
-                    <p className="mt-1 text-[14px] text-ink/55">
+                    <p className="mt-1 text-[14px] text-ink/65">
                       {job.employer}, {job.city}
                     </p>
                     <p className="mt-5 flex items-baseline gap-3">
                       <span className="font-poster text-[2rem] font-extrabold leading-none text-ink">{job.wage}</span>
-                      <span className="text-[14px] text-ink/55">{job.hoursPerWeek}</span>
+                      <span className="text-[14px] text-ink/65">{job.hoursPerWeek}</span>
                     </p>
                     <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/70">{job.summary}</p>
                     <p className="mt-5 border-t border-ink/10 pt-4 text-[14px] text-ink/70">
-                      <span className="text-ink/50">Smeštaj:</span> {job.housing}
+                      <span className="text-ink/60">Smeštaj:</span> {job.housing}
                     </p>
                     <a href={jobHref} onClick={(e) => onNavigate(e, jobHref)} className="ln-static mt-5 self-start text-[15px] font-semibold text-ink">
                       Prijavi se za ovaj posao
@@ -267,13 +267,13 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
               {program.badge && <Tag tone="sun">{program.badge}</Tag>}
-              <span className="text-[15px] text-ink/55">{program.category}</span>
+              <span className="text-[15px] text-ink/65">{program.category}</span>
             </div>
             <h2 className="font-poster mt-6 text-[clamp(3rem,6.4vw,6rem)] font-black leading-[0.86] text-ink">{program.title}</h2>
             <p className="mt-6 text-xl leading-relaxed text-ink/75">{program.tagline}</p>
             <p className="mt-8 max-w-2xl text-[17px] leading-relaxed text-ink">{program.description}</p>
 
-            <h3 className="mt-14 text-[15px] font-semibold text-ink/55">Ključne prednosti i uslovi</h3>
+            <h3 className="mt-14 text-[15px] font-semibold text-ink/65">Ključne prednosti i uslovi</h3>
             <ul className="mt-5 space-y-3">
               {program.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-4 rounded-[1.25rem] bg-ink/[0.04] px-5 py-4 text-[16px] leading-relaxed text-ink">
@@ -293,13 +293,13 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
               <dl className="mt-8 space-y-6">
                 {facts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className="text-[13px] font-medium text-white/50">{fact.label}</dt>
+                    <dt className="text-[14px] font-medium text-white/60">{fact.label}</dt>
                     <dd className="mt-1.5 text-[16px] leading-snug text-white">{fact.value}</dd>
                   </div>
                 ))}
                 {prices.length > 0 && (
                   <div>
-                    <dt className="text-[13px] font-medium text-white/50">Cena</dt>
+                    <dt className="text-[14px] font-medium text-white/60">Cena</dt>
                     <dd className="mt-2 space-y-1">
                       {prices.map((x) => (
                         <span key={x} className="font-poster block text-[1.9rem] font-bold leading-[1.05] text-brand">
@@ -314,7 +314,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
                 <Btn variant="sun" size="lg" block href={applyHref} onClick={go(applyHref)}>
                   Prijavi se za ovaj program
                 </Btn>
-                <p className="mt-3 text-center text-[13px] text-white/55">Prijava je besplatna i ne obavezuje.</p>
+                <p className="mt-3 text-center text-[14px] text-white/65">Prijava je besplatna i ne obavezuje.</p>
               </div>
             </div>
           </aside>

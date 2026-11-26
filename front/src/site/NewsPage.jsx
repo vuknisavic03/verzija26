@@ -4,6 +4,7 @@ import { useTranslation } from "../i18n/LanguageContext";
 import NewsImage from "../components/NewsImage";
 import { getNews } from "../data/newsStore";
 import { Reveal } from "./motion";
+import { CircleReveal } from "./decor";
 import { Btn, PageIntro, PillBar, Tag, Wrap, cx } from "./ui";
 
 export default function NewsPage({ items: itemsProp, initialQuery = "", onNavigate = () => {} }) {
@@ -27,7 +28,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
   const Meta = ({ item, dark = false }) => (
     <p className="flex flex-wrap items-center gap-3">
       <Tag tone={dark ? "sun" : "soft"}>{item.category}</Tag>
-      <time className={cx("text-[14px] font-medium", dark ? "text-white/60" : "text-ink/55")}>{item.date}</time>
+      <time className={cx("text-[14px] font-medium", dark ? "text-white/60" : "text-ink/65")}>{item.date}</time>
     </p>
   );
 
@@ -86,9 +87,11 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
             <div className={cx("grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3", featured && "mt-16")}>
               {rest.map((item, i) => (
                 <Reveal as="article" key={item.slug} delay={(i % 3) * 80} className="group">
-                  <a href={hrefOf(item)} onClick={go(hrefOf(item))} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-[1.75rem]">
-                    <NewsImage src={item.image} theme={item.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
-                  </a>
+                  <CircleReveal delay={(i % 3) * 90}>
+                    <a href={hrefOf(item)} onClick={go(hrefOf(item))} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-[1.75rem]">
+                      <NewsImage src={item.image} theme={item.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
+                    </a>
+                  </CircleReveal>
                   <div className="mt-5 px-1">
                     <Meta item={item} />
                     <h3 className="font-poster mt-4 text-[2rem] font-extrabold leading-[0.95] text-ink">

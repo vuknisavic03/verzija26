@@ -2,7 +2,9 @@
 // Žuta = sunce (akcija, pažnja), ink = noć (dubina, kontrast). Natpisi: Big Shoulders Display. Tekst: Onest.
 import { useLayoutEffect, useRef } from "react";
 import { cx } from "../components/ui";
-import { SplitReveal, useScrollProgress, useReducedMotion } from "./motion";
+import { PLANE_PATH } from "./glyphs";
+import { SplitReveal, useMagnetic, useScrollProgress, useReducedMotion } from "./motion";
+import { FlyBy } from "./decor";
 
 export { cx };
 
@@ -29,7 +31,9 @@ const BTN_SIZE = {
 };
 
 /** Dugme „sunce izlazi": tačka levo se na hover razlije preko celog dugmeta. */
-export function Btn({ variant = "ink", size = "md", block = false, href, className = "", children, onClick, type = "button", ...props }) {
+export function Btn({ variant = "ink", size = "md", block = false, href, className = "", children, onClick, type = "button", magnetic = true, ...props }) {
+  const ref = useRef(null);
+  useMagnetic(magnetic && !block ? ref : NO_REF);
   const cls = cx(
     "btn-sun inline-flex select-none items-center justify-center rounded-[14px] font-semibold tracking-[-0.01em] transition-[color,box-shadow,transform] duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
     BTN[variant],
@@ -39,17 +43,18 @@ export function Btn({ variant = "ink", size = "md", block = false, href, classNa
   );
   if (href) {
     return (
-      <a href={href} onClick={onClick} className={cls} {...props}>
+      <a ref={ref} href={href} onClick={onClick} className={cls} {...props}>
         {children}
       </a>
     );
   }
   return (
-    <button type={type} onClick={onClick} className={cls} {...props}>
+    <button ref={ref} type={type} onClick={onClick} className={cls} {...props}>
       {children}
     </button>
   );
 }
+const NO_REF = { current: null };
 
 /** Link sa podvlačenjem koje se ispisuje sleva. */
 export function TLink({ href, onClick, className = "", children, ...props }) {
@@ -63,10 +68,10 @@ export function TLink({ href, onClick, className = "", children, ...props }) {
 /** Naslov sekcije u natpisnom pismu, reči izlaze iz proreza. */
 export function Title({ as = "h2", text, className = "", size = "xl", delay = 0, immediate = false }) {
   const sizes = {
-    hero: "text-[clamp(3.8rem,13.5vw,13.5rem)] leading-[0.8]",
-    xxl: "text-[clamp(3.4rem,10vw,9.5rem)] leading-[0.82]",
-    xl: "text-[clamp(2.9rem,7.2vw,6.8rem)] leading-[0.86]",
-    lg: "text-[clamp(2.3rem,4.8vw,4.4rem)] leading-[0.9]",
+    hero: "text-[clamp(3.8rem,13.5vw,13.5rem)] leading-[0.82]",
+    xxl: "text-[clamp(3.3rem,9.4vw,9rem)] leading-[0.86]",
+    xl: "text-[clamp(2.8rem,6.6vw,6.4rem)] leading-[0.9]",
+    lg: "text-[clamp(2.25rem,4.4vw,4.2rem)] leading-[0.92]",
   };
   return <SplitReveal as={as} text={text} delay={delay} immediate={immediate} className={cx("font-poster font-extrabold tracking-[-0.012em]", sizes[size], className)} />;
 }
@@ -97,6 +102,16 @@ export function PageIntro({ title, lead, children, tone = "light", aside }) {
       <div className="pointer-events-none absolute -bottom-[42vw] -right-[22vw] -z-10 sm:-bottom-[30vw] sm:-right-[10vw] lg:-bottom-[25vw] lg:-right-[6vw]" aria-hidden="true">
         <span ref={sun} className="block h-[78vw] w-[78vw] rounded-full bg-brand will-change-transform sm:h-[58vw] sm:w-[58vw] lg:h-[46vw] lg:w-[46vw]" />
       </div>
+      <FlyBy
+        path="M -80 330 C 180 330, 330 150, 560 170 S 860 60, 1080 30"
+        viewBox="0 0 1000 400"
+        duration={3.6}
+        delay={0.5}
+        size={30}
+        className="inset-0 -z-10 h-full w-full"
+        planeClass={dark ? "text-brand" : "text-ink"}
+        trailClass={dark ? "text-white/25" : "text-ink/20"}
+      />
       <Wrap>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className={aside ? "lg:col-span-8" : "lg:col-span-11"}>
@@ -140,6 +155,16 @@ export const ArrowIcon = ({ className = "h-5 w-5", dir = "right" }) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+
+/** Avion odozgo, nos gleda udesno (rotacija prati pravac kretanja). */
+export { PLANE_PATH };
+export function PlaneGlyph({ className = "h-6 w-6", style }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} style={style} fill="currentColor" aria-hidden="true">
+      <path d={PLANE_PATH} transform="rotate(90 12 12)" />
+    </svg>
+  );
+}
 
 export const CheckMark = ({ className = "h-4 w-4" }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -192,7 +217,7 @@ export function PillBar({ items, value, onChange, label }) {
             onClick={() => onChange(it.id)}
             className={cx(
               "relative z-10 h-11 shrink-0 whitespace-nowrap rounded-[13px] px-4 text-[15px] font-semibold transition-colors duration-300",
-              it.id === value ? "text-ink" : "text-ink/55 hover:text-ink"
+              it.id === value ? "text-ink" : "text-ink/65 hover:text-ink"
             )}
           >
             {it.label}

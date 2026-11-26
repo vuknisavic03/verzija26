@@ -36,7 +36,7 @@ function ClubCard() {
           <span className="font-poster text-2xl font-extrabold">Club</span>
         </div>
         <div className="relative">
-          <p className="text-[13px] font-medium opacity-60">Member</p>
+          <p className="text-[14px] font-medium opacity-60">Member</p>
           <p className="font-poster text-[2rem] font-extrabold leading-none">American Adventure Club</p>
         </div>
       </div>
