@@ -29,7 +29,7 @@ import ProfileBuilderModal from "./ProfileBuilderModal";
 import JobFairModal from "./JobFairModal";
 
 import DashboardHeader, { MobileNav } from "./dashboard/DashboardHeader";
-import Timeline from "./dashboard/Timeline";
+import CurrentStep from "./dashboard/CurrentStep";
 import { openTask, taskTarget } from "./dashboard/ui";
 import { buildRegistrationTasks } from "./dashboard/Step0Registration";
 import { buildDocumentTasks } from "./dashboard/Step1Documents";
@@ -614,6 +614,7 @@ export default function Dashboard({
 
   const ctx = {
     candidate,
+    setView: changeView,
     status,
     t,
     slipRequest,
@@ -849,11 +850,13 @@ export default function Dashboard({
       (n, st) => n + (st.quiet || st.state === "locked" ? 0 : st.tasks.filter((t) => t.area === area && actionable(t)).length),
       0
     );
-  const badges = { dokumenta: countArea("docs"), uplate: countArea("pay") };
+  // Sav rad je u Aplikaciji, pa tabovi nemaju brojeve.
+  void countArea;
+  const badges = {};
 
   const currentStageId = currentStage?.id || "step3";
   // Otvoren korak u Aplikaciji: onaj koji je na redu, dok student sam ne otvori drugi ("none" = svi skupljeni).
-  const shownStage = activeStepTab === "all" ? currentStageId : activeStepTab;
+  const shownStage = activeStepTab === "all" || activeStepTab === "none" ? currentStageId : activeStepTab;
 
   return (
     <div className="min-h-screen bg-white text-ink">
@@ -872,13 +875,7 @@ export default function Dashboard({
       <main id="portal-sections" className="mx-auto max-w-3xl px-4 pb-32 pt-8 sm:px-8 sm:pb-24 sm:pt-10">
         <h2 className="sr-only">{{ put: "Aplikacija", dokumenta: "Dokumenta", uplate: "Uplate", podaci: "Moji podaci" }[view]}</h2>
         {view === "put" && (
-          <Timeline
-            stages={stages}
-            currentId={currentStageId}
-            openId={shownStage}
-            onToggle={(id) => setActiveStepTab(id || "none")}
-            goTo={goTo}
-          />
+          <CurrentStep stages={stages} currentId={currentStageId} viewId={shownStage} onSelect={setActiveStepTab} next={next} />
         )}
         {view === "dokumenta" && <DocumentsView ctx={ctx} />}
         {view === "uplate" && <PaymentsView ctx={ctx} />}

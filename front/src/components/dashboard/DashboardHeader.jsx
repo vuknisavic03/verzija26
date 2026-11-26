@@ -5,7 +5,7 @@
 // Boja bloka je signal: žuto = na tebi je red, crvenkasto = vraćeno na ispravku, sivo = red je na agenciji.
 import Logo from "../Logo";
 import { LogoutIcon } from "./icons";
-import { Button, cx, CheckIcon } from "../ui";
+import { Button, cx } from "../ui";
 
 /* ---------- Ikonice sekcija (donja navigacija) ---------- */
 const ic = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" };
@@ -53,63 +53,27 @@ function Count({ n }) {
   );
 }
 
-/* ---------- Sledeći korak ---------- */
-const NOW = {
-  do: { box: "bg-brand", label: "Na tebi je red" },
-  fix: { box: "bg-red-50", label: "Vraćeno na ispravku" },
-  wait: { box: "bg-surface", label: "Red je na nama" },
-  done: { box: "bg-surface", label: "Sve je spremno" },
-};
-
-function NowBlock({ next }) {
+/* ---------- Sledeći korak (jedan red ispod pozdrava) ---------- */
+// Detalji i dugmad su u tabu Aplikacija; ovde samo kaže šta je sledeće i vodi tamo.
+function NextLine({ next, view, setView }) {
   if (!next) return null;
-  const kind = next.kind === "do" && next.task?.state === "danger" ? "fix" : next.kind;
-  const look = NOW[kind] || NOW.wait;
-  // Kontrole zadatka (dugmad, kačenje fajla…) — iste one koje zadatak ima u svom tabu.
-  const controls = next.kind === "do" ? next.task?.render?.(false) : null;
-  // Kad student nema šta da radi, blok je manji i mirniji.
-  const active = kind === "do" || kind === "fix";
-
+  const fix = next.kind === "do" && next.task?.state === "danger";
+  const dot =
+    next.kind === "done" ? "bg-ink" : next.kind === "wait" ? "bg-amber-400" : fix ? "bg-red-500" : "bg-brand ring-1 ring-ink/20";
+  const lead = next.kind === "done" ? "Gotovo" : next.kind === "wait" ? "Red je na nama" : fix ? "Ispravi" : "Sledeće";
   return (
-    <section aria-label="Sledeći korak" className={cx("rounded-3xl px-5 sm:px-9", active ? "py-6 sm:py-9" : "py-5 sm:py-7", look.box)}>
-      <div className="flex items-center justify-between gap-4">
-        <p className={cx("flex items-center gap-2 text-[13px] font-semibold", kind === "fix" ? "text-red-700" : "text-ink")}>
-          {kind === "done" && <CheckIcon className="h-3.5 w-3.5" strokeWidth={3} />}
-          {kind === "wait" && <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />}
-          {look.label}
-        </p>
-        {next.stageLabel && <p className="font-sign text-[15px] font-semibold text-ink/70">{next.stageLabel}</p>}
-      </div>
-      <h1
-        className={cx(
-          "mt-3 font-display font-bold leading-[1.12] text-ink",
-          active ? "text-[26px] sm:mt-4 sm:text-[34px]" : "text-[21px] sm:text-[26px]"
-        )}
-      >
-        {next.title}
-      </h1>
-      {next.desc && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink/80">{next.desc}</p>}
-      {controls ? (
-        <div className="mt-6">{controls}</div>
-      ) : next.kind === "do" && next.onGo ? (
-        <div className="mt-6">
-          <Button variant="dark" onClick={next.onGo}>
-            {next.cta}
-          </Button>
-        </div>
-      ) : (
-        next.kind === "wait" &&
-        next.onGo && (
-          <button
-            type="button"
-            onClick={next.onGo}
-            className="mt-4 text-[13px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-          >
-            {next.cta}
-          </button>
-        )
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <p className="flex min-w-0 items-center gap-2.5 text-[15px]">
+        <span className={cx("h-2.5 w-2.5 shrink-0 rounded-full", dot)} aria-hidden="true" />
+        <span className="text-ink-3">{lead}:</span>
+        <span className="truncate font-medium text-ink">{next.title}</span>
+      </p>
+      {view !== "put" && (
+        <Button variant="dark" size="sm" onClick={() => setView("put")}>
+          Idi na aplikaciju
+        </Button>
       )}
-    </section>
+    </div>
   );
 }
 
@@ -195,9 +159,9 @@ export default function DashboardHeader({ candidate, logoHref, goHome, onLogout,
         </div>
       </header>
 
-      <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-8 sm:pt-10">
-        <p className="mb-4 text-[15px] text-ink-2 sm:mb-5">Zdravo, {candidate.firstName}</p>
-        <NowBlock next={next} />
+      <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-8 sm:pt-9">
+        <p className="mb-2 text-[15px] text-ink-3">Zdravo, {candidate.firstName}</p>
+        <NextLine next={next} view={view} setView={setView} />
       </div>
     </>
   );

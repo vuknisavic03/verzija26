@@ -1,90 +1,103 @@
 // front/src/components/dashboard/DocumentsView.jsx
-// Tab Dokumenta: sva dokumenta, redom kako ih proces traži (ugovor → dosije → Job Offer → DS-160).
-// Zadaci su isti kao u koracima (isti builder-i), pa se ovde okačuje, menja i šalje sve što je vezano za papire.
-import { useState } from "react";
-import { Panel, TaskList, Notice, LinkButton } from "./ui";
-import { CheckIcon } from "../ui";
-import { downloadContractPdf, downloadResponsibilityStatementPdf } from "../../data/candidateStore";
+// Tab Dokumenta: samo pregled — šta je okačeno i šta možeš da preuzmeš.
+// Kačenje, zamena i slanje rade se u tabu Aplikacija, u koraku kom dokument pripada.
+import { Panel } from "./ui";
+import { downloadContractPdf, downloadResponsibilityStatementPdf, getDs160Status, jobOfferState } from "../../data/candidateStore";
 
 const linkCls = "text-[13px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 
-function DownloadRow({ name, children }) {
+function Row({ name, step, file, url, status, tone = "text-ink-3", children }) {
   return (
-    <li className="flex items-center justify-between gap-6 py-3">
-      <p className="min-w-0 text-[15px] text-ink">{name}</p>
-      <div className="shrink-0">{children}</div>
+    <li className="flex items-center justify-between gap-6 py-3.5">
+      <div className="min-w-0">
+        <p className="text-[15px] text-ink">{name}</p>
+        <p className="mt-0.5 truncate text-[13px] text-ink-3">
+          {step}
+          {file ? ` · ${file}` : ""}
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-4">
+        {status && <span className={`text-[13px] ${tone}`}>{status}</span>}
+        {url && (
+          <a href={url} target="_blank" rel="noreferrer" className={linkCls}>
+            Otvori
+          </a>
+        )}
+        {children}
+      </div>
     </li>
   );
 }
 
 export default function DocumentsView({ ctx }) {
-  const { candidate, stages = [], isDocumentsRejected } = ctx;
-  // Završeni koraci su skupljeni, da se vidi samo ono što je ostalo.
-  const [shown, setShown] = useState({});
-
-  const sections = stages
-    .map((s) => ({ ...s, docs: s.tasks.filter((t) => t.area === "docs") }))
-    .filter((s) => s.docs.length > 0);
+  const { candidate: c, setView } = ctx;
+  const contract =
+    c.contractVerificationStatus === "approved"
+      ? ["Odobren", "text-ink-3"]
+      : c.contractVerificationStatus === "rejected"
+      ? ["Vraćen", "text-red-700"]
+      : c.signedContractFileName
+      ? ["Na proveri", "text-amber-700"]
+      : ["Nije okačen", "text-ink-3"];
+  const dossier =
+    c.documentsVerificationStatus === "approved" ? "Odobreno" : c.documentsVerificationStatus === "rejected" ? "Vraćeno" : null;
+  const offer = { approved: "Odobren", pending: "Na proveri", rejected: "Vraćen", missing: "Nije okačen", locked: "Kasnije" }[jobOfferState(c)];
+  const ds = getDs160Status(c.ds160);
 
   return (
-    <div className="space-y-10">
-      {sections.map((s) => {
-        const locked = s.state === "locked";
-        const allDone = s.docs.every((t) => t.state === "done");
-        const open = !allDone || shown[s.id];
-        return (
-          <section key={s.id} aria-labelledby={`docs-${s.id}`}>
-            <div className="mb-2 flex items-baseline justify-between gap-4">
-              <h3 id={`docs-${s.id}`} className="min-w-0 sm:flex sm:items-baseline sm:gap-4">
-                <span className="block w-24 shrink-0 font-sign text-[15px] font-semibold text-ink-3">{s.label}</span>
-                <span className={`block truncate text-[17px] font-semibold ${locked ? "text-ink-3" : "text-ink"}`}>{s.title}</span>
-              </h3>
-              {allDone ? (
-                <span className="flex shrink-0 items-center gap-3 text-[13px] text-ink-3">
-                  <span className="flex items-center gap-1.5">
-                    <CheckIcon className="h-3.5 w-3.5 text-ink" strokeWidth={3} />
-                    Završeno
-                  </span>
-                  <LinkButton onClick={() => setShown((o) => ({ ...o, [s.id]: !o[s.id] }))}>{open ? "Sakrij" : "Prikaži"}</LinkButton>
-                </span>
-              ) : (
-                locked && <span className="shrink-0 text-[13px] text-ink-3">Kasnije</span>
-              )}
-            </div>
-            {s.id === "step1" && isDocumentsRejected && (
-              <div className="mb-3">
-                <Notice tone="danger" title="Koordinator je vratio dosije na dopunu">
-                  „{candidate.documentsRejectionReason || "Priloži ispravan ili dopunjen dokument prema uputstvu."}“
-                </Notice>
-              </div>
-            )}
-            {open ? <TaskList tasks={s.docs} quiet={s.quiet || locked || s.done} /> : <div className="border-t border-line" />}
-          </section>
-        );
-      })}
+    <div className="space-y-12">
+      <Panel title="Tvoji dokumenti">
+        <ul className="divide-y divide-line border-y border-line">
+          <Row name="Potpisan ugovor" step="Registracija" file={c.signedContractFileName} url={c.signedContractUrl} status={contract[0]} tone={contract[1]} />
+          <Row name="CV" step="Korak 1" file={c.cvFileName} url={c.cvUrl} status={dossier || (c.cvFileName ? "Okačen" : "Nije okačen")} />
+          <Row
+            name="Uverenje o studiranju"
+            step="Korak 1"
+            file={c.facultyCertFileName}
+            url={c.facultyCertUrl}
+            status={dossier || (c.facultyCertFileName ? "Okačeno" : "Nije okačeno")}
+          />
+          <Row
+            name="MUP uverenje"
+            step="Korak 1"
+            file={c.policeCertificateFileName}
+            url={c.policeCertificateUrl}
+            status={dossier || (c.policeCertificateFileName ? "Okačeno" : "Nije okačeno")}
+          />
+          <Row name="Potpisan Job Offer" step="Korak 2" file={c.jobOfferFileName} url={c.jobOfferUrl} status={offer} />
+          <Row name="DS-160 upitnik" step="Korak 3" status={ds.isComplete ? "Popunjen" : ds.isStarted ? `${ds.filledCount} od ${ds.totalCount}` : "Nije počet"} />
+        </ul>
+        <p className="mt-3 text-[13px] text-ink-3">
+          Dokumente kačiš i menjaš u{" "}
+          <button type="button" onClick={() => setView("put")} className={linkCls}>
+            Aplikaciji
+          </button>
+          , u koraku kom pripadaju.
+        </p>
+      </Panel>
 
       <Panel title="Za preuzimanje">
         <ul className="divide-y divide-line border-y border-line">
-          <DownloadRow name="Ugovor o posredovanju">
-            <button type="button" onClick={() => downloadContractPdf(candidate.id, candidate.email)} className={linkCls}>
+          <Row name="Ugovor o posredovanju" step="Popunjen tvojim podacima">
+            <button type="button" onClick={() => downloadContractPdf(c.id, c.email)} className={linkCls}>
               Preuzmi PDF
             </button>
-          </DownloadRow>
-          <DownloadRow name="Izjava o odgovornosti">
-            <button type="button" onClick={() => downloadResponsibilityStatementPdf(candidate.id, candidate.email)} className={linkCls}>
+          </Row>
+          <Row name="Izjava o odgovornosti" step="Popunjena tvojim podacima">
+            <button type="button" onClick={() => downloadResponsibilityStatementPdf(c.id, c.email)} className={linkCls}>
               Preuzmi PDF
             </button>
-          </DownloadRow>
-          <DownloadRow name="DS-160 upitnik u Word-u">
+          </Row>
+          <Row name="DS-160 upitnik u Word-u" step="Ako ti je lakše van portala">
             <a href="/documents/UPITNIK_za_izradu_DS160_J1.docx" download="UPITNIK_za_izradu_DS160_J1.docx" className={linkCls}>
               Preuzmi .docx
             </a>
-          </DownloadRow>
-          <DownloadRow name="Uputstvo za video predstavljanje">
+          </Row>
+          <Row name="Uputstvo za video predstavljanje" step="Korak 1">
             <a href="/documents/AA_Instrukcija_za_video_CV.pdf" download="AA_Instrukcija_za_video_CV.pdf" className={linkCls}>
               Preuzmi PDF
             </a>
-          </DownloadRow>
+          </Row>
         </ul>
       </Panel>
     </div>
