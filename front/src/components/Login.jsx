@@ -81,9 +81,9 @@ export default function Login({
   };
 
   return (
-    <section className="bg-brand px-5 py-14 sm:py-20">
+    <section className="bg-white px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-md">
-        <div className="rounded-3xl border border-line bg-white p-7 sm:p-10">
+        <div className="rounded-3xl border border-line bg-white p-7 shadow-[0_28px_64px_-40px_rgb(35_31_32/0.3)] sm:p-10">
           <h1 className="font-display text-3xl font-bold text-ink">{t("login.title")}</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{t("login.subtitle")}</p>
 
@@ -178,7 +178,7 @@ export default function Login({
         </div>
 
         {/* Dva puta za one koji još nemaju nalog */}
-        <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white text-[15px]">
+        <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white text-[15px] shadow-[0_28px_64px_-40px_rgb(35_31_32/0.3)]">
           <div className="px-6 py-4">
             <dt className="text-ink-2">{t("login.noAccount")}</dt>
             <dd className="mt-1">

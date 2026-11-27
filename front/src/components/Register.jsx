@@ -345,8 +345,8 @@ export default function Register({
   if (activeAccountEmail) {
     const loginWithEmail = `${loginHref}?email=${encodeURIComponent(activeAccountEmail)}`;
     return (
-      <section className="bg-brand px-5 py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-md rounded-3xl border border-line bg-white p-7 sm:p-10">
+      <section className="bg-white px-5 py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-md rounded-3xl border border-line bg-white p-7 shadow-[0_28px_64px_-40px_rgb(35_31_32/0.3)] sm:p-10">
           <h1 className="font-display text-3xl font-bold text-ink">Nalog je već aktiviran</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
             Nalog za <span className="font-medium text-ink">{activeAccountEmail}</span> je aktivan. Kod iz pozivnice ti
@@ -368,8 +368,8 @@ export default function Register({
 
   if (registeredEmail) {
     return (
-      <section className="bg-brand px-5 py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-md rounded-3xl border border-line bg-white p-7 sm:p-10">
+      <section className="bg-white px-5 py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-md rounded-3xl border border-line bg-white p-7 shadow-[0_28px_64px_-40px_rgb(35_31_32/0.3)] sm:p-10">
           <h1 className="font-display text-3xl font-bold text-ink">Proveri email</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
             Poslali smo ti mejl na <span className="font-medium text-ink">{registeredEmail}</span>. Otvori link iz
@@ -412,12 +412,12 @@ export default function Register({
   }
 
   return (
-    <section className="bg-brand px-5 py-14 sm:py-20">
+    <section className="bg-white px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-xl">
         {/* Stepper progress */}
         <RegisterStepper step={step} t={t} />
 
-        <div className="mt-8 rounded-3xl border border-line bg-white p-7 sm:p-10">
+        <div className="mt-8 rounded-3xl border border-line bg-white p-7 shadow-[0_28px_64px_-40px_rgb(35_31_32/0.3)] sm:p-10">
           {step === 1 && (
             <Step1Activation
               email={email}

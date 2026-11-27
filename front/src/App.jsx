@@ -446,7 +446,7 @@ export default function App() {
 
       <main className="site">
         {/* Zaglavlje pluta iznad sadržaja; strane bez sopstvenog uvoda dobijaju razmak. */}
-        {FORM_PAGES.includes(basePath) && <div className="h-24 bg-brand sm:h-28" aria-hidden="true" />}
+        {FORM_PAGES.includes(basePath) && <div className="h-24 bg-white sm:h-28" aria-hidden="true" />}
         <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
       </main>
 
