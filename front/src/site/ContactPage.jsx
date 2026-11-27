@@ -72,7 +72,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
 
   return (
     <>
-      <PageIntro title={t("contact.title") || "Javi nam se"} lead={t("contact.subtitle") || "Imaš pitanje o programu? Piši nam ili pozovi."} />
+      <PageIntro photo="kontakt" photoPosition="62% 50%" title={t("contact.title") || "Javi nam se"} lead={t("contact.subtitle") || "Imaš pitanje o programu? Piši nam ili pozovi."} />
 
       <section className="bg-white pb-20 sm:pb-28">
         <Wrap>
@@ -81,7 +81,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
             <div className="rounded-[2.25rem] bg-white p-1 lg:col-span-7 lg:pr-10">
               {done ? (
                 <div role="status" className="relative isolate overflow-hidden rounded-[2.25rem] bg-brand p-8 sm:p-12">
-                  <p className="font-poster text-[clamp(2.4rem,5vw,4rem)] font-black leading-[0.9] text-ink">
+                  <p className="font-poster text-[clamp(2.4rem,5vw,4rem)] font-black leading-[0.95] text-ink">
                     {status === "sent" ? "Poruka je poslata" : "Poruka je spremna u tvom programu za e-poštu"}
                   </p>
                   <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink/80">

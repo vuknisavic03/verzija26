@@ -53,7 +53,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
 
   return (
     <>
-      <PageIntro title={t("disc.title")} lead={t("disc.subtitle")} />
+      <PageIntro photo="akcije" photoPosition="50% 74%" title={t("disc.title")} lead={t("disc.subtitle")} />
 
       {/* Garancija — važi za sve, nije deo izbora popusta */}
       <section className="bg-white px-2 sm:px-4">
@@ -120,7 +120,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
           <ol className="mt-14 grid gap-x-16 sm:grid-cols-2">
             {reasons.map((reason, i) => (
               <Reveal as="li" key={reason} delay={(i % 2) * 90} className="flex items-baseline gap-6 border-t-2 border-ink/15 py-6">
-                <span className="font-poster w-12 shrink-0 text-[3.4rem] font-black leading-[0.8]">{i + 1}</span>
+                <span className="font-poster w-12 shrink-0 text-[3.4rem] font-black leading-[0.9]">{i + 1}</span>
                 <p className="text-[19px] font-medium leading-snug">{reason}</p>
               </Reveal>
             ))}

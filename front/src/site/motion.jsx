@@ -1,6 +1,6 @@
 // motion.jsx — mali komplet za pokret javnog sajta (bez biblioteka).
 // Sve poštuje prefers-reduced-motion: tada je sadržaj odmah vidljiv i ništa se ne pomera.
-import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Children, Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -19,6 +19,21 @@ export function useReducedMotion() {
     return () => mq.removeEventListener?.("change", on);
   }, []);
   return reduced;
+}
+
+/** true dok važi media upit (npr. „(max-height: 500px)"). */
+export function useMedia(query) {
+  const read = () => typeof window !== "undefined" && !!window.matchMedia?.(query).matches;
+  const [on, setOn] = useState(read);
+  useIsoLayoutEffect(() => {
+    const mq = window.matchMedia?.(query);
+    if (!mq) return;
+    const sync = () => setOn(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, [query]);
+  return on;
 }
 
 /** true kad element uđe u ekran (jednom, osim ako once=false). */
@@ -63,6 +78,7 @@ export function useScrollProgress(ref, onProgress, { mode = "pin", enabled = tru
     const el = ref.current;
     if (!el) return;
     let frame = 0;
+    let near = true;
     const measure = () => {
       frame = 0;
       const r = el.getBoundingClientRect();
@@ -77,12 +93,25 @@ export function useScrollProgress(ref, onProgress, { mode = "pin", enabled = tru
       cb.current(Math.min(1, Math.max(0, p)));
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+      if (near && !frame) frame = requestAnimationFrame(measure);
     };
+    // Računa se samo dok je element blizu ekrana; kad se udalji, javi krajnje stanje i miruje.
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([e]) => {
+              near = e.isIntersecting;
+              if (!frame) frame = requestAnimationFrame(measure);
+            },
+            { rootMargin: "50% 0px 50% 0px" }
+          )
+        : null;
+    io?.observe(el);
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      io?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -113,8 +142,9 @@ export function Drop({ as: Tag = "div", delay = 0, rotate = -3, className = "", 
 }
 
 /**
- * Naslov čije reči izlaze iz proreza. Prima običan string (ili niz stringova = redovi).
- * Ostaje čitljiv čitačima ekrana (aria-label na omotaču, reči su aria-hidden).
+ * Naslov čije reči izranjaju jedna za drugom. Prima string ili niz stringova (redovi).
+ * Bez maske i bez overflow:hidden — slova (kvačice, repovi, zarezi) se nikad ne seku.
+ * Čitači ekrana čitaju ceo tekst iz aria-label, reči su aria-hidden.
  */
 export function SplitReveal({ as: Tag = "h2", text, className = "", delay = 0, immediate = false, ...props }) {
   const ref = useRef(null);
@@ -135,12 +165,12 @@ export function SplitReveal({ as: Tag = "h2", text, className = "", delay = 0, i
           {String(line)
             .split(" ")
             .map((w, wi, arr) => (
-              <span key={wi} className="sr-line">
+              <Fragment key={wi}>
                 <span className="sr-word" style={{ "--i": i++ }}>
                   {w}
-                  {wi < arr.length - 1 ? " " : ""}
                 </span>
-              </span>
+                {wi < arr.length - 1 ? " " : null}
+              </Fragment>
             ))}
         </span>
       ))}

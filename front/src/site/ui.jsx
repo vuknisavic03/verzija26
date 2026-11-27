@@ -2,9 +2,9 @@
 // Žuta = sunce (akcija, pažnja), ink = noć (dubina, kontrast). Natpisi: Big Shoulders Display. Tekst: Onest.
 import { useLayoutEffect, useRef } from "react";
 import { cx } from "../components/ui";
+import { ParallaxPhoto } from "./parallax";
 import { PLANE_PATH } from "./glyphs";
 import { SplitReveal, useMagnetic, useScrollProgress, useReducedMotion } from "./motion";
-import { FlyBy } from "./decor";
 
 export { cx };
 
@@ -68,10 +68,10 @@ export function TLink({ href, onClick, className = "", children, ...props }) {
 /** Naslov sekcije u natpisnom pismu, reči izlaze iz proreza. */
 export function Title({ as = "h2", text, className = "", size = "xl", delay = 0, immediate = false }) {
   const sizes = {
-    hero: "text-[clamp(3.8rem,13.5vw,13.5rem)] leading-[0.82]",
-    xxl: "text-[clamp(3.3rem,9.4vw,9rem)] leading-[0.86]",
-    xl: "text-[clamp(2.8rem,6.6vw,6.4rem)] leading-[0.9]",
-    lg: "text-[clamp(2.25rem,4.4vw,4.2rem)] leading-[0.92]",
+    hero: "text-[clamp(3.8rem,13.5vw,13.5rem)] leading-[0.9]",
+    xxl: "text-[clamp(3.3rem,9.4vw,9rem)] leading-[0.92]",
+    xl: "text-[clamp(2.8rem,6.6vw,6.4rem)] leading-[0.94]",
+    lg: "text-[clamp(2.25rem,4.4vw,4.2rem)] leading-[0.98]",
   };
   return <SplitReveal as={as} text={text} delay={delay} immediate={immediate} className={cx("font-poster font-extrabold tracking-[-0.012em]", sizes[size], className)} />;
 }
@@ -82,36 +82,37 @@ export function Sun({ className = "", style }) {
 }
 
 /**
- * Uvod unutrašnje strane: ogroman naslov + kratak uvod, a iz donjeg desnog ugla izlazi sunce
- * koje se pri skrolu spušta (zalazi). children = dodatak ispod uvoda (linkovi, pretraga…).
+ * Uvod unutrašnje strane: ogroman naslov + kratak uvod. Sa fotografijom (photo): ispod uvoda je velika
+ * fotografija koja klizi sporije od strane, a iza nje sunce koje pri skrolu zalazi iza fotografije.
+ * Bez fotografije: sunce izlazi iz donjeg desnog ugla i spušta se. children = dodatak ispod uvoda.
  */
-export function PageIntro({ title, lead, children, tone = "light", aside }) {
+export function PageIntro({ title, lead, children, tone = "light", aside, photo, photoPosition }) {
   const ref = useRef(null);
   const sun = useRef(null);
   const reduced = useReducedMotion();
   useScrollProgress(
     ref,
     (p) => {
-      if (sun.current) sun.current.style.transform = `translate3d(0, ${p * 38}%, 0) scale(${1 - p * 0.12})`;
+      if (!sun.current) return;
+      if (photo) {
+        // Sunce iza fotografije: na vrhu strane viri, a dok skroluješ prvih ~70% ekrana zađe iza nje.
+        const k = Math.min(1, window.scrollY / (window.innerHeight * 0.7));
+        sun.current.style.transform = `translate3d(0, ${k * 75}%, 0)`;
+      } else sun.current.style.transform = `translate3d(0, ${p * 38}%, 0) scale(${1 - p * 0.12})`;
     },
     { mode: "pass", enabled: !reduced }
   );
   const dark = tone === "dark";
   return (
-    <section ref={ref} className={cx("relative isolate overflow-hidden pb-16 pt-36 sm:pb-24 sm:pt-44", dark ? "bg-ink text-white" : "bg-white text-ink")}>
-      <div className="pointer-events-none absolute -bottom-[42vw] -right-[22vw] -z-10 sm:-bottom-[30vw] sm:-right-[10vw] lg:-bottom-[25vw] lg:-right-[6vw]" aria-hidden="true">
-        <span ref={sun} className="block h-[78vw] w-[78vw] rounded-full bg-brand will-change-transform sm:h-[58vw] sm:w-[58vw] lg:h-[46vw] lg:w-[46vw]" />
-      </div>
-      <FlyBy
-        path="M -80 330 C 180 330, 330 150, 560 170 S 860 60, 1080 30"
-        viewBox="0 0 1000 400"
-        duration={3.6}
-        delay={0.5}
-        size={30}
-        className="inset-0 -z-10 h-full w-full"
-        planeClass={dark ? "text-brand" : "text-ink"}
-        trailClass={dark ? "text-white/25" : "text-ink/20"}
-      />
+    <section
+      ref={ref}
+      className={cx("relative isolate overflow-hidden pt-36 sm:pt-44", photo ? "pb-2 sm:pb-4" : "pb-16 sm:pb-24", dark ? "bg-ink text-white" : "bg-white text-ink")}
+    >
+      {!photo && (
+        <div className="pointer-events-none absolute -bottom-[42vw] -right-[22vw] -z-10 sm:-bottom-[30vw] sm:-right-[10vw] lg:-bottom-[25vw] lg:-right-[6vw]" aria-hidden="true">
+          <span ref={sun} className="block h-[78vw] w-[78vw] rounded-full bg-brand will-change-transform sm:h-[58vw] sm:w-[58vw] lg:h-[46vw] lg:w-[46vw]" />
+        </div>
+      )}
       <Wrap>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className={aside ? "lg:col-span-8" : "lg:col-span-11"}>
@@ -122,6 +123,15 @@ export function PageIntro({ title, lead, children, tone = "light", aside }) {
           {aside && <div className="lg:col-span-4">{aside}</div>}
         </div>
       </Wrap>
+      {photo && (
+        <div className="relative mt-14 px-2 sm:mt-20 sm:px-4">
+          {/* sunce iza fotografije: viri iznad gornje ivice i zalazi dok skroluješ */}
+          <div className="pointer-events-none absolute -top-[13vw] right-[7%] -z-10 sm:-top-[9vw] lg:-top-[6.5vw]" aria-hidden="true">
+            <span ref={sun} className="block h-[40vw] w-[40vw] rounded-full bg-brand will-change-transform sm:h-[28vw] sm:w-[28vw] lg:h-[22vw] lg:w-[22vw]" />
+          </div>
+          <ParallaxPhoto name={photo} eager position={photoPosition} className="h-[clamp(19rem,62svh,46rem)] rounded-[2.25rem] sm:rounded-[3.5rem]" />
+        </div>
+      )}
     </section>
   );
 }

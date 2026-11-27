@@ -4,7 +4,8 @@ import programItems from "../../data/programItems";
 import { SWT_FAQS } from "../../data/faq";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { Marquee, Reveal } from "../motion";
-import { APPLY, Btn, Fold, PLANE_PATH, PlusSun, TLink, Title, Wrap, cx } from "../ui";
+import { APPLY, Btn, Fold, PlusSun, TLink, Title, Wrap, cx } from "../ui";
+import { ParallaxPhoto } from "../parallax";
 
 /** Nisi student? — žuta traka sa programima koja klizi. */
 export function ProgramsStrip({ onNavigate }) {
@@ -25,9 +26,7 @@ export function ProgramsStrip({ onNavigate }) {
             <span className="font-poster whitespace-nowrap px-5 text-[clamp(2.4rem,5vw,4.4rem)] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_var(--color-ink)] sm:px-8">
               {p.key ? t(p.key) : p.label}
             </span>
-            <svg viewBox="0 0 24 24" className="h-6 w-6 rotate-180 text-ink sm:h-8 sm:w-8" fill="currentColor" aria-hidden="true">
-              <path d={PLANE_PATH} transform="rotate(90 12 12)" />
-            </svg>
+            <span className="h-3 w-3 rounded-full ring-[1.5px] ring-ink sm:h-4 sm:w-4" />
           </span>
         ))}
       </Marquee>
@@ -64,6 +63,12 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
                   .
                 </p>
               </Reveal>
+              <ParallaxPhoto
+                name="staza-dine"
+                sizes="(min-width: 1024px) 28vw, 0px"
+                zoom={false}
+                className="mt-10 hidden h-[min(28rem,calc(100svh-25rem))] w-[min(100%,24rem)] rounded-[2rem] lg:block [@media(max-height:720px)]:!hidden"
+              />
             </div>
           </div>
           <ul className="lg:col-span-7">
@@ -96,9 +101,15 @@ export function StickyApply({ onNavigate }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => {
+      const vh = window.innerHeight;
       const end = document.getElementById("zavrsni-poziv");
-      const nearEnd = end ? end.getBoundingClientRect().top < window.innerHeight : false;
-      setShow(window.scrollY > 900 && !nearEnd);
+      const nearEnd = end ? end.getBoundingClientRect().top < vh : false;
+      // Sklanja se i preko scena koje imaju svoje kontrole pri dnu ekrana (npr. let).
+      const covered = [...document.querySelectorAll("[data-no-sticky]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < vh && r.bottom > 0;
+      });
+      setShow(window.scrollY > 900 && !nearEnd && !covered);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

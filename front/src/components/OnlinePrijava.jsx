@@ -1,5 +1,6 @@
 // OnlinePrijava.jsx
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "../site/smooth";
 import { labelCls as baseLabelCls, inputCls as baseInputCls, ArrowRightIcon, CheckIcon } from "./ui";
 import { useTranslation } from "../i18n/LanguageContext";
 import programItems from "../data/programItems";
@@ -182,7 +183,7 @@ export default function OnlinePrijava({
     }
     onSubmit(payload);
     setStep("done");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTarget(0);
   };
 
   const labelCls = baseLabelCls;

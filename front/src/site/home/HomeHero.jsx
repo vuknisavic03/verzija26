@@ -1,11 +1,11 @@
 // HomeHero.jsx — žuto nebo, ogroman natpis i Amerika u krugu sunca.
 // Dok skroluješ, krug se širi preko celog ekrana i uvodi te u video; na kraju izađu brojke.
 // Uz smanjen pokret: isti sadržaj, bez scene (krug miruje, brojke ispod).
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "../../i18n/LanguageContext";
-import { CountUp, Marquee, SplitReveal, useReducedMotion, useScrollProgress } from "../motion";
-import { APPLY, Btn, CheckMark, PLANE_PATH, cx } from "../ui";
-import { DriftingClouds } from "../decor";
+import { CountUp, Marquee, SplitReveal, useMedia, useReducedMotion, useScrollProgress } from "../motion";
+import { APPLY, Btn, CheckMark, cx } from "../ui";
+import Airliner from "../Airliner";
 
 const PROMISES = ["Prijava je besplatna", "Novac nazad ako viza ne bude odobrena", "Plaćanje na rate"];
 const BOARD = [
@@ -23,9 +23,21 @@ const smooth = (a, b, x) => {
 const lerp = (a, b, k) => a + (b - a) * k;
 
 function Video({ poster }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play?.().catch(() => {});
+      else v.pause?.();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   return (
     <>
       <video
+        ref={ref}
         className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
         poster={poster}
         autoPlay
@@ -44,32 +56,55 @@ function Video({ poster }) {
   );
 }
 
-/** Kružni natpis oko sunca (dekoracija). */
+/**
+ * Kružni natpis oko sunca i avion koji ga obleće (dekoracija).
+ * Svaki sloj koji se vrti je zaseban HTML element — rotaciju radi grafička karta, bez ponovnog crtanja SVG-a.
+ */
 function Ring({ className = "" }) {
   return (
-    <svg viewBox="0 0 200 200" className={cx("overflow-visible", className)} aria-hidden="true">
-      <defs>
-        <path id="hero-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
-      </defs>
-      <g className="origin-center animate-[spin-slow_38s_linear_infinite]" style={{ transformBox: "view-box" }}>
-        <text className="font-poster" fontSize="13" fontWeight="800" letterSpacing="2.2" fill="currentColor">
-          <textPath href="#hero-ring">Prijave za leto 2027. su otvorene • Prijave za leto 2027. su otvorene •</textPath>
-        </text>
-      </g>
-      {/* Avion obleće sunce u suprotnom smeru, po isprekidanoj orbiti */}
-      <circle cx="100" cy="100" r="106" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="1.5 5" strokeLinecap="round" />
-      <g className="origin-center animate-[spin-slow_14s_linear_infinite_reverse]" style={{ transformBox: "view-box" }}>
-        <g transform="translate(100 -6) rotate(180) translate(-9 -9) scale(0.75)">
-          <path d={PLANE_PATH} transform="rotate(90 12 12)" fill="currentColor" />
-        </g>
-      </g>
-    </svg>
+    <div className={cx("relative", className)} aria-hidden="true">
+      <div className="absolute inset-0 animate-[spin-slow_38s_linear_infinite] will-change-transform">
+        <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible">
+          <defs>
+            <path id="hero-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
+          </defs>
+          <text className="font-poster" fontSize="13" fontWeight="800" letterSpacing="2.2" fill="currentColor">
+            <textPath href="#hero-ring">Prijave za leto 2027. su otvorene • Prijave za leto 2027. su otvorene •</textPath>
+          </text>
+        </svg>
+      </div>
+      {/* isprekidana orbita */}
+      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full overflow-visible">
+        <circle cx="100" cy="100" r="109" fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="1.5 5" strokeLinecap="round" />
+      </svg>
+      {/* Avion obleće sunce u suprotnom smeru; za njim ostaje trag koji bledi, a ispod njega senka. */}
+      <div className="absolute inset-0 animate-[spin-slow_16s_linear_infinite_reverse] will-change-transform">
+        <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible">
+          <defs>
+            <linearGradient id="hero-trail" gradientUnits="userSpaceOnUse" x1="113" y1="-8" x2="199" y2="54">
+              <stop offset="0" stopColor="#231f20" stopOpacity="0.7" />
+              <stop offset="1" stopColor="#231f20" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M113 -8.2A109 109 0 0 1 198.8 53.9" fill="none" stroke="url(#hero-trail)" strokeWidth="2.2" strokeLinecap="round" />
+          <g transform="translate(103 -5) rotate(180) translate(-13 -13)" opacity="0.16">
+            <Airliner width="26" height="26" tone="dark" />
+          </g>
+          <g transform="translate(100 -9) rotate(180) translate(-13 -13)">
+            <Airliner width="26" height="26" />
+          </g>
+        </svg>
+      </div>
+    </div>
   );
 }
 
 export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg" }) {
   const { t } = useTranslation();
-  const reduced = useReducedMotion();
+  // Bez scene: uz smanjen pokret, i na položenom telefonu (nizak ekran ne može da primi naslov, krug i dugmad).
+  const reducedMotion = useReducedMotion();
+  const short = useMedia("(max-height: 520px) and (orientation: landscape)");
+  const reduced = reducedMotion || short;
   const go = (href) => (e) => onNavigate(e, href);
 
   const scene = useRef(null);
@@ -83,6 +118,31 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
   const [statsOn, setStatsOn] = useState(false);
   const statsOnRef = useRef(false);
   const anchorD = useRef(null);
+
+  // Dubina uz miš (desktop): video u krugu, kružni natpis i naslov blago se pomeraju različitom brzinom.
+  useEffect(() => {
+    const el = scene.current;
+    if (!el || reduced || !window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      el.style.setProperty("--mx", x.toFixed(4));
+      el.style.setProperty("--my", y.toFixed(4));
+      raf = Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    const onMove = (e) => {
+      if (window.scrollY > window.innerHeight * 1.6) return; // daleko od uvoda — ništa ne računa
+      tx = (e.clientX / window.innerWidth) * 2 - 1;
+      ty = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
 
   useScrollProgress(
     scene,
@@ -106,7 +166,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
       // Sredina kadra (točak) prati krug dok je mali, pa se vraća na sredinu ekrana.
       if (media.current) {
         const k = 1 - g;
-        media.current.style.transform = `translate3d(${(cx0 - vw / 2) * k}px, ${(cy0 - vh / 2) * k}px, 0) scale(${1 + 0.16 * k})`;
+        media.current.style.transform = `translate3d(${(cx0 - vw / 2) * k}px, ${(cy0 - vh / 2) * k}px, 0) scale(${1.04 + 0.16 * k})`;
       }
       if (ring.current) {
         const size = r0 * 2 + pad * 2;
@@ -128,8 +188,8 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
         stats.current.style.transform = `translate3d(0, ${(1 - s) * 40}px, 0)`;
         stats.current.style.pointerEvents = s > 0.5 ? "" : "none";
       }
-      // Brojke kreću da broje tek kad se pojave.
-      if (s > 0.4 && !statsOnRef.current) {
+      // Brojke kreću da broje čim počnu da se pojavljuju (nikad ne stoje na nuli).
+      if (s > 0.01 && !statsOnRef.current) {
         statsOnRef.current = true;
         setStatsOn(true);
       }
@@ -143,7 +203,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
   const titleLines = colon > 0 && colon < title.length - 1 ? [title.slice(0, colon + 1), title.slice(colon + 1).trim()] : title;
 
   const headline = (
-    <div ref={copy} className={cx("relative z-10 flex flex-col justify-between pb-6 pt-24 sm:pb-12 sm:pt-32 lg:pt-36", reduced ? "gap-10" : "h-full gap-6")}>
+    <div ref={copy} className={cx("relative z-10 flex flex-col justify-between pb-6 pt-24 sm:pb-12 sm:pt-32 lg:pt-36", reduced ? "gap-10" : "h-full gap-6 [translate:calc(var(--mx,0)*-7px)_calc(var(--my,0)*-5px)]")}>
       {/* Prazna polja u koja se upisuje početni krug (telefon: između naslova i akcija; desktop: desno). */}
       <div ref={anchorD} className="pointer-events-none absolute right-[3%] top-[18%] hidden h-[74%] w-[40%] lg:block" aria-hidden="true" />
       <div className="px-5 sm:px-8 lg:px-12">
@@ -151,21 +211,22 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
           as="h1"
           immediate
           text={titleLines}
-          className="font-poster max-w-[13ch] text-[clamp(3rem,11.4vw,6rem)] font-black leading-[0.84] tracking-[-0.015em] text-ink sm:text-[clamp(4rem,10vw,7rem)] lg:max-w-[12ch] lg:text-[clamp(5rem,8.4vw,9.4rem)]"
+          className="font-poster max-w-[13ch] text-[clamp(2.7rem,min(11.4vw,7.4svh),6rem)] font-black leading-[0.92] tracking-[-0.015em] text-ink sm:text-[clamp(3.4rem,min(10vw,8.4svh),7rem)] lg:max-w-[12ch] lg:text-[clamp(3.8rem,min(8.2vw,12.6svh),9.4rem)]"
         />
       </div>
-      <div ref={anchorM} className="pointer-events-none min-h-0 flex-1 lg:hidden" aria-hidden="true" />
+      {!reduced && <div ref={anchorM} className="pointer-events-none min-h-0 flex-1 lg:hidden" aria-hidden="true" />}
       <div className={cx("flex flex-col gap-5 px-5 sm:gap-6 sm:px-8 lg:px-12", !reduced && "lg:max-w-[58%]")}>
         <p className="max-w-[34rem] text-[16px] leading-relaxed text-ink/80 sm:text-lg">{t("hero.subtitle")}</p>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        {/* na telefonu dugmad ostavljaju mesta za dugme ćaskanja u donjem desnom uglu */}
+        <div className="flex flex-col gap-3 max-sm:pr-16 sm:flex-row">
           <Btn size="lg" variant="ink" href={APPLY} onClick={go(APPLY)}>
             {t("hero.ctaApply")}
           </Btn>
-          <Btn size="lg" variant="line" href="#zarada" className="text-ink max-lg:[@media(max-height:760px)]:hidden">
+          <Btn size="lg" variant="line" href="#zarada" className="text-ink max-sm:self-start max-lg:[@media(max-height:760px)]:hidden">
             Izračunaj zaradu
           </Btn>
         </div>
-        <ul className="hidden flex-wrap gap-x-6 gap-y-2 sm:flex">
+        <ul className="hidden flex-wrap gap-x-6 gap-y-2 sm:flex [@media(max-height:640px)]:hidden">
           {PROMISES.map((x) => (
             <li key={x} className="flex items-center gap-2 text-[15px] font-medium text-ink">
               <CheckMark className="h-4 w-4" />
@@ -181,7 +242,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
     <dl className="grid grid-cols-3 gap-4 sm:gap-10">
       {BOARD.map((b) => (
         <div key={b.label} className={cx("border-t-[3px] pt-4", light ? "border-brand" : "border-ink")}>
-          <dd className={cx("font-poster text-[clamp(2.8rem,8vw,7.5rem)] font-black leading-[0.85]", light ? "text-brand" : "text-ink")}>
+          <dd className={cx("font-poster text-[clamp(2.8rem,8vw,7.5rem)] font-black leading-[0.95]", light ? "text-brand" : "text-ink")}>
             <CountUp value={b.value} active={active} />
           </dd>
           <dt className={cx("mt-2 text-[14px] leading-snug sm:text-base", light ? "text-white/85" : "text-ink/75")}>{b.label}</dt>
@@ -197,7 +258,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
           <div className="relative grid lg:grid-cols-12">
             <div className="lg:col-span-7">{headline}</div>
             <div className="relative px-5 pb-14 pt-4 sm:px-8 lg:col-span-5 lg:flex lg:items-center lg:pt-28">
-              <div className="relative mx-auto aspect-square w-full max-w-[30rem] overflow-hidden rounded-full">
+              <div className="relative mx-auto aspect-square w-full max-w-[min(30rem,85svh)] overflow-hidden rounded-full">
                 <Video poster={poster} />
               </div>
             </div>
@@ -215,22 +276,14 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
     <>
       <section ref={scene} className="site relative h-[230svh] bg-brand" aria-label={title}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <DriftingClouds
-            className="text-white/70"
-            items={[
-              [14, 190, 70, 10],
-              [46, 130, 85, 45],
-              [74, 240, 100, 70],
-            ]}
-          />
           {/* Amerika u krugu sunca */}
           <div ref={lens} className="absolute inset-0 overflow-hidden bg-ink will-change-[clip-path]" style={{ clipPath: "circle(0px at 76% 60%)" }}>
-            <div ref={media} className="absolute inset-0 will-change-transform">
+            <div ref={media} className="absolute inset-0 will-change-transform [translate:calc(var(--mx,0)*-16px)_calc(var(--my,0)*-12px)]">
               <Video poster={poster} />
             </div>
             <div ref={shade} className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/25 opacity-0" aria-hidden="true" />
           </div>
-          <div ref={ring} className="pointer-events-none absolute left-0 top-0 text-ink will-change-transform" aria-hidden="true">
+          <div ref={ring} className="pointer-events-none absolute left-0 top-0 text-ink will-change-transform [translate:calc(var(--mx,0)*20px)_calc(var(--my,0)*14px)]" aria-hidden="true">
             <Ring className="h-full w-full" />
           </div>
 

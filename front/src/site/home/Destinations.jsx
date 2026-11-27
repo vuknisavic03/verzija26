@@ -36,6 +36,9 @@ export default function Destinations({ onNavigate }) {
   const scene = useRef(null);
   const track = useRef(null);
   const bar = useRef(null);
+  const par = useRef([]);
+  const centers = useRef([]);
+  const lastTx = useRef(0);
   const [height, setHeight] = useState(null);
   const dist = useRef(0);
 
@@ -49,6 +52,12 @@ export default function Destinations({ onNavigate }) {
       if (!t) return;
       dist.current = Math.max(0, t.scrollWidth - window.innerWidth);
       setHeight(dist.current + window.innerHeight);
+      // Sredine lukova u traci (bez trenutnog pomeraja) — za paralaksu slika.
+      centers.current = par.current.map((el) => {
+        if (!el?.parentElement) return 0;
+        const r = el.parentElement.getBoundingClientRect();
+        return r.left + r.width / 2 - lastTx.current;
+      });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -60,8 +69,17 @@ export default function Destinations({ onNavigate }) {
   useScrollProgress(
     scene,
     (p) => {
-      if (track.current) track.current.style.transform = `translate3d(${-dist.current * p}px, 0, 0)`;
+      const tx = -dist.current * p;
+      lastTx.current = tx;
+      if (track.current) track.current.style.transform = `translate3d(${tx}px, 0, 0)`;
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+      // Slika u luku zaostaje za lukom: što je luk dalje od sredine ekrana, to je slika više pomerena.
+      const vw = window.innerWidth;
+      par.current.forEach((el, i) => {
+        if (!el) return;
+        const o = Math.max(-1, Math.min(1, ((centers.current[i] || 0) + tx - vw / 2) / vw));
+        el.style.transform = `translate3d(${(-o * 8).toFixed(2)}%, 0, 0) scale(1.2)`;
+      });
     },
     { mode: "pin", enabled: pinned }
   );
@@ -83,11 +101,13 @@ export default function Destinations({ onNavigate }) {
   );
 
   const cards = PLACES.map((p, i) => (
-    <li key={p.name} className={cx("w-[68vw] shrink-0 snap-start sm:w-[22rem] lg:w-[min(21rem,40svh)]", i % 2 === 1 && "lg:mt-20")}>
+    <li key={p.name} className={cx("w-[68vw] shrink-0 snap-start sm:w-[22rem] lg:w-[min(21rem,36svh)]", i % 2 === 1 && "lg:mt-[min(5rem,9svh)]")}>
       <a href={p.href} onClick={go(p.href)} className="group block">
         <CircleReveal delay={(i % 3) * 90}>
         <span className={cx("relative block aspect-[3/4.4] overflow-hidden bg-ink/10", SHAPES[i % SHAPES.length])}>
-          <img src={p.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
+          <span ref={(el) => (par.current[i] = el)} className={cx("block h-full w-full", pinned && "will-change-transform")} style={pinned ? { transform: "scale(1.2)" } : undefined}>
+            <img src={p.img} alt="" loading={pinned ? "eager" : "lazy"} fetchPriority="low" decoding="async" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
+          </span>
           <span className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
           <span className="absolute bottom-5 left-1/2 flex h-12 w-12 -translate-x-1/2 scale-0 items-center justify-center rounded-full bg-brand text-ink transition-transform duration-500 group-hover:scale-100" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -97,7 +117,7 @@ export default function Destinations({ onNavigate }) {
         </span>
         </CircleReveal>
         <span className="mt-4 block px-1">
-          <span className="font-poster block text-[2.1rem] font-extrabold leading-none text-ink">{p.name}</span>
+          <span className="font-poster block text-[2.1rem] font-extrabold leading-none text-ink lg:text-[clamp(1.7rem,3.6svh,2.1rem)]">{p.name}</span>
           <span className="mt-1 block text-[15px] text-ink/65">{p.state}</span>
         </span>
       </a>

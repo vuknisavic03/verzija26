@@ -98,6 +98,8 @@ export default function CooperationPage({
   return (
     <div className="bg-white">
       <PageIntro
+        photo="saradnja"
+        photoPosition="50% 45%"
         title={tx("coop.title", "Saradnja sa American Adventure")}
         lead={tx(
           "coop.subtitle",
@@ -136,7 +138,7 @@ export default function CooperationPage({
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9">
               {EMPLOYER_STATS.map((stat) => (
                 <div key={stat.label}>
-                  <dd className="font-poster text-[clamp(3.4rem,6vw,5rem)] font-black leading-[0.85] text-brand">
+                  <dd className="font-poster text-[clamp(3.4rem,6vw,5rem)] font-black leading-[0.95] text-brand">
                     <CountUp value={stat.value} />
                   </dd>
                   <dt className="mt-2 text-[14px] leading-snug text-white/75">{stat.label}</dt>

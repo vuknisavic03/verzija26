@@ -7,7 +7,6 @@ import defaultNavItems from "../data/navItems";
 import programItems from "../data/programItems";
 import { useReducedMotion, useScrollProgress } from "./motion";
 import { Wrap, cx } from "./ui";
-import { FlyBy } from "./decor";
 
 const Icon = {
   Instagram: (p) => (
@@ -96,7 +95,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
             <p className="text-[17px] text-white/60">Imaš pitanje? Pozovi, radnim danima od 9 do 17.</p>
             <a
               href={telHref(CONTACT.phones[1])}
-              className="font-poster mt-3 block whitespace-nowrap text-[clamp(2.6rem,8vw,7.4rem)] font-extrabold leading-[0.85] text-brand transition-[letter-spacing] duration-500 hover:tracking-[0.01em]"
+              className="font-poster mt-3 block whitespace-nowrap text-[clamp(2.6rem,8vw,7.4rem)] font-extrabold leading-[0.95] text-brand transition-[letter-spacing] duration-500 hover:tracking-[0.01em]"
             >
               {CONTACT.phones[1]}
             </a>
@@ -187,19 +186,9 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
 
       {/* Natpis i sunce koje izlazi iza njega */}
       <div ref={scene} className="relative mt-6 h-[30vw] overflow-hidden" aria-hidden="true">
-        <FlyBy
-          path="M -40 150 C 260 60, 640 170, 1040 40"
-          viewBox="0 0 1000 300"
-          duration={14}
-          once={false}
-          size={18}
-          className="inset-0 h-full w-full"
-          planeClass="text-white"
-          trailClass="text-white/15"
-        />
         <span ref={sun} className="absolute left-1/2 top-full block aspect-square w-[46vw] rounded-full bg-brand will-change-transform" style={{ transform: "translate3d(-50%, 0, 0)" }} />
-        <p className="font-poster absolute inset-x-0 bottom-[-0.06em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.8] tracking-[-0.02em] text-white">American Adventure</p>
-        <p ref={ink} className="font-poster absolute inset-x-0 bottom-[-0.06em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.8] tracking-[-0.02em] text-ink" style={{ clipPath: "circle(0 at 50% 50%)" }}>
+        <p className="font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.86] tracking-[-0.02em] text-white">American Adventure</p>
+        <p ref={ink} className="font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.86] tracking-[-0.02em] text-ink" style={{ clipPath: "circle(0 at 50% 50%)" }}>
           American Adventure
         </p>
       </div>

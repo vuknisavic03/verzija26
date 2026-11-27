@@ -2,6 +2,7 @@
 // Traka sa programima (žuto „sunce" klizi do izabranog), pa izabrani program: opis, uslovi i
 // tamna kartica sa činjenicama i prijavom. Work and Travel ima i poslove i česta pitanja.
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "./smooth";
 import { useTranslation } from "../i18n/LanguageContext";
 import jobItems from "../data/jobItems";
 import { SWT_FAQS } from "../data/faq";
@@ -244,7 +245,10 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
   // Pretraga iz zaglavlja vodi pravo na rezultate u bazi poslova.
   useEffect(() => {
     if (!initialSearch || !program.hasJobs) return;
-    const timer = setTimeout(() => document.getElementById("baza-poslova")?.scrollIntoView({ behavior: "smooth" }), 200);
+    const timer = setTimeout(() => {
+      const el = document.getElementById("baza-poslova");
+      if (el) scrollToTarget(el);
+    }, 200);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -258,7 +262,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
 
   return (
     <div className="bg-white">
-      <PageIntro title={tr("prog.title", "Programi i usluge")} lead={tr("prog.subtitle", "Izaberi program, pogledaj uslove i cenu, pa se prijavi. Prijava je besplatna.")} />
+      <PageIntro photo="programi" photoPosition="50% 42%" title={tr("prog.title", "Programi i usluge")} lead={tr("prog.subtitle", "Izaberi program, pogledaj uslove i cenu, pa se prijavi. Prijava je besplatna.")} />
 
       <PillBar label="Programi" items={ALL_PROGRAMS.map((p) => ({ id: p.id, label: tabLabel(p.title) }))} value={selectedId} onChange={setSelectedId} />
 
@@ -269,7 +273,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
               {program.badge && <Tag tone="sun">{program.badge}</Tag>}
               <span className="text-[15px] text-ink/65">{program.category}</span>
             </div>
-            <h2 className="font-poster mt-6 text-[clamp(3rem,6.4vw,6rem)] font-black leading-[0.86] text-ink">{program.title}</h2>
+            <h2 className="font-poster mt-6 text-[clamp(3rem,6.4vw,6rem)] font-black leading-[0.94] text-ink">{program.title}</h2>
             <p className="mt-6 text-xl leading-relaxed text-ink/75">{program.tagline}</p>
             <p className="mt-8 max-w-2xl text-[17px] leading-relaxed text-ink">{program.description}</p>
 

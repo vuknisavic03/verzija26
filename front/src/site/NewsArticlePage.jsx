@@ -51,7 +51,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
     return (
       <section className="bg-white pb-28 pt-40">
         <Wrap>
-          <h1 className="font-poster text-[clamp(3rem,8vw,6rem)] font-black leading-[0.85] text-ink">Ova vest ne postoji</h1>
+          <h1 className="font-poster text-[clamp(3rem,8vw,6rem)] font-black leading-[0.95] text-ink">Ova vest ne postoji</h1>
           <p className="mt-6 max-w-xl text-lg text-ink/70">Možda je uklonjena ili je adresa pogrešno upisana.</p>
           <Btn variant="ink" size="lg" className="mt-10" href={backHref} onClick={goBack}>
             {backLabel}
@@ -76,7 +76,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
             <Tag tone="sun">{item.category}</Tag>
             <time className="text-[14px] font-medium text-ink/65">{item.date}</time>
           </div>
-          <SplitReveal as="h1" immediate text={tr(item.title)} className="font-poster mt-8 max-w-[22ch] text-[clamp(2.8rem,6.2vw,6rem)] font-black leading-[0.88] text-ink" />
+          <SplitReveal as="h1" immediate text={tr(item.title)} className="font-poster mt-8 max-w-[22ch] text-[clamp(2.8rem,6.2vw,6rem)] font-black leading-[0.95] text-ink" />
         </Wrap>
       </header>
 
@@ -127,10 +127,12 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
                 const href = `/novosti/${r.slug}`;
                 return (
                   <article key={r.slug} className="group">
-                    <a href={href} onClick={(e) => onNavigate(e, href)} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-[1.75rem]">
-                      <NewsImage src={r.image} theme={r.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
+                    <a href={href} onClick={(e) => onNavigate(e, href)} tabIndex={-1} aria-hidden="true" className="px-scope block overflow-hidden rounded-[1.75rem]">
+                      <div className="px-img" style={{ "--py": "5%", "--ps": 1.1 }}>
+                        <NewsImage src={r.image} theme={r.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
+                      </div>
                     </a>
-                    <h3 className="font-poster mt-5 text-[1.9rem] font-extrabold leading-[0.95] text-ink">
+                    <h3 className="mt-5 text-[1.3rem] font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[1.4rem]">
                       <a href={href} onClick={(e) => onNavigate(e, href)} className="ln">
                         {tr(r.title)}
                       </a>

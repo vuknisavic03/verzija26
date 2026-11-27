@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { APPLY, Btn, CheckMark, Title, Wrap, cx } from "../ui";
 import { Reveal } from "../motion";
 import { Confetti } from "../decor";
+import { Drift, ParallaxPhoto } from "../parallax";
 
 const ELIG_Q = [
   { id: "student", q: "Redovan si student?", hint: "Fakultet, viša škola, master ili doktorske studije" },
@@ -55,6 +56,15 @@ export default function Eligibility({ onNavigate }) {
                 Tri pitanja, deset sekundi. Odgovori iskreno: uslove postavlja američki sponzor, ne mi.
               </p>
             </Reveal>
+            {/* Leto na poslu: dve fotografije koje plutaju različitom brzinom (dubina) */}
+            <div className="relative mt-14 hidden h-[25rem] lg:block" aria-hidden="true">
+              <Drift py="-36px" className="absolute left-0 top-0 w-[56%]">
+                <ParallaxPhoto name="posao-spasilac" alt="" sizes="(min-width: 1024px) 22vw, 0px" zoom={false} py="6%" className="aspect-[4/5] rounded-[2rem]" />
+              </Drift>
+              <Drift py="54px" className="absolute right-[4%] top-[34%] w-[42%]">
+                <ParallaxPhoto name="posao-sladoled" alt="" sizes="(min-width: 1024px) 16vw, 0px" zoom={false} py="6%" className="aspect-[4/5] rounded-[1.75rem] ring-[6px] ring-white" />
+              </Drift>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -97,7 +107,7 @@ export default function Eligibility({ onNavigate }) {
                     <p className="text-[15px] font-medium text-white/60">
                       Pitanje {step + 1} od {ELIG_Q.length}
                     </p>
-                    <p className="font-poster mt-3 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.9]">{ELIG_Q[step].q}</p>
+                    <p className="font-poster mt-3 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.95]">{ELIG_Q[step].q}</p>
                     <p className="mt-4 text-[16px] text-white/60">{ELIG_Q[step].hint}</p>
                     <div className="mt-9 grid grid-cols-2 gap-3 sm:max-w-md" role="group" aria-label={ELIG_Q[step].q}>
                       <button
@@ -118,7 +128,7 @@ export default function Eligibility({ onNavigate }) {
                   </div>
                 ) : ok ? (
                   <div className="animate-[quiz-in_.7s_cubic-bezier(0.16,1,0.3,1)_both]">
-                    <p className="font-poster text-[clamp(3rem,7vw,6rem)] font-black leading-[0.85]">Ispunjavaš uslove.</p>
+                    <p className="font-poster text-[clamp(3rem,7vw,6rem)] font-black leading-[0.95]">Ispunjavaš uslove.</p>
                     <p className="mt-5 max-w-md text-[17px] leading-relaxed text-ink/80">Brucoši treba da polože bar polovinu ispita. Ostalo proveravamo posle prijave, besplatno.</p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                       <Btn variant="ink" size="lg" href={APPLY} onClick={go(APPLY)}>
@@ -131,7 +141,7 @@ export default function Eligibility({ onNavigate }) {
                   </div>
                 ) : (
                   <div className="animate-[quiz-in_.7s_cubic-bezier(0.16,1,0.3,1)_both]">
-                    <p className="font-poster text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.9]">
+                    <p className="font-poster text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.95]">
                       {failed.id === "first" ? "Ove sezone Work and Travel ne ide." : "Za tebe je bolji drugi program."}
                     </p>
                     <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/70">

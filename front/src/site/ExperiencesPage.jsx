@@ -93,7 +93,7 @@ export default function ExperiencesPage({ items = experiencesData, onNavigate = 
 
   return (
     <>
-      <PageIntro title={t("exp.heading")} lead={t("exp.subtitle")} />
+      <PageIntro photo="iskustva" photoPosition="50% 62%" title={t("exp.heading")} lead={t("exp.subtitle")} />
 
       <section className="bg-white pb-20 sm:pb-28">
         <Wrap>
@@ -203,7 +203,7 @@ export function UsaHighlights({ onNavigate = () => {} }) {
               {US_STATES.map((state, i) => (
                 <Reveal as="li" key={state.id} delay={(i % 4) * 70} className="group flex flex-col rounded-[1.75rem] bg-white/[0.06] p-6 transition-colors duration-300 hover:bg-white/[0.1]">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-poster text-[4.2rem] font-black leading-[0.8] text-brand">{state.abbr}</span>
+                    <span className="font-poster text-[4.2rem] font-black leading-[0.9] text-brand">{state.abbr}</span>
                     <span className="pt-1 text-right text-[14px] text-white/60">{state.type}</span>
                   </div>
                   <h3 className="mt-5 text-[17px] font-semibold">{state.name}</h3>

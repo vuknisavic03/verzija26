@@ -46,7 +46,7 @@ export default function Offers({ onNavigate }) {
           </TLink>
         </div>
 
-        <ul className="mt-14 flex flex-col gap-3 lg:h-[36rem] lg:flex-row">
+        <ul className="mt-14 flex flex-col gap-3 lg:h-[min(36rem,calc(100svh-7rem))] lg:min-h-[30rem] lg:flex-row">
           {OFFERS.map((o, i) => {
             const on = active === i;
             return (
@@ -59,12 +59,17 @@ export default function Offers({ onNavigate }) {
                   on ? "lg:grow-[2.4]" : "lg:grow"
                 )}
               >
-                <img
-                  src={o.img}
-                  alt=""
-                  loading="lazy"
-                  className={cx("absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "scale-100" : "scale-110")}
-                />
+                <div className="px-scope absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+                  <div className="px-img absolute inset-0" style={{ "--py": "6%", "--ps": 1.14 }}>
+                    <img
+                      src={o.img}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={cx("h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "scale-100" : "scale-110")}
+                    />
+                  </div>
+                </div>
                 <span
                   className={cx(
                     "absolute inset-0 -z-10 transition-colors duration-700",
@@ -87,7 +92,7 @@ export default function Offers({ onNavigate }) {
                     {o.title}
                   </span>
                   <div className={cx("transition-opacity duration-500", on ? "lg:opacity-100 lg:delay-200" : "lg:opacity-0")}>
-                    <h3 className="font-poster text-[clamp(2.6rem,4.4vw,4.4rem)] font-extrabold leading-[0.88]">{o.title}</h3>
+                    <h3 className="font-poster text-[clamp(2.6rem,4.4vw,4.4rem)] font-extrabold leading-[0.95]">{o.title}</h3>
                     <div className={cx("transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "lg:translate-y-0 lg:opacity-100" : "lg:translate-y-6 lg:opacity-0")}>
                       <p className={cx("mt-5 max-w-md text-[16px] leading-relaxed", i === 0 ? "text-ink/80" : "text-white/80")}>{o.text}</p>
                       <span className="ln-static mt-6 inline-block text-[15px] font-semibold">Kako funkcioniše</span>

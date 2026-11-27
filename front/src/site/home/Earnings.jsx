@@ -124,7 +124,11 @@ export default function Earnings({ onNavigate }) {
             </div>
 
             <div className="relative isolate lg:col-span-7">
-              <Sunburst className="absolute -left-24 -top-36 -z-10 h-[30rem] w-[30rem] text-brand/[0.07] sm:-left-10" />
+              <div className="px-scope absolute -left-24 -top-36 -z-10 h-[30rem] w-[30rem] sm:-left-10" aria-hidden="true">
+                <div className="px-spin h-full w-full" style={{ "--pr": "70deg" }}>
+                  <Sunburst className="h-full w-full text-brand/[0.08]" />
+                </div>
+              </div>
               <p className="text-[17px] text-white/70">Ostaje ti</p>
               <p
                 className={cx(

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Reveal } from "../motion";
 import { Fold, PlusSun, Title, Wrap, cx } from "../ui";
-import { DriftingClouds } from "../decor";
 
 const OBJECTIONS = [
   { q: "Nemam novca unapred", a: "Program se plaća na rate. Uz „Platiš kad zaradiš“ veći deo plaćaš po povratku, a uz opciju „20% do vize“ ostatak tek kad dobiješ vizu." },
@@ -20,15 +19,6 @@ export default function Objections() {
 
   return (
     <section className="site relative isolate overflow-hidden bg-brand py-24 text-ink sm:py-32">
-      <DriftingClouds
-        className="-z-10 text-white/80"
-        items={[
-          [6, 260, 80, 0],
-          [36, 180, 95, 40],
-          [62, 340, 120, 75],
-          [84, 220, 88, 20],
-        ]}
-      />
       <Wrap>
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <Title text="Šta te koči?" size="xxl" className="lg:col-span-8" />

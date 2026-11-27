@@ -1,9 +1,12 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import SiteHeader from "./site/SiteHeader";
 import SiteFooter from "./site/SiteFooter";
 import HomePage from "./site/HomePage";
 import { SplitReveal } from "./site/motion";
 import { CursorSun } from "./site/decor";
+import { SunWipe, canWipe, runWipe } from "./site/wipe";
+import SmoothScroll, { scrollToTarget } from "./site/smooth";
 import { Btn } from "./site/ui";
 import navItems from "./data/navItems";
 // Direktno iz session modula (ne iz zbirnog index-a) da početni paket ne povuče ceo store.
@@ -18,19 +21,34 @@ import {
 } from "./data/candidateStore/session";
 
 // Sve osim početne se učitava tek kad zatreba — posetilac ne preuzima admin panel i portal.
-const ProgramsPage = lazy(() => import("./site/ProgramsPage"));
-const Discounts = lazy(() => import("./site/DiscountsPage"));
-const Cooperation = lazy(() => import("./site/CooperationPage"));
-const ExperiencesPage = lazy(() => import("./site/ExperiencesPage"));
-const News = lazy(() => import("./site/NewsPage"));
-const NewsArticle = lazy(() => import("./site/NewsArticlePage"));
-const Contact = lazy(() => import("./site/ContactPage"));
-const Login = lazy(() => import("./components/Login"));
-const ForgotPassword = lazy(() => import("./components/ForgotPassword"));
-const ResetPassword = lazy(() => import("./components/ResetPassword"));
-const VerifyEmail = lazy(() => import("./components/VerifyEmail"));
-const Register = lazy(() => import("./components/Register"));
-const OnlinePrijava = lazy(() => import("./components/OnlinePrijava"));
+const load = {
+  programs: () => import("./site/ProgramsPage"),
+  discounts: () => import("./site/DiscountsPage"),
+  cooperation: () => import("./site/CooperationPage"),
+  experiences: () => import("./site/ExperiencesPage"),
+  news: () => import("./site/NewsPage"),
+  article: () => import("./site/NewsArticlePage"),
+  contact: () => import("./site/ContactPage"),
+  login: () => import("./components/Login"),
+  forgot: () => import("./components/ForgotPassword"),
+  reset: () => import("./components/ResetPassword"),
+  verify: () => import("./components/VerifyEmail"),
+  register: () => import("./components/Register"),
+  apply: () => import("./components/OnlinePrijava"),
+};
+const ProgramsPage = lazy(load.programs);
+const Discounts = lazy(load.discounts);
+const Cooperation = lazy(load.cooperation);
+const ExperiencesPage = lazy(load.experiences);
+const News = lazy(load.news);
+const NewsArticle = lazy(load.article);
+const Contact = lazy(load.contact);
+const Login = lazy(load.login);
+const ForgotPassword = lazy(load.forgot);
+const ResetPassword = lazy(load.reset);
+const VerifyEmail = lazy(load.verify);
+const Register = lazy(load.register);
+const OnlinePrijava = lazy(load.apply);
 const Dashboard = lazy(() => import("./components/Dashboard"));
 const AdminPanel = lazy(() => import("./components/AdminPanel"));
 const ChatWidget = lazy(() => import("./components/ChatWidget"));
@@ -61,6 +79,31 @@ const TITLES = {
   "/profil": "Moj profil",
   "/admin": "Admin portal",
 };
+
+// Prelaz između strana: kod strane koji treba učitati i ime koje se pojavi na suncu.
+const ROUTE_LOAD = {
+  "/programi": load.programs,
+  "/akcije": load.discounts,
+  "/popusti": load.discounts,
+  "/saradnja": load.cooperation,
+  "/foto-story": load.experiences,
+  "/iskustva": load.experiences,
+  "/novosti": load.news,
+  "/vesti": load.news,
+  "/kontakt": load.contact,
+  "/prijava": load.login,
+  "/zaboravljena-lozinka": load.forgot,
+  "/nova-lozinka": load.reset,
+  "/potvrda-emaila": load.verify,
+  "/registracija": load.register,
+  "/prijava-online": load.apply,
+};
+const WIPE_NAMES = { "/": "Leto u Americi", "/akcije": "Akcije", "/popusti": "Akcije", "/foto-story": "Iskustva", "/iskustva": "Iskustva", "/prijava": "Prijava", "/prijava-online": "Online prijava", "/registracija": "Aktivacija naloga" };
+const PRIVATE_PATHS = ["/profil", "/nalog", "/admin"];
+const pathOf = (href) => href.split("?")[0].split("#")[0] || "/";
+const isArticle = (path) => /^\/(novosti|vesti)\/.+/.test(path);
+const wipeName = (path) => WIPE_NAMES[path] || (isArticle(path) ? "Novosti" : TITLES[path]) || "";
+const preload = (path) => (isArticle(path) ? load.article() : ROUTE_LOAD[path]?.()) || null;
 
 // Pretraga iz zaglavlja: naziv programa vodi na program, sve ostalo na vesti i vodiče.
 const PROGRAM_WORDS = ["work and travel", "work & travel", "internship", "training", "high school", "srednj", "au pair", "h-2b", "australi", "dual", "posao", "poslov", "lifeguard", "spasila"];
@@ -140,6 +183,24 @@ export default function App() {
 
   const handleNavigate = (e, href) => {
     e?.preventDefault?.();
+    if (!href) return;
+    const from = pathOf(activeHref);
+    const to = pathOf(href);
+    // Prelaz sa suncem samo između strana javnog sajta (ne u portal i admin, ne za skok unutar iste strane).
+    const privateHop = PRIVATE_PATHS.includes(to) || PRIVATE_PATHS.includes(from) || (loggedIn && to === "/prijava");
+    if (to !== from && !privateHop && canWipe()) {
+      const hasPoint = e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0);
+      runWipe({
+        point: hasPoint ? { x: e.clientX, y: e.clientY } : null,
+        name: wipeName(to),
+        ready: preload(to),
+        swap: () => {
+          flushSync(() => navigateTo(href));
+          if (!href.includes("#")) scrollToTarget(0, { immediate: true });
+        },
+      });
+      return;
+    }
     navigateTo(href);
   };
 
@@ -239,10 +300,13 @@ export default function App() {
   // Skrol: na anker ako postoji, inače na vrh (odmah — animiran skrol preko nove strane samo smeta).
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollToTarget(0, { immediate: true });
       return;
     }
-    const timer = setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 150);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(hash);
+      if (el) scrollToTarget(el);
+    }, 150);
     return () => clearTimeout(timer);
   }, [basePath, hash]);
 
@@ -395,6 +459,8 @@ export default function App() {
 
       <SiteFooter onNavigate={handleNavigate} />
       <CursorSun />
+      <SunWipe />
+      <SmoothScroll />
 
       <Suspense fallback={null}>
         <ChatWidget />
