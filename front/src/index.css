@@ -357,6 +357,83 @@ body[data-menu="open"] .chat-fab {
   }
 }
 
+/* ——— Tekst javnog sajta: uloge umesto sitnog „body" teksta ———
+   t-lead     uvod sekcije: natpisno pismo, krupno (24 → 36 px)
+   t-lead-sm  opisi u karticama, podnaslovi, odgovori kviza (21 → 27 px)
+   t-body     duži tekst (odgovori, opisi programa): Onest 17 → 19 px
+   t-note     napomene i sitna objašnjenja: Onest 15 → 16 px
+   t-label    oznake („Pitanje 1 od 3", naslovi kolona): natpisno pismo, polukrupno
+   t-link     samostalni linkovi („Kako funkcioniše", „Svi popusti"): natpisno pismo */
+@utility t-lead {
+  font-family: var(--font-poster);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.15rem + 1.3vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: 0.004em;
+  text-wrap: pretty;
+}
+@utility t-lead-sm {
+  font-family: var(--font-poster);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: 0.006em;
+  text-wrap: pretty;
+}
+@utility t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.6;
+  letter-spacing: -0.006em;
+}
+@utility t-note {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+  line-height: 1.55;
+}
+@utility t-label {
+  font-family: var(--font-poster);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  line-height: 1.1;
+  letter-spacing: 0.012em;
+}
+@utility t-link {
+  font-family: var(--font-poster);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.55rem);
+  line-height: 1.1;
+  letter-spacing: 0.012em;
+}
+
+/* Uvod u heroju: na niskim ekranima (laptop 1366×657) manji, da naslov, uvod i dugmad stanu. */
+.hero-lead {
+  font-size: min(clamp(1.6rem, 1.15rem + 1.3vw, 2.3rem), 4.6svh);
+}
+
+/* Spoj panela sa sekcijom u boji ispod: donji pojas pozadine (iza zaobljenih uglova i bočnih margina)
+   je boje sledeće sekcije, pa panel „sedi" na njoj umesto belih uglova. */
+@layer components {
+  .join-b {
+    --join: 3rem;
+    background-color: #fff;
+    background-image: linear-gradient(to bottom, transparent calc(100% - var(--join)), var(--join-c, #fff) calc(100% - var(--join)));
+  }
+  @media (min-width: 640px) {
+    .join-b {
+      --join: 4.5rem;
+    }
+  }
+  .join-brand {
+    --join-c: var(--color-brand);
+  }
+  .join-ink {
+    --join-c: var(--color-ink);
+  }
+}
+
 /* Dok je mobilni meni otvoren, lepljivo dugme za prijavu se sklanja. */
 body[data-menu="open"] .sticky-apply {
   display: none;

@@ -13,7 +13,7 @@ export default function ClosingCta({
   id,
 }) {
   return (
-    <section id={id} className="site scroll-mt-24 bg-white px-2 pb-2 pt-2 sm:px-4 sm:pb-4">
+    <section id={id} className="site join-b join-ink scroll-mt-24 px-2 pb-2 pt-2 sm:px-4 sm:pb-4">
       <div
         className="px-scope relative isolate flex min-h-[min(94svh,54rem)] flex-col justify-end overflow-hidden rounded-[2.5rem] text-white sm:min-h-[min(100svh,58rem)] sm:rounded-[3.5rem]"
         style={{ backgroundColor: PHOTOS["grad-zalazak"].color }}
@@ -26,12 +26,12 @@ export default function ClosingCta({
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <Title text={title} size="xxl" className="max-w-[13ch] lg:col-span-7" />
             <div className="lg:col-span-5 lg:pb-2">
-              <p className="max-w-xl text-lg leading-relaxed text-white/80">{text}</p>
+              <p className="t-lead max-w-[30rem] text-white">{text}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <Btn variant="dark" size="lg" href={href} onClick={(e) => onNavigate(e, href)}>
                   {label}
                 </Btn>
-                <a href="tel:+381641072004" className="ln-static text-[16px] font-semibold text-white">
+                <a href="tel:+381641072004" className="ln-static t-link text-white">
                   ili pozovi 064 107 2004
                 </a>
               </div>

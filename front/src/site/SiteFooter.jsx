@@ -61,8 +61,8 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
     onNavigate(e, href);
   };
 
-  const colTitle = "mb-5 text-[14px] font-medium text-white/60";
-  const colLink = "ln text-[15px] text-white/85 hover:text-white";
+  const colTitle = "t-label mb-5 text-white/60";
+  const colLink = "ln text-[16px] text-white/85 hover:text-white";
 
   return (
     <footer className="site relative isolate overflow-hidden bg-ink text-white">
@@ -70,7 +70,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
         {/* Najkraći put do nas */}
         <div className="grid gap-10 border-b border-white/12 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="text-[17px] text-white/60">Imaš pitanje? Pozovi, radnim danima od 9 do 17.</p>
+            <p className="t-lead-sm text-white/80">Imaš pitanje? Pozovi, radnim danima od 9 do 17.</p>
             <a
               href={telHref(CONTACT.phones[1])}
               className="font-poster mt-3 block whitespace-nowrap text-[clamp(2.6rem,8vw,7.4rem)] font-extrabold leading-[0.95] text-brand transition-[letter-spacing] duration-500 hover:tracking-[0.01em]"
@@ -79,7 +79,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
             </a>
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <a href={`mailto:${CONTACT.email}`} className="ln text-xl font-semibold text-white">
+            <a href={`mailto:${CONTACT.email}`} className="ln t-link text-white">
               {CONTACT.email}
             </a>
           </div>
@@ -90,7 +90,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
             <a href={logoHref} onClick={go(logoHref)} aria-label={t("a11y.home") || "Početna"} className="inline-flex text-brand">
               <Logo className="h-14 w-auto" />
             </a>
-            <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/60">{t("footer.tagline")}</p>
+            <p className="mt-5 max-w-xs text-[16px] leading-relaxed text-white/70">{t("footer.tagline")}</p>
             <p className={cx(colTitle, "mb-3 mt-9")}>{t("footer.followTitle") || "Prati nas"}</p>
             <ul className="flex gap-2">
               {SOCIALS.map(({ name, href }) => {
@@ -140,7 +140,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
 
           <div className="lg:col-span-3">
             <h3 className={colTitle}>{t("footer.contactTitle")}</h3>
-            <address className="space-y-4 text-[15px] not-italic leading-relaxed text-white/85">
+            <address className="space-y-4 text-[16px] not-italic leading-relaxed text-white/85">
               <p>
                 <span className="block font-semibold text-white">{CONTACT.city}</span>
                 {CONTACT.address}
@@ -168,13 +168,10 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
       </div>
 
       <div className="relative bg-ink">
-        <Wrap className="flex flex-col items-start justify-between gap-2 py-6 text-[14px] text-white/60 sm:flex-row sm:items-center">
+        <Wrap className="py-6 text-[14px] text-white/60">
           <p>
             © {year} American Adventure DOO. {t("footer.rights")}
           </p>
-          <a href="/admin" onClick={go("/admin")} className="ln hover:text-white">
-            {t("footer.staff")}
-          </a>
         </Wrap>
       </div>
     </footer>

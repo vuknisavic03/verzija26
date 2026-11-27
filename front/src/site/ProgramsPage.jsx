@@ -23,7 +23,7 @@ function SectionHead({ title, lead, children }) {
   return (
     <div className="lg:col-span-4">
       <Title text={title} size="lg" className="text-ink" />
-      {lead && <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-ink/65">{lead}</p>}
+      {lead && <p className="t-lead mt-5 max-w-[24rem] text-ink">{lead}</p>}
       {children}
     </div>
   );
@@ -31,14 +31,14 @@ function SectionHead({ title, lead, children }) {
 
 /** Vrste poslova i mesta (izvor: workandtravel.rs) — bez pojedinačnih ponuda dok ih backend ne servira. */
 function JobTypes() {
-  const chip = "rounded-full bg-ink/[0.06] px-4 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-brand";
+  const chip = "rounded-full bg-ink/[0.06] px-4 py-2.5 text-[16px] font-medium text-ink transition-colors hover:bg-brand";
   return (
     <section id="baza-poslova" className="scroll-mt-40 border-t border-ink/10 py-20 sm:py-24">
       <Wrap className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <SectionHead title="Poslovi i mesta" lead="Poslovi su sezonski, u turističkim mestima. Konkretne ponude sa satnicom i smeštajem dobijaš posle prijave." />
         <div className="space-y-10 lg:col-span-8">
           <div>
-            <h3 className="text-[15px] font-medium text-ink/65">Najčešće pozicije</h3>
+            <h3 className="t-label text-ink/70">Najčešće pozicije</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {JOB_TYPES.map((x) => (
                 <li key={x} className={chip}>
@@ -48,7 +48,7 @@ function JobTypes() {
             </ul>
           </div>
           <div>
-            <h3 className="text-[15px] font-medium text-ink/65">Gde naši studenti rade</h3>
+            <h3 className="t-label text-ink/70">Gde naši studenti rade</h3>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
               {JOB_PLACES.map((x) => (
                 <li key={x} className="font-poster text-[2.2rem] font-extrabold leading-tight text-ink">
@@ -89,7 +89,7 @@ function ProgramDetails({ programId }) {
       <Wrap className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <SectionHead title="Sve o programu" lead="Uslovi, cene, koraci i pravila programa, u celosti.">
           {files.length > 0 && (
-            <ul className="mt-7 space-y-2.5 text-[15px]">
+            <ul className="mt-7 space-y-2.5 text-[16px]">
               {files.map((f) => (
                 <li key={f}>
                   <a href={f} target="_blank" rel="noreferrer" className="ln-static font-medium text-ink">
@@ -105,11 +105,11 @@ function ProgramDetails({ programId }) {
             {sections.map((sec, i) => (
               <li key={`${sec.title}-${i}`} className={cx("border-b-2 transition-colors duration-500", open === i ? "border-ink" : "border-ink/10")}>
                 <button type="button" aria-expanded={open === i} aria-controls={`det-${i}`} onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-6 py-5 text-left">
-                  <span className="text-[18px] font-semibold leading-snug tracking-[-0.015em] text-ink">{sec.title}</span>
+                  <span className="t-lead-sm text-ink">{sec.title}</span>
                   <PlusSun open={open === i} />
                 </button>
                 <Fold open={open === i} id={`det-${i}`}>
-                  <div className="max-w-2xl space-y-3 pb-7 text-[16px] leading-relaxed text-ink/70">
+                  <div className="t-body max-w-2xl space-y-3 pb-7 text-ink/80">
                     {sec.blocks.map((b, j) =>
                       b.startsWith("• ") ? (
                         <p key={j} className="flex gap-3">
@@ -126,7 +126,7 @@ function ProgramDetails({ programId }) {
             ))}
           </ul>
           {allSections.length > 8 && (
-            <button type="button" onClick={() => setShowAll((v) => !v)} className="ln-static mt-7 text-[16px] font-semibold text-ink">
+            <button type="button" onClick={() => setShowAll((v) => !v)} className="ln-static t-link mt-7 text-ink">
               {showAll ? "Prikaži manje" : `Prikaži sve teme (${allSections.length})`}
             </button>
           )}
@@ -156,7 +156,7 @@ function JobBoard({ initialSearch, onNavigate }) {
           <div className="max-w-xl">
             <Title text="Baza poslova u SAD" size="lg" className="text-ink" />
             <p className="mt-4 inline-flex rounded-full bg-brand px-3.5 py-1.5 text-[13px] font-semibold text-ink">Demo podaci — nisu stvarne ponude</p>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink/65">Ponuda proverenih poslodavaca sa obezbeđenim smeštajem i odličnim satnicama.</p>
+            <p className="t-lead-sm mt-4 text-ink/85">Ponuda proverenih poslodavaca sa obezbeđenim smeštajem i odličnim satnicama.</p>
           </div>
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
             <input type="search" placeholder="Pretraži poslove, gradove…" aria-label="Pretraga poslova" value={jobSearch} onChange={(e) => setJobSearch(e.target.value)} className={cx(field, "sm:w-64")} />
@@ -172,7 +172,7 @@ function JobBoard({ initialSearch, onNavigate }) {
 
         {filteredJobs.length === 0 ? (
           <div className="mt-10 rounded-[2rem] bg-ink/[0.04] px-6 py-14 text-center">
-            <p className="text-[17px] text-ink">Nijedan posao ne odgovara pretrazi.</p>
+            <p className="t-lead-sm text-ink">Nijedan posao ne odgovara pretrazi.</p>
             <Btn
               className="mt-5"
               onClick={() => {
@@ -190,19 +190,19 @@ function JobBoard({ initialSearch, onNavigate }) {
                 const jobHref = `/prijava-online?program=work-and-travel&job=${job.id}`;
                 return (
                   <article key={job.id} className="flex flex-col rounded-[1.75rem] bg-ink/[0.04] p-6 transition-colors duration-300 hover:bg-brand/30">
-                    <h3 className="text-[18px] font-semibold leading-snug text-ink">{job.title}</h3>
-                    <p className="mt-1 text-[14px] text-ink/65">
+                    <h3 className="t-lead-sm text-ink">{job.title}</h3>
+                    <p className="mt-1 text-[15px] text-ink/70">
                       {job.employer}, {job.city}
                     </p>
                     <p className="mt-5 flex items-baseline gap-3">
                       <span className="font-poster text-[2rem] font-extrabold leading-none text-ink">{job.wage}</span>
-                      <span className="text-[14px] text-ink/65">{job.hoursPerWeek}</span>
+                      <span className="text-[15px] text-ink/70">{job.hoursPerWeek}</span>
                     </p>
-                    <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/70">{job.summary}</p>
-                    <p className="mt-5 border-t border-ink/10 pt-4 text-[14px] text-ink/70">
+                    <p className="mt-4 flex-1 text-[16px] leading-relaxed text-ink/80">{job.summary}</p>
+                    <p className="mt-5 border-t border-ink/10 pt-4 text-[15px] text-ink/75">
                       <span className="text-ink/60">Smeštaj:</span> {job.housing}
                     </p>
-                    <a href={jobHref} onClick={(e) => onNavigate(e, jobHref)} className="ln-static mt-5 self-start text-[15px] font-semibold text-ink">
+                    <a href={jobHref} onClick={(e) => onNavigate(e, jobHref)} className="ln-static t-link mt-5 self-start text-ink">
                       Prijavi se za ovaj posao
                     </a>
                   </article>
@@ -270,16 +270,16 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
               {program.badge && <Tag tone="sun">{program.badge}</Tag>}
-              <span className="text-[15px] text-ink/65">{program.category}</span>
+              <span className="t-label text-ink/70">{program.category}</span>
             </div>
             <h2 className="font-poster mt-6 text-[clamp(3rem,6.4vw,6rem)] font-black leading-[0.94] text-ink">{program.title}</h2>
-            <p className="mt-6 text-xl leading-relaxed text-ink/75">{program.tagline}</p>
-            <p className="mt-8 max-w-2xl text-[17px] leading-relaxed text-ink">{program.description}</p>
+            <p className="t-lead mt-6 max-w-[34rem] text-ink">{program.tagline}</p>
+            <p className="t-body mt-8 max-w-2xl text-ink">{program.description}</p>
 
-            <h3 className="mt-14 text-[15px] font-semibold text-ink/65">Ključne prednosti i uslovi</h3>
+            <h3 className="t-label mt-14 text-ink/70">Ključne prednosti i uslovi</h3>
             <ul className="mt-5 space-y-3">
               {program.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-4 rounded-[1.25rem] bg-ink/[0.04] px-5 py-4 text-[16px] leading-relaxed text-ink">
+                <li key={item} className="t-body flex items-start gap-4 rounded-[1.25rem] bg-ink/[0.04] px-5 py-4 text-ink">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
                     <CheckMark className="h-3.5 w-3.5" />
                   </span>
@@ -295,13 +295,13 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
               <dl className="mt-8 space-y-6">
                 {facts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className="text-[14px] font-medium text-white/60">{fact.label}</dt>
-                    <dd className="mt-1.5 text-[16px] leading-snug text-white">{fact.value}</dd>
+                    <dt className="t-label text-white/60">{fact.label}</dt>
+                    <dd className="mt-1.5 text-[17px] leading-snug text-white">{fact.value}</dd>
                   </div>
                 ))}
                 {prices.length > 0 && (
                   <div>
-                    <dt className="text-[14px] font-medium text-white/60">Cena</dt>
+                    <dt className="t-label text-white/60">Cena</dt>
                     <dd className="mt-2 space-y-1">
                       {prices.map((x) => (
                         <span key={x} className="font-poster block text-[1.9rem] font-bold leading-[1.05] text-brand">
@@ -316,7 +316,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
                 <Btn variant="dark" size="lg" block href={applyHref} onClick={go(applyHref)}>
                   Prijavi se za ovaj program
                 </Btn>
-                <p className="mt-3 text-center text-[14px] text-white/65">Prijava je besplatna i ne obavezuje.</p>
+                <p className="t-note mt-3 text-center text-white/70">Prijava je besplatna i ne obavezuje.</p>
               </div>
             </div>
           </aside>

@@ -50,7 +50,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
       <section className="bg-white pb-28 pt-40">
         <Wrap>
           <h1 className="font-poster text-[clamp(3rem,8vw,6rem)] font-black leading-[0.95] text-ink">Ova vest ne postoji</h1>
-          <p className="mt-6 max-w-xl text-lg text-ink/70">Možda je uklonjena ili je adresa pogrešno upisana.</p>
+          <p className="t-lead mt-6 max-w-xl text-ink">Možda je uklonjena ili je adresa pogrešno upisana.</p>
           <Btn size="lg" className="mt-10" href={backHref} onClick={goBack}>
             {backLabel}
           </Btn>
@@ -72,7 +72,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
               {backLabel}
             </a>
             <Tag tone="sun">{item.category}</Tag>
-            <time className="text-[14px] font-medium text-ink/65">{item.date}</time>
+            <time className="text-[15px] font-medium text-ink/70">{item.date}</time>
           </div>
           <SplitReveal as="h1" immediate text={tr(item.title)} className="font-poster mt-8 max-w-[22ch] text-[clamp(2.8rem,6.2vw,6rem)] font-black leading-[0.95] text-ink" />
         </Wrap>
@@ -115,7 +115,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
           <Wrap>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="font-poster text-[clamp(2.4rem,4.4vw,4rem)] font-extrabold leading-[0.9] text-ink">Još iz rubrike {item.category}</h2>
-              <a href={backHref} onClick={goBack} className="ln-static text-[16px] font-semibold text-ink">
+              <a href={backHref} onClick={goBack} className="ln-static t-link text-ink">
                 Sve vesti
               </a>
             </div>

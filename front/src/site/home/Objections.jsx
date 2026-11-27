@@ -23,7 +23,7 @@ export default function Objections() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <Title text="Šta te koči?" size="xxl" className="lg:col-span-8" />
           <Reveal delay={120} className="lg:col-span-4">
-            <p className="max-w-sm text-lg leading-relaxed text-ink/75">Šest razloga zbog kojih studenti odlažu prijavu, i šta za svaki postoji.</p>
+            <p className="t-lead max-w-[26rem] text-ink">Šest razloga zbog kojih studenti odlažu prijavu, i šta za svaki postoji.</p>
           </Reveal>
         </div>
 
@@ -55,7 +55,7 @@ export default function Objections() {
           </ul>
           <div className="lg:col-span-6">
             <div id="obj-panel" role="tabpanel" aria-labelledby={`obj-tab-${active}`} className="sticky top-32 rounded-[2.5rem] bg-ink p-12 text-white">
-              <p key={active} className="animate-[quiz-in_.6s_cubic-bezier(0.16,1,0.3,1)_both] text-[clamp(1.5rem,2.2vw,2.1rem)] font-medium leading-[1.35]">
+              <p key={active} className="t-lead animate-[quiz-in_.6s_cubic-bezier(0.16,1,0.3,1)_both] text-white">
                 {OBJECTIONS[active].a}
               </p>
               <p className="mt-10 flex gap-1.5" aria-hidden="true">
@@ -82,7 +82,7 @@ export default function Objections() {
                 <PlusSun open={open === i} />
               </button>
               <Fold open={open === i} id={`obj-a-${i}`}>
-                <p className="pb-6 text-[17px] leading-relaxed text-ink/80">{o.a}</p>
+                <p className="t-lead-sm pb-6 text-ink">{o.a}</p>
               </Fold>
             </li>
           ))}

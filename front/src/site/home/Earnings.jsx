@@ -21,7 +21,7 @@ function Slider({ label, value, min, max, step, onChange, format, id }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[15px] text-white/70">
+        <label htmlFor={id} className="t-label text-white/80">
           {label}
         </label>
         <output htmlFor={id} className="font-poster text-[2.2rem] font-extrabold leading-none text-white tabular-nums">
@@ -51,7 +51,7 @@ function Slider({ label, value, min, max, step, onChange, format, id }) {
 function Line({ label, value, strong = false }) {
   return (
     <div className="flex items-baseline gap-3 py-2">
-      <dt className={cx("shrink-0 text-[15px]", strong ? "font-semibold text-ink" : "text-ink/70")}>{label}</dt>
+      <dt className={cx("shrink-0 text-[16px] sm:text-[17px]", strong ? "font-semibold text-ink" : "text-ink/75")}>{label}</dt>
       <span className="min-w-6 flex-1 -translate-y-1 border-b-2 border-dotted border-ink/20" aria-hidden="true" />
       <dd className="font-poster shrink-0 text-[1.6rem] font-bold leading-none tabular-nums text-ink">{value}</dd>
     </div>
@@ -95,7 +95,7 @@ export default function Earnings({ onNavigate }) {
         <Wrap>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <Title text={["Koliko ti ostaje", "posle leta"]} size="xl" className="lg:col-span-7" />
-            <p className="max-w-lg text-[17px] leading-relaxed text-white/70 lg:col-span-5">
+            <p className="t-lead max-w-[32rem] text-white lg:col-span-5">
               Pomeri klizače i vidi računicu za celu sezonu. Satnice su od 10 do 20 dolara, a svaki sat preko četrdesetog u nedelji plaća se 50% više.
             </p>
           </div>
@@ -106,12 +106,12 @@ export default function Earnings({ onNavigate }) {
               {/* telefon: iznos ostaje na vrhu dok pomeraš klizače */}
               <div className="under-header sticky z-20 -mx-1 pb-4 pt-3 lg:hidden" aria-hidden="true">
                 <div className="flex items-center justify-between gap-4 rounded-[18px] bg-white px-5 py-3.5 text-ink shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)]">
-                  <span className="text-[15px] font-medium text-ink/70">Ostaje ti</span>
+                  <span className="t-label text-ink/70">Ostaje ti</span>
                   <span className={cx("font-poster text-[2.1rem] font-black leading-none tabular-nums", negative && "text-ink/45")}>{usd(shown)}</span>
                 </div>
               </div>
 
-              <p className="text-[15px] text-white/70" id="calc-pkg">
+              <p className="t-label text-white/80" id="calc-pkg">
                 Paket
               </p>
               <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-[18px] bg-white/[0.07] p-1.5" role="group" aria-labelledby="calc-pkg">
@@ -122,7 +122,7 @@ export default function Earnings({ onNavigate }) {
                     aria-pressed={pkg === k}
                     onClick={() => pick(k)}
                     className={cx(
-                      "h-12 rounded-[13px] text-[15px] font-semibold transition-colors duration-300",
+                      "h-12 rounded-[13px] text-[16px] font-semibold transition-colors duration-300",
                       pkg === k ? "bg-white text-ink shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)]" : "text-white/75 hover:bg-white/10 hover:text-white"
                     )}
                   >
@@ -143,7 +143,7 @@ export default function Earnings({ onNavigate }) {
             <div className="lg:col-span-6 xl:col-span-5 xl:col-start-8">
               <div className="relative text-ink">
                 <div className="rounded-t-[1.75rem] bg-white px-6 pb-7 pt-7 sm:px-9 sm:pt-9">
-                  <p className="text-[14px] font-medium text-ink/60">
+                  <p className="t-label text-ink/65">
                     {CALC_PACKAGES[pkg].label} paket, {weeks} {weeksWord(weeks)} rada
                   </p>
                   <dl className="mt-4">
@@ -153,7 +153,7 @@ export default function Earnings({ onNavigate }) {
                     <Line label="Smeštaj i hrana" value={usd(-r.life)} />
                   </dl>
                   <div className="mt-4 border-t-[3px] border-ink pt-5">
-                    <p className="text-[15px] font-semibold">Ostaje ti</p>
+                    <p className="t-label">Ostaje ti</p>
                     <p
                       className={cx("font-poster mt-5 text-[clamp(4.6rem,15vw,8.6rem)] font-black leading-[0.9] tracking-[-0.02em] tabular-nums", negative ? "text-ink/40" : "text-ink")}
                       aria-live="polite"
@@ -176,7 +176,7 @@ export default function Earnings({ onNavigate }) {
                         );
                       })}
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink/65" aria-hidden="true">
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-ink/70" aria-hidden="true">
                       <span className="flex items-center gap-2">
                         <span className="h-2.5 w-2.5 rounded-[3px] bg-ink/15" />
                         vraćaš troškove
@@ -186,15 +186,15 @@ export default function Earnings({ onNavigate }) {
                         radiš za sebe
                       </span>
                     </div>
-                    <p className="mt-5 text-[16px] leading-relaxed text-ink/85">
-                      Troškove programa vraćaš za oko <strong className="font-semibold text-ink">{r.payback} {weeksWord(r.payback)}</strong> rada.
+                    <p className="t-lead-sm mt-5 text-ink">
+                      Troškove programa vraćaš za oko <strong className="font-extrabold text-ink">{r.payback} {weeksWord(r.payback)}</strong> rada.
                     </p>
                   </div>
                 </div>
                 <div className="receipt-edge" aria-hidden="true" />
               </div>
 
-              <p className="mt-7 max-w-xl text-[14px] leading-relaxed text-white/60">
+              <p className="t-note mt-7 max-w-xl text-white/65">
                 Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}
                 {pkg === "lifeguard" ? ", a uključena je i obuka od $150" : ""}. Broj sati nije garantovan, poslodavac navodi prosek.
               </p>

@@ -58,7 +58,7 @@ function PointList({ items, dark = false }) {
           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
             <CheckMark className="h-3.5 w-3.5" />
           </span>
-          <span className={cx("text-[16px] leading-relaxed", dark ? "text-white/75" : "text-ink/75")}>
+          <span className={cx("t-body", dark ? "text-white/80" : "text-ink/80")}>
             <strong className={cx("font-semibold", dark ? "text-white" : "text-ink")}>{item.title}:</strong> {item.text}
           </span>
         </Reveal>
@@ -75,7 +75,7 @@ function MailCta({ email, subject, children, tone = "light" }) {
       <Btn size="lg" variant={tone === "dark" ? "dark" : "light"} href={href}>
         {children}
       </Btn>
-      <a href={href} className={cx("ln-static text-[16px] font-medium", tone === "dark" ? "text-white" : "text-ink")}>
+      <a href={href} className={cx("ln-static t-link", tone === "dark" ? "text-white" : "text-ink")}>
         {email}
       </a>
     </div>
@@ -108,7 +108,7 @@ export default function CooperationPage({
       >
         <nav aria-label="Celine na strani" className="mt-10 flex flex-wrap gap-2">
           {ANCHORS.map((x) => (
-            <a key={x.href} href={x.href} className="rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.15),0_10px_24px_-16px_rgb(35_31_32/0.5)] transition-colors hover:bg-ink hover:text-brand">
+            <a key={x.href} href={x.href} className="rounded-full bg-white px-5 py-3 text-[16px] font-semibold text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.15),0_10px_24px_-16px_rgb(35_31_32/0.5)] transition-colors hover:bg-ink hover:text-brand">
               {x.label}
             </a>
           ))}
@@ -120,7 +120,7 @@ export default function CooperationPage({
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text="Poslodavci iz SAD" size="lg" className="text-ink" />
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
+            <p className="t-lead mt-7 max-w-[34rem] text-ink">
               Da li ste američki poslodavac, hotelski lanac, akva park ili nacionalni park u potrazi za pouzdanom i marljivom sezonskom radnom snagom?
             </p>
             <div className="mt-9">
@@ -133,14 +133,14 @@ export default function CooperationPage({
 
           <div className="grain relative isolate self-start overflow-hidden rounded-[2.5rem] bg-ink p-8 text-white sm:p-11">
             <h3 className="font-poster max-w-[75%] text-[2.4rem] font-extrabold leading-none">Zapošljavanje J-1 studenata</h3>
-            <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-white/65">Naši studenti rade kod poslodavaca širom SAD — od obale Atlantika do Pacifika i Aljaske.</p>
+            <p className="t-lead-sm mt-4 max-w-sm text-white/85">Naši studenti rade kod poslodavaca širom SAD — od obale Atlantika do Pacifika i Aljaske.</p>
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9">
               {EMPLOYER_STATS.map((stat) => (
                 <div key={stat.label}>
                   <dd className="font-poster text-[clamp(3.4rem,6vw,5rem)] font-black leading-[0.95] text-brand">
                     <CountUp value={stat.value} />
                   </dd>
-                  <dt className="mt-2 text-[14px] leading-snug text-white/75">{stat.label}</dt>
+                  <dt className="t-label mt-2 text-white/75">{stat.label}</dt>
                 </div>
               ))}
             </dl>
@@ -153,7 +153,7 @@ export default function CooperationPage({
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text={tx("coop.ambTitle", "Postani Brand Ambasador")} size="lg" />
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
+            <p className="t-lead mt-7 max-w-[34rem] text-ink">
               {tx(
                 "coop.ambBody",
                 "Već si bio na Work and Travel programu i želiš da pomogneš kolegama sa fakulteta da dožive isto? Postani zvanični ambasador American Adventure agencije na svom univerzitetu!"
@@ -169,7 +169,7 @@ export default function CooperationPage({
               {AMBASSADOR_PERKS.map((perk, i) => (
                 <Reveal as="li" key={perk.title} delay={i * 70} className="flex flex-wrap items-baseline gap-x-4 border-b-2 border-ink/15 py-5">
                   <strong className="font-poster text-[2rem] font-extrabold leading-none">{perk.title}</strong>
-                  <span className="text-[16px] leading-relaxed text-ink/80">{perk.text}</span>
+                  <span className="t-body text-ink/85">{perk.text}</span>
                 </Reveal>
               ))}
             </ul>
@@ -182,10 +182,10 @@ export default function CooperationPage({
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text="Otvori American Adventure kancelariju" size="lg" />
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
+            <p className="t-lead mt-7 max-w-[34rem] text-white">
               Širimo mrežu i tražimo partnere za otvaranje novih centara u univerzitetskim gradovima Srbije (Novi Sad, Niš, Kragujevac, Subotica) i u regionu (Banja Luka, Podgorica, Skoplje, Sarajevo).
             </p>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/60">
+            <p className="t-body mt-5 max-w-xl text-white/70">
               Ako imate preduzetnički duh, iskustvo u radu sa mladima ili turističku agenciju, franšiza vam daje proveren način rada i podršku centrale iz Beograda.
             </p>
             <MailCta email={franchiseEmail} subject="Upit za Franšizu - American Adventure" tone="dark">
@@ -194,7 +194,7 @@ export default function CooperationPage({
           </div>
           <div>
             <h3 className="font-poster text-[2.4rem] font-extrabold leading-none">Franšizni paket American Adventure</h3>
-            <p className="mb-7 mt-4 text-[16px] text-white/60">Šta dobijate uz franšizu:</p>
+            <p className="t-lead-sm mb-7 mt-4 text-white/80">Šta dobijate uz franšizu:</p>
             <PointList items={FRANCHISE_POINTS} dark />
           </div>
         </Wrap>
@@ -205,7 +205,7 @@ export default function CooperationPage({
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text={tx("coop.uniTitle", "Saradnja sa univerzitetima")} size="lg" className="text-ink" />
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
+            <p className="t-lead mt-7 max-w-[34rem] text-ink">
               {tx(
                 "coop.uniBody",
                 "Ponosni smo na zvanične sporazume i saradnju sa visokoškolskim ustanovama u Srbiji, omogućavajući studentima usklađivanje ispitnih rokova sa letnjom praksom u SAD."
@@ -216,7 +216,7 @@ export default function CooperationPage({
             {universities.map((name, i) => (
               <Reveal as="li" key={name} delay={i * 50} className="group flex items-center gap-4 border-b border-ink/12 py-5">
                 <span className="h-3 w-3 shrink-0 rounded-full bg-ink/15 transition-colors duration-300 group-hover:bg-brand" aria-hidden="true" />
-                <span className="text-[18px] font-medium leading-snug text-ink">{name}</span>
+                <span className="t-lead-sm text-ink">{name}</span>
               </Reveal>
             ))}
           </ul>

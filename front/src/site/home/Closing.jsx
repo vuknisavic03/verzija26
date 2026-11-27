@@ -51,13 +51,13 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
             <div className="lg:sticky lg:top-32">
               <Title text={title} size="xl" className="text-ink" />
               <Reveal delay={120}>
-                <p className="mt-7 max-w-sm text-lg leading-relaxed text-ink/70">
+                <p className="t-lead mt-7 max-w-[24rem] text-ink">
                   Nisi našao odgovor? Pozovi{" "}
-                  <a href="tel:+381641072004" className="ln-static font-semibold text-ink">
+                  <a href="tel:+381641072004" className="ln-static font-bold text-ink">
                     064 107 2004
                   </a>{" "}
                   radnim danima od 9 do 17, ili{" "}
-                  <TLink href="/kontakt" onClick={(e) => onNavigate(e, "/kontakt")} className="ln-static text-ink">
+                  <TLink href="/kontakt" onClick={(e) => onNavigate(e, "/kontakt")} className="ln-static font-bold text-ink">
                     piši nam
                   </TLink>
                   .
@@ -84,11 +84,11 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
                   onClick={() => setOpen(open === i ? -1 : i)}
                   className="flex w-full items-center justify-between gap-6 py-6 text-left"
                 >
-                  <span className="text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[21px]">{faq.q}</span>
+                  <span className="t-lead-sm text-ink">{faq.q}</span>
                   <PlusSun open={open === i} />
                 </button>
                 <Fold open={open === i} id={`faq-${i}`}>
-                  <p className="max-w-2xl pb-7 text-[17px] leading-relaxed text-ink/70">{faq.a}</p>
+                  <p className="t-body max-w-2xl pb-7 text-ink/80">{faq.a}</p>
                 </Fold>
               </li>
             ))}

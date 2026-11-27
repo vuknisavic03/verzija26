@@ -92,10 +92,10 @@ export default function Offers({ onNavigate }) {
           <div className="max-w-3xl">
             <Title text="Aktuelno za sezonu 2027" size="xl" className="text-ink" />
             <Reveal delay={120}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">Koristiš jednu pogodnost po prijavi, a izbor možeš da promeniš do konačnog obračuna.</p>
+              <p className="t-lead mt-6 max-w-[34rem] text-ink">Koristiš jednu pogodnost po prijavi, a izbor možeš da promeniš do konačnog obračuna.</p>
             </Reveal>
           </div>
-          <TLink href="/akcije" onClick={go("/akcije")} className="ln-static text-[17px] text-ink">
+          <TLink href="/akcije" onClick={go("/akcije")} className="ln-static t-link text-ink">
             Svi popusti
           </TLink>
         </div>
@@ -156,8 +156,8 @@ export default function Offers({ onNavigate }) {
                     <div className={cx("transition-opacity duration-500", on ? "lg:opacity-100 lg:delay-200" : "lg:opacity-0")}>
                       <h3 className="font-poster text-[clamp(2.7rem,4.4vw,4.4rem)] font-extrabold leading-[0.95]">{o.title}</h3>
                       <div className={cx("transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "lg:translate-y-0 lg:opacity-100" : "lg:translate-y-6 lg:opacity-0")}>
-                        <p className={cx("mt-4 max-w-md text-[16px] leading-relaxed text-white/85 sm:mt-5", first && "lg:text-ink/80")}>{o.text}</p>
-                        <span className="ln-static mt-6 inline-block text-[15px] font-semibold">Kako funkcioniše</span>
+                        <p className={cx("t-lead-sm mt-4 max-w-[26rem] text-white sm:mt-5", first && "lg:text-ink")}>{o.text}</p>
+                        <span className="ln-static t-link mt-6 inline-block">Kako funkcioniše</span>
                       </div>
                     </div>
                   </a>

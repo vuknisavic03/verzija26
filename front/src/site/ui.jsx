@@ -67,10 +67,10 @@ export function Btn({ variant = "light", size = "md", block = false, href, class
 }
 const NO_REF = { current: null };
 
-/** Link sa podvlačenjem koje se ispisuje sleva. */
+/** Link sa podvlačenjem koje se ispisuje sleva. Pismo i veličinu daje className (npr. t-link); inače nasleđuje tekst oko sebe. */
 export function TLink({ href, onClick, className = "", children, ...props }) {
   return (
-    <a href={href} onClick={onClick} className={cx("ln font-semibold", className)} {...props}>
+    <a href={href} onClick={onClick} className={cx("ln", className)} {...props}>
       {children}
     </a>
   );
@@ -99,7 +99,7 @@ export function PageIntro({ title, lead, children, tone = "light", aside, photo,
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className={aside ? "lg:col-span-8" : "lg:col-span-11"}>
             <Title as="h1" size="xxl" text={title} immediate />
-            {lead && <p className={cx("mt-8 max-w-2xl text-lg leading-relaxed sm:text-xl", dark ? "text-white/75" : "text-ink/70")}>{lead}</p>}
+            {lead && <p className={cx("t-lead mt-8 max-w-[34rem]", dark ? "text-white" : "text-ink")}>{lead}</p>}
             {children}
           </div>
           {aside && <div className="lg:col-span-4">{aside}</div>}

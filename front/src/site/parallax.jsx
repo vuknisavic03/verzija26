@@ -93,7 +93,7 @@ export function Drift({ as: Tag = "div", py = "40px", className = "", innerClass
  * big: natpis (može više redova), title: isti tekst za čitače ekrana, line: rečenica ispred fotografije
  * (ako je nema, rečenica može biti deo natpisa — tada se kreće zajedno sa njim).
  */
-export function PhotoChapter({ name, mask, big, title, line, label, position = "50% 50%", bigClassName = "", lineClassName = "", fgClassName = "", shade = false, id }) {
+export function PhotoChapter({ name, mask, big, title, line, label, position = "50% 50%", bigClassName = "", lineClassName = "", fgClassName = "", shade = false, veil = "", join = "", id }) {
   const p = PHOTOS[name];
   const maskStyle = {
     objectPosition: position,
@@ -107,11 +107,13 @@ export function PhotoChapter({ name, mask, big, title, line, label, position = "
     maskRepeat: "no-repeat",
   };
   return (
-    <section id={id} className="site relative bg-white px-2 py-2 sm:px-4 sm:py-4" aria-label={label}>
+    <section id={id} className={cx("site relative px-2 py-2 sm:px-4 sm:py-4", join ? `join-b join-${join}` : "bg-white")} aria-label={label}>
       <div className="px-scope px-clip relative h-[88svh] min-h-[34rem] overflow-hidden rounded-[2.5rem] sm:h-[100svh] sm:rounded-[3.5rem]" style={{ backgroundColor: p.color }}>
         {/* fotografija + natpis + predmet ispred natpisa: grupa klizi sporije od strane */}
         <div className="px-y absolute inset-x-0 -inset-y-[6%]" style={{ "--py": "4%" }}>
           <Photo name={name} sizes="100vw" alt={p.alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
+          {/* zatamnjenje iza natpisa (predmet ispred natpisa ostaje svetao) */}
+          {veil && <div className={cx("pointer-events-none absolute inset-0", veil)} aria-hidden="true" />}
           <div className="px-y absolute inset-0" style={{ "--py": "-12svh" }} aria-hidden="true">
             <p className={cx("font-poster absolute font-black leading-[0.8] tracking-[-0.02em]", bigClassName)}>{big}</p>
           </div>

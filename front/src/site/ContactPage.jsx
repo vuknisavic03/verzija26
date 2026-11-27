@@ -23,7 +23,7 @@ const DEFAULT_CONTACT = {
 const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
 const field =
   "mt-2 block w-full rounded-[14px] bg-ink/[0.05] px-4 text-[16px] text-ink placeholder:text-ink/40 transition-[background-color,box-shadow] duration-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ink";
-const label = "block text-[14px] font-semibold text-ink";
+const label = "t-label block text-ink";
 
 export default function ContactPage({ programs = programItems, contact = DEFAULT_CONTACT, onSubmit }) {
   const { t } = useTranslation();
@@ -84,7 +84,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                   <p className="font-poster text-[clamp(2.4rem,5vw,4rem)] font-black leading-[0.95] text-ink">
                     {status === "sent" ? "Poruka je poslata" : "Poruka je spremna u tvom programu za e-poštu"}
                   </p>
-                  <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink/80">
+                  <p className="t-lead-sm mt-5 max-w-lg text-ink">
                     {status === "sent"
                       ? t("contact.success") || "Javljamo se radnim danima od 9 do 17."
                       : `Pošalji je odatle da bi stigla do nas. Ako se program nije otvorio, piši nam direktno na ${contact.emails[0]?.email}.`}
@@ -158,18 +158,18 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
               <div className="grain relative isolate overflow-hidden rounded-[2.25rem] bg-ink p-8 text-white sm:p-10">
                 <dl className="space-y-8">
                   <div>
-                    <dt className="text-[14px] font-medium text-white/60">{t("contact.infoTitle") || "Kancelarija u Beogradu"}</dt>
-                    <dd className="mt-2 max-w-[70%] text-[16px] leading-relaxed">
+                    <dt className="t-label text-white/60">{t("contact.infoTitle") || "Kancelarija u Beogradu"}</dt>
+                    <dd className="mt-2 max-w-[70%] text-[17px] leading-relaxed">
                       <span className="block font-semibold">{contact.agencyName}</span>
                       {contact.address}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[14px] font-medium text-white/60">Radno vreme</dt>
-                    <dd className="mt-2 text-[16px]">{contact.workingHours}</dd>
+                    <dt className="t-label text-white/60">Radno vreme</dt>
+                    <dd className="mt-2 text-[17px]">{contact.workingHours}</dd>
                   </div>
                   <div>
-                    <dt className="text-[14px] font-medium text-white/60">Telefoni</dt>
+                    <dt className="t-label text-white/60">Telefoni</dt>
                     <dd className="mt-2 flex flex-col gap-1">
                       {contact.phones.map((phone) => (
                         <a key={phone} href={telHref(phone)} className="font-poster w-fit text-[2.4rem] font-extrabold leading-[1.05] text-brand transition-[letter-spacing] duration-300 hover:tracking-[0.02em]">
@@ -179,12 +179,12 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[14px] font-medium text-white/60">Email adrese</dt>
+                    <dt className="t-label text-white/60">Email adrese</dt>
                     <dd className="mt-3 space-y-4">
                       {contact.emails.map((item) => (
                         <p key={item.email}>
-                          <span className="block text-[14px] text-white/65">{item.label}</span>
-                          <a href={`mailto:${item.email}`} className="ln break-all text-[16px] font-medium">
+                          <span className="block text-[15px] text-white/70">{item.label}</span>
+                          <a href={`mailto:${item.email}`} className="ln break-all text-[17px] font-medium">
                             {item.email}
                           </a>
                         </p>

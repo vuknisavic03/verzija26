@@ -65,9 +65,9 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
               </span>
             </div>
             <div className="lg:col-span-9">
-              <p className="text-[15px] font-semibold text-brand">Garancija za sve kandidate</p>
+              <p className="t-label text-brand">Garancija za sve kandidate</p>
               <Title text={VISA_GUARANTEE.title} size="lg" className="mt-3" />
-              <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-white/70">
+              <p className="t-lead-sm mt-6 max-w-3xl text-white/85">
                 {VISA_GUARANTEE.text} Garancija se ne računa kao popust i važi uz bilo koju izabranu pogodnost.
               </p>
             </div>
@@ -83,7 +83,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
               <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
                 <Title text={group.program} size="xl" className="text-ink" />
                 {group.notice && (
-                  <p className="flex max-w-md gap-3 text-[16px] leading-relaxed text-ink/70">
+                  <p className="t-lead-sm flex max-w-md gap-3 text-ink">
                     <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand ring-4 ring-brand/30" aria-hidden="true" />
                     {group.notice}
                   </p>
@@ -95,14 +95,14 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
                     <span className="absolute inset-y-0 left-0 -z-10 w-0 bg-brand transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" aria-hidden="true" />
                     <div className="grid gap-4 px-1 py-8 lg:grid-cols-12 lg:gap-10 lg:px-4">
                       <h3 className="font-poster text-[clamp(2rem,3vw,2.8rem)] font-extrabold leading-[0.95] text-ink lg:col-span-4">{item.title}</h3>
-                      <p className="text-[16px] leading-relaxed text-ink/75 lg:col-span-5">{item.text}</p>
+                      <p className="t-body text-ink/80 lg:col-span-5">{item.text}</p>
                       <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end lg:text-right">
                         {item.timing && (
                           <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx(item.timing !== "immediate" && "group-hover:bg-ink/10")}>
                             {item.timingLabel || (item.timing === "immediate" ? "Odmah" : "Na kraju")}
                           </Tag>
                         )}
-                        {item.conditionText && <p className="text-[14px] leading-snug text-ink/60">Uslov: {item.conditionText}</p>}
+                        {item.conditionText && <p className="text-[15px] leading-snug text-ink/70">Uslov: {item.conditionText}</p>}
                       </div>
                     </div>
                   </Reveal>
@@ -121,7 +121,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
             {reasons.map((reason, i) => (
               <Reveal as="li" key={reason} delay={(i % 2) * 90} className="flex items-baseline gap-6 border-t-2 border-ink/15 py-6">
                 <span className="font-poster w-12 shrink-0 text-[3.4rem] font-black leading-[0.9]">{i + 1}</span>
-                <p className="text-[19px] font-medium leading-snug">{reason}</p>
+                <p className="t-lead-sm">{reason}</p>
               </Reveal>
             ))}
           </ol>
@@ -134,7 +134,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
           <ClubCard />
           <div className="text-white">
             <Title text={t("disc.clubTitle")} size="lg" />
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70 sm:text-lg">{t("disc.clubBody")}</p>
+            <p className="t-lead mt-6 max-w-[34rem] text-white">{t("disc.clubBody")}</p>
             <Btn variant="dark" size="lg" className="mt-9" href="/kontakt" onClick={go("/kontakt")}>
               {t("hero.ctaSecondary")}
             </Btn>

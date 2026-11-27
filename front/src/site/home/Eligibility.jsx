@@ -114,7 +114,7 @@ export default function Eligibility({ onNavigate }) {
         <div className="grid gap-7 lg:grid-cols-12 lg:items-end">
           <Title text={["Možeš li", "ovog leta?"]} size="xl" className="text-ink lg:col-span-7" />
           <Reveal delay={150} className="lg:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-ink/70 lg:ml-auto lg:pb-2">
+            <p className="t-lead max-w-[30rem] text-ink lg:ml-auto lg:pb-2">
               Tri pitanja, deset sekundi. Odgovori iskreno: uslove postavlja američki sponzor, ne mi.
             </p>
           </Reveal>
@@ -157,11 +157,11 @@ export default function Eligibility({ onNavigate }) {
                 {!done ? (
                   <div key={q.id} className="animate-[q-next_.6s_cubic-bezier(0.16,1,0.3,1)_both] xl:grid xl:min-h-[21rem] xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-end xl:gap-12">
                     <div className="self-start">
-                      <p className="text-[15px] font-semibold text-ink/65">
+                      <p className="t-label text-ink/70">
                         Pitanje {step + 1} od {ELIG_Q.length}
                       </p>
                       <p className="font-poster mt-3 max-w-[15ch] text-[clamp(2.7rem,5.6vw,5.4rem)] font-extrabold leading-[0.95]">{q.q}</p>
-                      <p className="mt-4 text-[16px] text-ink/70">{q.hint}</p>
+                      <p className="t-lead-sm mt-4 max-w-[28rem] text-ink/80">{q.hint}</p>
                     </div>
                     <div className="mt-9 grid grid-cols-2 gap-3 sm:max-w-[30rem] sm:gap-4 xl:mt-0 xl:grid-cols-1" role="group" aria-label={q.q}>
                       <Btn size="xl" block magnetic={false} onClick={() => answer(q.id, true)}>
@@ -176,7 +176,7 @@ export default function Eligibility({ onNavigate }) {
                   <div className="xl:grid xl:min-h-[21rem] xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-end xl:gap-12">
                     <div className="self-start pr-[6.5rem] sm:pr-40 xl:pr-0">
                       <Rise text="Ispunjavaš uslove." className="font-poster max-w-[12ch] text-[clamp(3rem,6.6vw,6rem)] font-black leading-[0.92]" />
-                      <p className="mt-5 max-w-md animate-[quiz-in_.7s_cubic-bezier(0.16,1,0.3,1)_.42s_both] text-[17px] leading-relaxed text-ink/80">
+                      <p className="t-lead-sm mt-5 max-w-[28rem] animate-[quiz-in_.7s_cubic-bezier(0.16,1,0.3,1)_.42s_both] text-ink">
                         Brucoši treba da polože bar polovinu ispita. Ostalo proveravamo posle prijave, besplatno.
                       </p>
                     </div>
@@ -184,7 +184,7 @@ export default function Eligibility({ onNavigate }) {
                       <Btn size="lg" href={APPLY} onClick={go(APPLY)}>
                         Prijavi se besplatno
                       </Btn>
-                      <button type="button" onClick={restart} className="ln self-start text-[15px] font-semibold text-ink sm:self-center xl:self-center">
+                      <button type="button" onClick={restart} className="ln t-link self-start text-ink sm:self-center xl:self-center">
                         Kreni ispočetka
                       </button>
                     </div>
@@ -197,7 +197,7 @@ export default function Eligibility({ onNavigate }) {
                         step={60}
                         className="font-poster max-w-[16ch] text-[clamp(2.6rem,5.6vw,5rem)] font-extrabold leading-[0.95]"
                       />
-                      <p className="mt-5 max-w-lg animate-[quiz-in_.7s_cubic-bezier(0.16,1,0.3,1)_.35s_both] text-[16px] leading-relaxed text-ink/80">
+                      <p className="t-lead-sm mt-5 max-w-[30rem] animate-[quiz-in_.7s_cubic-bezier(0.16,1,0.3,1)_.35s_both] text-ink">
                         Diplomci i studenti završnih godina idu na Internship i Training, a od 18 do 26 godina, uz vozačku i iskustvo sa decom, na Au Pair.
                       </p>
                     </div>
@@ -205,7 +205,7 @@ export default function Eligibility({ onNavigate }) {
                       <Btn size="lg" href="/programi" onClick={go("/programi")}>
                         Pogledaj druge programe
                       </Btn>
-                      <button type="button" onClick={restart} className="ln self-start text-[15px] font-semibold text-ink sm:self-center xl:self-center">
+                      <button type="button" onClick={restart} className="ln t-link self-start text-ink sm:self-center xl:self-center">
                         Kreni ispočetka
                       </button>
                     </div>
@@ -218,7 +218,7 @@ export default function Eligibility({ onNavigate }) {
             <div className="relative border-t-2 border-dashed border-white/25 bg-ink px-6 pb-8 pt-8 text-white sm:px-10 sm:pb-10 lg:border-l-2 lg:border-t-0 lg:px-9 lg:pb-12 lg:pt-12">
               <span className="pointer-events-none absolute -left-4 -top-[17px] h-8 w-8 rounded-full bg-white lg:-left-[17px] lg:-top-4" aria-hidden="true" />
               <span className="pointer-events-none absolute -right-4 -top-[17px] h-8 w-8 rounded-full bg-white lg:-bottom-4 lg:-left-[17px] lg:right-auto lg:top-auto" aria-hidden="true" />
-              <p className="text-[14px] font-medium text-white/60">Uslovi za Work and Travel</p>
+              <p className="t-label text-white/70">Uslovi za Work and Travel</p>
               <ol className="mt-4 space-y-1.5" aria-label="Pitanja">
                 {ELIG_Q.map((x, i) => {
                   const v = a[x.id];
@@ -249,7 +249,7 @@ export default function Eligibility({ onNavigate }) {
                         >
                           {v === true ? <DrawCheck delay={ok ? 0 : 120} /> : v === false ? "✕" : i + 1}
                         </span>
-                        <span className={cx("text-[16px] font-medium leading-snug", v === undefined && !current ? "text-white/55" : "text-white")}>{x.short}</span>
+                        <span className={cx("t-lead-sm", v === undefined && !current ? "text-white/55" : "text-white")}>{x.short}</span>
                       </button>
                     </li>
                   );
@@ -263,7 +263,7 @@ export default function Eligibility({ onNavigate }) {
                   <span className="font-poster text-[1.7rem] font-extrabold leading-[0.95] sm:text-[1.9rem]">Sva tri uslova su ispunjena.</span>
                 </div>
               ) : (
-                <p className="mt-6 border-t border-white/12 pt-5 text-[14px] leading-relaxed text-white/60">
+                <p className="t-note mt-6 border-t border-white/12 pt-5 text-white/65">
                   {done ? "Klikni na uslov da promeniš odgovor." : `${answered} od ${ELIG_Q.length} odgovoreno`}
                 </p>
               )}

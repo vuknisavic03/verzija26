@@ -82,12 +82,12 @@ export default function Destinations({ onNavigate }) {
       <div>
         <Title text={["Radiš tamo", "gde drugi", "letuju"]} size="xl" className="text-ink" />
         <Reveal delay={120}>
-          <p className="mt-7 max-w-sm text-lg leading-relaxed text-ink/70">
+          <p className="t-lead mt-7 max-w-[26rem] text-ink">
             Letovališta, ostrva i zabavni parkovi: tamo leti fali ljudi. Šest mesta na koja studenti najčešće idu.
           </p>
         </Reveal>
       </div>
-      <TLink href="/novosti" onClick={go("/novosti")} className="ln-static mt-8 self-start text-[17px] text-ink">
+      <TLink href="/novosti" onClick={go("/novosti")} className="ln-static t-link mt-8 self-start text-ink">
         Svi tekstovi o Americi
       </TLink>
     </div>
@@ -111,7 +111,7 @@ export default function Destinations({ onNavigate }) {
         </CircleReveal>
         <span className="mt-4 block px-1">
           <span className="font-poster block text-[2.1rem] font-extrabold leading-none text-ink lg:text-[clamp(1.7rem,3.6svh,2.1rem)]">{p.name}</span>
-          <span className="mt-1 block text-[15px] text-ink/65">{p.state}</span>
+          <span className="mt-1 block text-[16px] text-ink/70">{p.state}</span>
         </span>
       </a>
     </li>

@@ -31,7 +31,7 @@ export default function Voices({ onNavigate }) {
   return (
     <section
       ref={ref}
-      className="site bg-white px-2 sm:px-4"
+      className="site join-b join-brand px-2 [--join:2.5rem] sm:px-4 sm:[--join:3.5rem]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -72,7 +72,7 @@ export default function Voices({ onNavigate }) {
               </blockquote>
               <figcaption className="mt-9 flex items-center gap-4">
                 <span className="font-poster text-[2rem] font-extrabold leading-none text-brand">{v.name}</span>
-                <span className="text-[15px] text-white/70">
+                <span className="text-[16px] text-white/75">
                   {v.place}, leto {v.year}.
                 </span>
               </figcaption>
@@ -113,9 +113,9 @@ export default function Voices({ onNavigate }) {
               </ol>
             </div>
 
-            <p className="mt-10 max-w-xl text-[16px] leading-relaxed text-white/70">
+            <p className="t-lead-sm mt-10 max-w-[34rem] text-white/85">
               {VOICES_TOTAL} učesnika je ocenilo agenciju, mesto i poslodavca. Objavljujemo sve ocene.{" "}
-              <TLink href="/iskustva" onClick={(e) => onNavigate(e, "/iskustva")} className="ln-static text-white">
+              <TLink href="/iskustva" onClick={(e) => onNavigate(e, "/iskustva")} className="ln-static font-bold text-white">
                 Pročitaj sva iskustva
               </TLink>
             </p>

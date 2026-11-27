@@ -28,7 +28,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
   const Meta = ({ item, dark = false }) => (
     <p className="flex flex-wrap items-center gap-3">
       <Tag tone={dark ? "sun" : "soft"}>{item.category}</Tag>
-      <time className={cx("text-[14px] font-medium", dark ? "text-white/60" : "text-ink/65")}>{item.date}</time>
+      <time className={cx("text-[15px] font-medium", dark ? "text-white/65" : "text-ink/70")}>{item.date}</time>
     </p>
   );
 
@@ -54,12 +54,12 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
                   ? `${filtered.length} ${filtered.length === 1 ? "tekst" : filtered.length < 5 ? "teksta" : "tekstova"} za „${query.trim()}“`
                   : `Nema tekstova za „${query.trim()}“`}
               </p>
-              <button type="button" onClick={() => setQuery("")} className="ln-static text-[16px] font-semibold text-ink">
+              <button type="button" onClick={() => setQuery("")} className="ln-static t-link text-ink">
                 Prikaži sve vesti
               </button>
             </div>
           )}
-          {items.length === 0 && <p className="text-[17px] text-ink/70">Trenutno nema objavljenih novosti.</p>}
+          {items.length === 0 && <p className="t-lead-sm text-ink">Trenutno nema objavljenih novosti.</p>}
 
           {/* Istaknuta vest: noćni panel, slika levo */}
           {featured && (
@@ -76,8 +76,8 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
                     {tr(featured.title)}
                   </a>
                 </h2>
-                <p className="mt-6 text-[17px] leading-relaxed text-white/70">{tr(featured.excerpt)}</p>
-                <a href={hrefOf(featured)} onClick={go(hrefOf(featured))} className="ln-static mt-8 self-start text-[16px] font-semibold text-brand">
+                <p className="t-lead-sm mt-6 text-white/85">{tr(featured.excerpt)}</p>
+                <a href={hrefOf(featured)} onClick={go(hrefOf(featured))} className="ln-static t-link mt-8 self-start text-brand">
                   {t("news.readMore")}
                 </a>
               </div>
@@ -103,7 +103,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
                         {tr(item.title)}
                       </a>
                     </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-ink/65">{tr(item.excerpt)}</p>
+                    <p className="mt-3 text-[16px] leading-relaxed text-ink/75">{tr(item.excerpt)}</p>
                   </div>
                 </Reveal>
               ))}

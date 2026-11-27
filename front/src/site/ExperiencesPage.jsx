@@ -43,29 +43,29 @@ function Story({ item, index, tr }) {
       <span className={cx("font-poster block h-10 text-[5rem] font-black leading-[0.9]", tone === "sun" ? "text-ink" : "text-brand")} aria-hidden="true">
         “
       </span>
-      {item.quote && <blockquote className="mt-2 text-[18px] leading-relaxed">{tr(item.quote)}</blockquote>}
+      {item.quote && <blockquote className="t-lead-sm mt-2">{tr(item.quote)}</blockquote>}
       <figcaption className="mt-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div>
           <p className="font-poster text-[1.75rem] font-extrabold leading-none">{item.name}</p>
-          <p className={cx("mt-1.5 text-[14px]", muted)}>{[item.place, item.year].filter(Boolean).join(", ")}</p>
+          <p className={cx("mt-1.5 text-[15px]", muted)}>{[item.place, item.year].filter(Boolean).join(", ")}</p>
         </div>
         <Rating label="Agencija" value={item.agencyRating} />
       </figcaption>
 
       {hasMore && (
         <div className={cx("mt-6 border-t pt-4", dark ? "border-white/15" : "border-ink/12")}>
-          <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="ln-static text-[14px] font-semibold">
+          <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="ln-static t-label">
             {open ? "Sakrij detalje" : "Posao, mesto i poslodavac"}
           </button>
           <Fold open={open}>
-            <div className={cx("space-y-4 pt-4 text-[15px] leading-relaxed", dark ? "text-white/75" : "text-ink/75")}>
+            <div className={cx("t-body space-y-4 pt-4", dark ? "text-white/80" : "text-ink/80")}>
               {item.job && (
                 <p>
                   <span className="font-semibold">Posao: </span>
                   {tr(item.job)}
                 </p>
               )}
-              {facts.length > 0 && <p className={cx("text-[14px]", muted)}>{facts.join(". ")}.</p>}
+              {facts.length > 0 && <p className={cx("text-[15px]", muted)}>{facts.join(". ")}.</p>}
               {item.employerNote && (
                 <div>
                   <Rating label="Poslodavac" value={item.employerRating} />
@@ -163,7 +163,7 @@ export function UsaHighlights({ onNavigate = () => {} }) {
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-3xl">
               <Title key={activeTab} text={facts ? tr("usa.factsTitle", "Dobro je da znaš") : tr("usa.statesTitle", "Države u kojima studenti rade")} size="xl" />
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
+              <p className="t-lead mt-6 max-w-[34rem] text-white">
                 {facts ? tr("usa.factsSubtitle", "Šest stvari o američkoj svakodnevici koje ti olakšavaju prve nedelje.") : tr("usa.statesSubtitle", "Gde su poslovi, okvirne satnice i šta te tamo čeka.")}
               </p>
             </div>
@@ -178,7 +178,7 @@ export function UsaHighlights({ onNavigate = () => {} }) {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab.id)}
-                    className={cx("relative h-11 rounded-[13px] px-6 text-[15px] font-semibold transition-colors duration-300", selected ? "text-ink" : "text-white/70 hover:text-white")}
+                    className={cx("relative h-11 rounded-[13px] px-6 text-[16px] font-semibold transition-colors duration-300", selected ? "text-ink" : "text-white/70 hover:text-white")}
                   >
                     {tr(tab.key, tab.fallback)}
                   </button>
@@ -191,10 +191,10 @@ export function UsaHighlights({ onNavigate = () => {} }) {
             <ul key="facts" className="mt-14 grid gap-x-12 gap-y-2 md:grid-cols-2">
               {USA_FACTS.map((fact, i) => (
                 <Reveal as="li" key={fact.id} delay={(i % 2) * 80} className="border-t border-white/12 py-7">
-                  <p className="text-[14px] font-semibold text-brand">{fact.tag}</p>
+                  <p className="t-label text-brand">{fact.tag}</p>
                   <h3 className="font-poster mt-2 text-[2.3rem] font-extrabold leading-[0.95]">{fact.title}</h3>
-                  <p className="mt-3 text-[16px] leading-relaxed text-white/85">{fact.summary}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-white/65">{fact.text}</p>
+                  <p className="t-lead-sm mt-3 text-white">{fact.summary}</p>
+                  <p className="mt-3 text-[16px] leading-relaxed text-white/75">{fact.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -204,10 +204,10 @@ export function UsaHighlights({ onNavigate = () => {} }) {
                 <Reveal as="li" key={state.id} delay={(i % 4) * 70} className="group flex flex-col rounded-[1.75rem] bg-white/[0.06] p-6 transition-colors duration-300 hover:bg-white/[0.1]">
                   <div className="flex items-start justify-between gap-3">
                     <span className="font-poster text-[4.2rem] font-black leading-[0.9] text-brand">{state.abbr}</span>
-                    <span className="pt-1 text-right text-[14px] text-white/60">{state.type}</span>
+                    <span className="pt-1 text-right text-[15px] text-white/65">{state.type}</span>
                   </div>
-                  <h3 className="mt-5 text-[17px] font-semibold">{state.name}</h3>
-                  <dl className="mt-3 space-y-1.5 text-[14px]">
+                  <h3 className="t-lead-sm mt-5">{state.name}</h3>
+                  <dl className="mt-3 space-y-1.5 text-[15px]">
                     <div className="flex gap-2">
                       <dt className="shrink-0 text-white/60">Gradovi</dt>
                       <dd className="text-white/85">{state.cities}</dd>
@@ -217,8 +217,8 @@ export function UsaHighlights({ onNavigate = () => {} }) {
                       <dd className="font-semibold tabular-nums">{state.wageRange}</dd>
                     </div>
                   </dl>
-                  <p className="mt-4 flex-1 text-[14px] leading-relaxed text-white/60">{state.highlights}</p>
-                  <a href={applyHref} onClick={(e) => onNavigate(e, applyHref)} className="ln-static mt-5 self-start text-[14px] font-semibold text-brand">
+                  <p className="mt-4 flex-1 text-[15px] leading-relaxed text-white/70">{state.highlights}</p>
+                  <a href={applyHref} onClick={(e) => onNavigate(e, applyHref)} className="ln-static t-label mt-5 self-start text-brand">
                     Prijavi se za ovu regiju
                   </a>
                 </Reveal>
