@@ -79,7 +79,7 @@ export default function Objections() {
                 className="flex w-full items-center justify-between gap-4 py-5 text-left"
               >
                 <span className="font-poster text-[2rem] font-extrabold leading-[0.95]">„{o.q}“</span>
-                <PlusSun open={open === i} onSun />
+                <PlusSun open={open === i} />
               </button>
               <Fold open={open === i} id={`obj-a-${i}`}>
                 <p className="pb-6 text-[17px] leading-relaxed text-ink/80">{o.a}</p>

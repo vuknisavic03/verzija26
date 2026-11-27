@@ -104,7 +104,7 @@ export default function ExperiencesPage({ items = experiencesData, onNavigate = 
           </div>
           {items.length > shown && (
             <div className="mt-12 flex justify-center">
-              <Btn variant="ink" size="lg" onClick={() => setShown((n) => n + 12)}>
+              <Btn size="lg" onClick={() => setShown((n) => n + 12)}>
                 Prikaži još ({items.length - shown})
               </Btn>
             </div>
@@ -168,7 +168,7 @@ export function UsaHighlights({ onNavigate = () => {} }) {
               </p>
             </div>
             <div role="tablist" aria-label={tr("usa.kicker", "Istražite Ameriku")} className="relative grid grid-cols-2 rounded-[18px] bg-white/[0.08] p-1.5">
-              <span className={cx("absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-[13px] bg-brand transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]", !facts && "translate-x-full")} aria-hidden="true" />
+              <span className={cx("absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-[13px] bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]", !facts && "translate-x-full")} aria-hidden="true" />
               {TABS.map((tab) => {
                 const selected = activeTab === tab.id;
                 return (

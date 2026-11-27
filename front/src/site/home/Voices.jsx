@@ -43,15 +43,16 @@ export default function Voices({ onNavigate }) {
       <Wrap>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <span className="font-poster flex h-28 w-28 items-center justify-center rounded-full bg-brand pt-8 text-[9rem] font-black leading-none text-ink sm:h-36 sm:w-36" aria-hidden="true">
+            <span className="font-poster hidden h-24 text-[11rem] font-black leading-[0.9] text-brand lg:block" aria-hidden="true">
               “
             </span>
-            <div className="relative mt-12 hidden h-[21rem] lg:block" aria-hidden="true">
-              <Drift py="-30px" className="absolute left-0 top-0 w-[70%]">
-                <ParallaxPhoto name="prijatelji-zalazak" alt="" sizes="(min-width: 1024px) 14vw, 0px" zoom={false} py="6%" className="aspect-[4/5] rounded-[1.75rem]" />
+            {/* dve fotografije koje plutaju različitom brzinom (i na telefonu) */}
+            <div className="relative h-[19rem] max-w-[26rem] sm:h-[22rem] lg:mt-10 lg:h-[21rem]" aria-hidden="true">
+              <Drift py="-38px" className="absolute left-0 top-0 w-[62%] lg:w-[70%]">
+                <ParallaxPhoto name="prijatelji-zalazak" alt="" sizes="(min-width: 1024px) 14vw, 60vw" zoom={false} py="8%" className="aspect-[4/5] rounded-[1.75rem]" />
               </Drift>
-              <Drift py="46px" className="absolute left-[44%] top-[46%] w-[56%]">
-                <ParallaxPhoto name="prijatelji-more" alt="" sizes="(min-width: 1024px) 11vw, 0px" zoom={false} py="6%" className="aspect-[4/5] rounded-[1.5rem] ring-[6px] ring-ink" />
+              <Drift py="54px" className="absolute left-[40%] top-[38%] w-[52%] lg:left-[44%] lg:top-[46%] lg:w-[56%]">
+                <ParallaxPhoto name="prijatelji-more" alt="" sizes="(min-width: 1024px) 11vw, 50vw" zoom={false} py="8%" className="aspect-[4/5] rounded-[1.5rem] ring-[6px] ring-ink" />
               </Drift>
             </div>
           </div>
@@ -83,7 +84,7 @@ export default function Voices({ onNavigate }) {
                   type="button"
                   onClick={() => setI((x) => (x - 1 + n) % n)}
                   aria-label="Prethodno iskustvo"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-ink"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-brand"
                 >
                   <ArrowIcon dir="left" />
                 </button>
@@ -91,7 +92,7 @@ export default function Voices({ onNavigate }) {
                   type="button"
                   onClick={() => setI((x) => (x + 1) % n)}
                   aria-label="Sledeće iskustvo"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-ink transition-colors hover:bg-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-brand"
                 >
                   <ArrowIcon />
                 </button>

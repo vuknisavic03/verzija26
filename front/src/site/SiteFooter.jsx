@@ -1,11 +1,9 @@
 // SiteFooter.jsx — noć posle smene: veliki broj telefona, mape sajta, a na dnu natpis
-// „American Adventure" iza kog zalazi sunce (pomera se sa skrolom).
-import { useRef } from "react";
+// „American Adventure" koji izranja dok stižeš do kraja strane.
 import Logo from "../components/Logo";
 import { useTranslation } from "../i18n/LanguageContext";
 import defaultNavItems from "../data/navItems";
 import programItems from "../data/programItems";
-import { useReducedMotion, useScrollProgress } from "./motion";
 import { Wrap, cx } from "./ui";
 
 const Icon = {
@@ -63,26 +61,6 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
     onNavigate(e, href);
   };
 
-  const scene = useRef(null);
-  const sun = useRef(null);
-  const ink = useRef(null);
-  const reduced = useReducedMotion();
-  useScrollProgress(
-    scene,
-    () => {
-      if (!sun.current || !ink.current || !scene.current) return;
-      const c = scene.current.getBoundingClientRect();
-      // 0 kad scena tek uđe odozdo, 1 kad je cela na ekranu (kraj strane).
-      const k = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight - c.top) / c.height));
-      const eased = 1 - Math.pow(1 - k, 2);
-      sun.current.style.transform = `translate3d(-50%, ${-eased * 60}%, 0)`;
-      // Deo natpisa preko sunca je taman: ista kružnica kao isečak druge kopije teksta.
-      const s = sun.current.getBoundingClientRect();
-      ink.current.style.clipPath = `circle(${s.width / 2}px at ${s.left - c.left + s.width / 2}px ${s.top - c.top + s.height / 2}px)`;
-    },
-    { mode: "pass" }
-  );
-
   const colTitle = "mb-5 text-[14px] font-medium text-white/60";
   const colLink = "ln text-[15px] text-white/85 hover:text-white";
 
@@ -124,7 +102,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
                       aria-label={name}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white transition-[background-color,color,transform] duration-300 hover:-translate-y-1 hover:bg-brand hover:text-ink"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-[background-color,transform] duration-300 hover:-translate-y-1 hover:bg-brand"
                     >
                       <I className="h-[18px] w-[18px]" aria-hidden="true" />
                     </a>
@@ -184,13 +162,9 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
         </div>
       </Wrap>
 
-      {/* Natpis i sunce koje izlazi iza njega */}
-      <div ref={scene} className="relative mt-6 h-[30vw] overflow-hidden" aria-hidden="true">
-        <span ref={sun} className="absolute left-1/2 top-full block aspect-square w-[46vw] rounded-full bg-brand will-change-transform" style={{ transform: "translate3d(-50%, 0, 0)" }} />
-        <p className="font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.86] tracking-[-0.02em] text-white">American Adventure</p>
-        <p ref={ink} className="font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.86] tracking-[-0.02em] text-ink" style={{ clipPath: "circle(0 at 50% 50%)" }}>
-          American Adventure
-        </p>
+      {/* Natpis izranja odozdo dok stižeš do kraja strane */}
+      <div className="px-scope relative mt-6 h-[30vw] overflow-hidden" aria-hidden="true">
+        <p className="px-rise font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.86] tracking-[-0.02em] text-white">American Adventure</p>
       </div>
 
       <div className="relative bg-ink">

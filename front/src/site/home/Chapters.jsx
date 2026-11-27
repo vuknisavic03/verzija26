@@ -20,7 +20,7 @@ export function WorkChapter() {
       // Telefon i tablet: natpis žut na nebu, ispred kule. Desktop: natpis iza stepenica kule (vidi se kroz ogradu).
       bigClassName="left-[6%] top-[8%] text-brand text-[clamp(4.6rem,min(24vw,16svh),9rem)] lg:left-[4%] lg:top-[37%] lg:text-ink lg:text-[clamp(5rem,min(15vw,26svh),17rem)]"
       fgClassName="hidden lg:block"
-      line="rada u američkom letovalištu."
+      line="Rad u američkom letovalištu"
       lineClassName="text-ink"
     />
   );
@@ -41,7 +41,7 @@ export function TravelChapter() {
         </>
       }
       bigClassName="inset-x-0 top-[15%] text-center text-ink text-[clamp(5.5rem,30vw,10rem)] sm:top-[17%] sm:whitespace-nowrap sm:text-[clamp(5rem,min(15vw,30svh),17rem)]"
-      line="putovanja posle sezone."
+      line="Putovanje posle sezone"
       lineClassName="text-white"
       shade
     />

@@ -1,9 +1,9 @@
-// Earnings.jsx — kalkulator zarade (ista računica kao ranije) u tamnom panelu.
-// Rezultat je ogroman broj koji klizi do nove vrednosti; ispod je traka koja deli bruto zaradu.
+// Earnings.jsx — kalkulator zarade (ista računica kao ranije). Levo su paket i klizači, desno je
+// „obračun" na papiru: stavke sa tačkastim linijama, ogroman iznos koji ti ostaje i traka nedelja
+// (koliko nedelja vraćaš troškove, a koliko radiš za sebe). Na telefonu iznos prati klizače.
 import { useMemo, useState } from "react";
 import { useTween } from "../motion";
 import { APPLY, Btn, Title, Wrap, cx } from "../ui";
-import { Sunburst } from "../decor";
 
 const CALC_PACKAGES = {
   full: { label: "Full", price: 2275, rate: 14, hours: 40, living: 200 },
@@ -21,10 +21,10 @@ function Slider({ label, value, min, max, step, onChange, format, id }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[15px] text-white/65">
+        <label htmlFor={id} className="text-[15px] text-white/70">
           {label}
         </label>
-        <output htmlFor={id} className="font-poster text-[2.1rem] font-extrabold leading-none text-white tabular-nums">
+        <output htmlFor={id} className="font-poster text-[2.2rem] font-extrabold leading-none text-white tabular-nums">
           {format(value)}
         </output>
       </div>
@@ -36,9 +36,24 @@ function Slider({ label, value, min, max, step, onChange, format, id }) {
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="sun-range mt-2"
+        className="calc-range mt-2"
         style={{ "--pct": `${pct}%` }}
       />
+      <div className="flex justify-between text-[12px] font-medium text-white/40 tabular-nums" aria-hidden="true">
+        <span>{format(min)}</span>
+        <span>{format(max)}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Stavka obračuna: naziv, tačkasta linija, iznos. */
+function Line({ label, value, strong = false }) {
+  return (
+    <div className="flex items-baseline gap-3 py-2">
+      <dt className={cx("shrink-0 text-[15px]", strong ? "font-semibold text-ink" : "text-ink/70")}>{label}</dt>
+      <span className="min-w-6 flex-1 -translate-y-1 border-b-2 border-dotted border-ink/20" aria-hidden="true" />
+      <dd className="font-poster shrink-0 text-[1.6rem] font-bold leading-none tabular-nums text-ink">{value}</dd>
     </div>
   );
 }
@@ -71,34 +86,35 @@ export default function Earnings({ onNavigate }) {
 
   const shown = useTween(r.left);
   const go = (href) => (e) => onNavigate(e, href);
-
-  // Traka: bruto zarada podeljena na troškove programa, život i ono što ostaje.
-  const total = Math.max(r.gross, r.costs + r.life);
-  const seg = (v) => `${Math.max(0, (v / total) * 100)}%`;
-  const rows = [
-    { label: `Redovno, ${Math.min(hours, 40)} h × ${weeks}`, value: usd(r.regular * weeks) },
-    ...(r.overtime > 0 ? [{ label: `Prekovremeno, ${hours - 40} h × ${weeks}`, value: usd(r.overtime * weeks) }] : []),
-    { label: "Program, viza i karta", value: usd(-r.costs), dot: "bg-white/35" },
-    { label: "Smeštaj i hrana", value: usd(-r.life), dot: "bg-white/15" },
-  ];
+  const negative = r.left < 0;
+  const own = Math.max(0, weeks - r.payback);
 
   return (
     <section id="zarada" className="site scroll-mt-24 bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-      <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
+      <div className="grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <Title text={["Koliko ti ostaje", "posle leta"]} size="xl" className="lg:col-span-7" />
-            <p className="max-w-lg text-[17px] leading-relaxed text-white/65 lg:col-span-5">
+            <p className="max-w-lg text-[17px] leading-relaxed text-white/70 lg:col-span-5">
               Pomeri klizače i vidi računicu za celu sezonu. Satnice su od 10 do 20 dolara, a svaki sat preko četrdesetog u nedelji plaća se 50% više.
             </p>
           </div>
 
-          <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p className="text-[15px] text-white/65" id="calc-pkg">
+          <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-16">
+            {/* Ulazi: paket i klizači */}
+            <div className="lg:col-span-6 xl:col-span-6">
+              {/* telefon: iznos ostaje na vrhu dok pomeraš klizače */}
+              <div className="under-header sticky z-20 -mx-1 pb-4 pt-3 lg:hidden" aria-hidden="true">
+                <div className="flex items-center justify-between gap-4 rounded-[18px] bg-white px-5 py-3.5 text-ink shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)]">
+                  <span className="text-[15px] font-medium text-ink/70">Ostaje ti</span>
+                  <span className={cx("font-poster text-[2.1rem] font-black leading-none tabular-nums", negative && "text-ink/45")}>{usd(shown)}</span>
+                </div>
+              </div>
+
+              <p className="text-[15px] text-white/70" id="calc-pkg">
                 Paket
               </p>
-              <div className="mt-3 grid grid-cols-3 gap-1 rounded-[18px] bg-white/[0.07] p-1.5" role="group" aria-labelledby="calc-pkg">
+              <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-[18px] bg-white/[0.07] p-1.5" role="group" aria-labelledby="calc-pkg">
                 {Object.entries(CALC_PACKAGES).map(([k, p]) => (
                   <button
                     key={k}
@@ -107,7 +123,7 @@ export default function Earnings({ onNavigate }) {
                     onClick={() => pick(k)}
                     className={cx(
                       "h-12 rounded-[13px] text-[15px] font-semibold transition-colors duration-300",
-                      pkg === k ? "bg-brand text-ink" : "text-white/75 hover:bg-white/[0.08] hover:text-white"
+                      pkg === k ? "bg-white text-ink shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)]" : "text-white/75 hover:bg-white/10 hover:text-white"
                     )}
                   >
                     {p.label}
@@ -115,7 +131,7 @@ export default function Earnings({ onNavigate }) {
                 ))}
               </div>
 
-              <div className="mt-10 space-y-7">
+              <div className="mt-10 space-y-6">
                 <Slider id="calc-rate" label="Satnica" value={rate} min={10} max={20} step={0.5} onChange={setRate} format={(v) => `$${v.toFixed(2).replace(".", ",")}`} />
                 <Slider id="calc-hours" label="Sati nedeljno" value={hours} min={30} max={56} step={1} onChange={setHours} format={(v) => `${v} h`} />
                 <Slider id="calc-weeks" label="Nedelja rada" value={weeks} min={8} max={17} step={1} onChange={setWeeks} format={(v) => `${v}`} />
@@ -123,57 +139,66 @@ export default function Earnings({ onNavigate }) {
               </div>
             </div>
 
-            <div className="relative isolate lg:col-span-7">
-              <div className="px-scope absolute -left-24 -top-36 -z-10 h-[30rem] w-[30rem] sm:-left-10" aria-hidden="true">
-                <div className="px-spin h-full w-full" style={{ "--pr": "70deg" }}>
-                  <Sunburst className="h-full w-full text-brand/[0.08]" />
-                </div>
-              </div>
-              <p className="text-[17px] text-white/70">Ostaje ti</p>
-              <p
-                className={cx(
-                  "font-poster mt-6 text-[clamp(5.5rem,17vw,14rem)] font-black leading-[0.9] tracking-[-0.02em] tabular-nums",
-                  r.left < 0 ? "text-white/60" : "text-brand"
-                )}
-                aria-live="polite"
-              >
-                {usd(shown)}
-              </p>
-              <p className="mt-6 text-lg text-white/85">
-                Troškove programa vraćaš za oko <strong className="font-semibold text-white">{r.payback} {weeksWord(r.payback)}</strong> rada.
-              </p>
-
-              {/* Traka raspodele */}
-              <div className="mt-10 flex h-4 overflow-hidden rounded-full bg-white/[0.06]" aria-hidden="true">
-                <span className="h-full bg-white/35 transition-[width] duration-500 ease-out" style={{ width: seg(r.costs) }} />
-                <span className="h-full bg-white/15 transition-[width] duration-500 ease-out" style={{ width: seg(r.life) }} />
-                <span className="h-full rounded-r-full bg-brand transition-[width] duration-500 ease-out" style={{ width: seg(Math.max(0, r.left)) }} />
-              </div>
-
-              <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                {rows.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="flex items-center gap-3 text-[15px] text-white/70">
-                      <span className={cx("h-2.5 w-2.5 rounded-full", row.dot || "bg-transparent ring-1 ring-white/40")} aria-hidden="true" />
-                      {row.label}
-                    </dt>
-                    <dd className="font-poster text-2xl font-bold tabular-nums">{row.value}</dd>
+            {/* Obračun na papiru */}
+            <div className="lg:col-span-6 xl:col-span-5 xl:col-start-8">
+              <div className="relative text-ink">
+                <div className="rounded-t-[1.75rem] bg-white px-6 pb-7 pt-7 sm:px-9 sm:pt-9">
+                  <p className="text-[14px] font-medium text-ink/60">
+                    {CALC_PACKAGES[pkg].label} paket, {weeks} {weeksWord(weeks)} rada
+                  </p>
+                  <dl className="mt-4">
+                    <Line label={`Redovno, ${Math.min(hours, 40)} h × ${weeks}`} value={usd(r.regular * weeks)} />
+                    {r.overtime > 0 && <Line label={`Prekovremeno, ${hours - 40} h × ${weeks}`} value={usd(r.overtime * weeks)} />}
+                    <Line label="Program, viza i karta" value={usd(-r.costs)} />
+                    <Line label="Smeštaj i hrana" value={usd(-r.life)} />
+                  </dl>
+                  <div className="mt-4 border-t-[3px] border-ink pt-5">
+                    <p className="text-[15px] font-semibold">Ostaje ti</p>
+                    <p
+                      className={cx("font-poster mt-5 text-[clamp(4.6rem,15vw,8.6rem)] font-black leading-[0.9] tracking-[-0.02em] tabular-nums", negative ? "text-ink/40" : "text-ink")}
+                      aria-live="polite"
+                    >
+                      {usd(shown)}
+                    </p>
                   </div>
-                ))}
-                <div className="flex items-center justify-between gap-4 py-3.5">
-                  <dt className="flex items-center gap-3 text-[15px] font-semibold text-white">
-                    <span className="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true" />
-                    Ostaje ti
-                  </dt>
-                  <dd className="font-poster text-2xl font-bold tabular-nums text-brand">{usd(r.left)}</dd>
-                </div>
-              </dl>
 
-              <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-white/60">
+                  {/* Nedelje rada: prvo vraćaš troškove, ostalo je tvoje */}
+                  <div className="mt-7">
+                    <div className="flex h-9 items-end gap-[3px]" aria-hidden="true">
+                      {Array.from({ length: weeks }, (_, w) => {
+                        const mine = w >= weeks - own;
+                        return (
+                          <span
+                            key={w}
+                            className={cx("flex-1 rounded-[4px] transition-[background-color,height] duration-500", mine ? "h-full bg-brand ring-1 ring-inset ring-ink/15" : "h-[62%] bg-ink/12")}
+                            style={{ transitionDelay: `${w * 18}ms` }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink/65" aria-hidden="true">
+                      <span className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-[3px] bg-ink/15" />
+                        vraćaš troškove
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-[3px] bg-brand ring-1 ring-inset ring-ink/15" />
+                        radiš za sebe
+                      </span>
+                    </div>
+                    <p className="mt-5 text-[16px] leading-relaxed text-ink/85">
+                      Troškove programa vraćaš za oko <strong className="font-semibold text-ink">{r.payback} {weeksWord(r.payback)}</strong> rada.
+                    </p>
+                  </div>
+                </div>
+                <div className="receipt-edge" aria-hidden="true" />
+              </div>
+
+              <p className="mt-7 max-w-xl text-[14px] leading-relaxed text-white/60">
                 Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}
                 {pkg === "lifeguard" ? ", a uključena je i obuka od $150" : ""}. Broj sati nije garantovan, poslodavac navodi prosek.
               </p>
-              <Btn variant="sun" size="lg" href={APPLY} onClick={go(APPLY)} className="mt-8">
+              <Btn variant="dark" size="lg" href={APPLY} onClick={go(APPLY)} className="mt-8">
                 Hoću ovakvo leto
               </Btn>
             </div>

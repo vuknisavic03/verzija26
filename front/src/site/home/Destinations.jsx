@@ -1,5 +1,6 @@
-// Destinations.jsx — mesta kao visoki „lukovi" (oblik izlazećeg sunca).
-// Na velikom ekranu sekcija se zakuca, a skrol nadole pomera traku ulevo. Na telefonu: prevlačenje.
+// Destinations.jsx — mesta kao visoki „lukovi".
+// Sekcija se zakuca (i na telefonu), a skrol nadole pomera traku ulevo; slika u luku zaostaje za lukom.
+// Uz smanjen pokret: obična traka koja se prevlači.
 import { useLayoutEffect, useRef, useState } from "react";
 import { Reveal, useReducedMotion, useScrollProgress } from "../motion";
 import { TLink, Title, cx } from "../ui";
@@ -16,24 +17,13 @@ const PLACES = [
 
 const SHAPES = ["rounded-t-[999px] rounded-b-[1.75rem]", "rounded-[999px]", "rounded-t-[999px] rounded-b-[1.75rem]"];
 
-function useIsDesktop() {
-  const [desk, setDesk] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches);
-  useLayoutEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const on = () => setDesk(mq.matches);
-    mq.addEventListener?.("change", on);
-    return () => mq.removeEventListener?.("change", on);
-  }, []);
-  return desk;
-}
-
 export default function Destinations({ onNavigate }) {
   const go = (href) => (e) => onNavigate(e, href);
   const reduced = useReducedMotion();
-  const desktop = useIsDesktop();
-  const pinned = desktop && !reduced;
+  const pinned = !reduced;
 
   const scene = useRef(null);
+  const stage = useRef(null);
   const track = useRef(null);
   const bar = useRef(null);
   const par = useRef([]);
@@ -50,8 +40,11 @@ export default function Destinations({ onNavigate }) {
     const measure = () => {
       const t = track.current;
       if (!t) return;
+      // Visina „malog" ekrana (100svh): na telefonu se ne menja kad se traka pregledača sakrije,
+      // pa sekcija ne skače dok skroluješ.
+      const vh = stage.current?.offsetHeight || window.innerHeight;
       dist.current = Math.max(0, t.scrollWidth - window.innerWidth);
-      setHeight(dist.current + window.innerHeight);
+      setHeight(dist.current + vh);
       // Sredine lukova u traci (bez trenutnog pomeraja) — za paralaksu slika.
       centers.current = par.current.map((el) => {
         if (!el?.parentElement) return 0;
@@ -85,7 +78,7 @@ export default function Destinations({ onNavigate }) {
   );
 
   const intro = (
-    <div className="flex w-[min(86vw,30rem)] shrink-0 flex-col justify-between pr-6 lg:w-[34rem] lg:pr-16">
+    <div className="flex w-[min(80vw,30rem)] shrink-0 flex-col justify-between pr-6 lg:w-[34rem] lg:pr-16">
       <div>
         <Title text={["Radiš tamo", "gde drugi", "letuju"]} size="xl" className="text-ink" />
         <Reveal delay={120}>
@@ -101,7 +94,7 @@ export default function Destinations({ onNavigate }) {
   );
 
   const cards = PLACES.map((p, i) => (
-    <li key={p.name} className={cx("w-[68vw] shrink-0 snap-start sm:w-[22rem] lg:w-[min(21rem,36svh)]", i % 2 === 1 && "lg:mt-[min(5rem,9svh)]")}>
+    <li key={p.name} className={cx("w-[min(68vw,40svh)] shrink-0 snap-start sm:w-[min(22rem,40svh)] lg:w-[min(21rem,36svh)]", i % 2 === 1 && "lg:mt-[min(5rem,9svh)]")}>
       <a href={p.href} onClick={go(p.href)} className="group block">
         <CircleReveal delay={(i % 3) * 90}>
         <span className={cx("relative block aspect-[3/4.4] overflow-hidden bg-ink/10", SHAPES[i % SHAPES.length])}>
@@ -109,7 +102,7 @@ export default function Destinations({ onNavigate }) {
             <img src={p.img} alt="" loading={pinned ? "eager" : "lazy"} fetchPriority="low" decoding="async" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
           </span>
           <span className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
-          <span className="absolute bottom-5 left-1/2 flex h-12 w-12 -translate-x-1/2 scale-0 items-center justify-center rounded-full bg-brand text-ink transition-transform duration-500 group-hover:scale-100" aria-hidden="true">
+          <span className="absolute bottom-5 left-1/2 flex h-12 w-12 -translate-x-1/2 scale-0 items-center justify-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:scale-100" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="M7 17L17 7M9 7h8v8" />
             </svg>
@@ -136,13 +129,13 @@ export default function Destinations({ onNavigate }) {
   }
 
   return (
-    <section ref={scene} className="site relative bg-white" style={{ height: height ? `${height}px` : "300vh" }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
-        <div ref={track} className="flex items-start pl-12 pr-[12vw] will-change-transform" style={{ paddingTop: "6vh" }}>
+    <section ref={scene} data-no-sticky className="site relative bg-white" style={{ height: height ? `${height}px` : "300vh" }}>
+      <div ref={stage} className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div ref={track} className="flex items-start pl-5 pr-[12vw] pt-[5svh] will-change-transform sm:pl-8 lg:pl-12 lg:pt-[6vh]">
           {intro}
-          <ul className="flex items-start gap-8">{cards}</ul>
+          <ul className="flex items-start gap-4 sm:gap-6 lg:gap-8">{cards}</ul>
         </div>
-        <div className="absolute inset-x-12 bottom-10 h-[3px] overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
+        <div className="absolute inset-x-5 bottom-8 h-[3px] overflow-hidden rounded-full bg-ink/10 sm:inset-x-8 lg:inset-x-12 lg:bottom-10" aria-hidden="true">
           <span ref={bar} className="block h-full origin-left scale-x-0 bg-ink" />
         </div>
       </div>

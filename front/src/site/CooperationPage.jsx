@@ -68,11 +68,11 @@ function PointList({ items, dark = false }) {
 }
 
 // Poziv preko e-pošte: dugme + vidljiva adresa (da može i da se prepiše).
-function MailCta({ email, subject, children, variant = "ink", tone = "light" }) {
+function MailCta({ email, subject, children, tone = "light" }) {
   const href = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
   return (
     <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-      <Btn size="lg" variant={variant} href={href}>
+      <Btn size="lg" variant={tone === "dark" ? "dark" : "light"} href={href}>
         {children}
       </Btn>
       <a href={href} className={cx("ln-static text-[16px] font-medium", tone === "dark" ? "text-white" : "text-ink")}>
@@ -108,7 +108,7 @@ export default function CooperationPage({
       >
         <nav aria-label="Celine na strani" className="mt-10 flex flex-wrap gap-2">
           {ANCHORS.map((x) => (
-            <a key={x.href} href={x.href} className="rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-brand hover:text-ink">
+            <a key={x.href} href={x.href} className="rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.15),0_10px_24px_-16px_rgb(35_31_32/0.5)] transition-colors hover:bg-ink hover:text-brand">
               {x.label}
             </a>
           ))}
@@ -132,7 +132,6 @@ export default function CooperationPage({
           </div>
 
           <div className="grain relative isolate self-start overflow-hidden rounded-[2.5rem] bg-ink p-8 text-white sm:p-11">
-            <span className="pointer-events-none absolute -right-14 -top-14 -z-10 h-40 w-40 rounded-full bg-brand" aria-hidden="true" />
             <h3 className="font-poster max-w-[75%] text-[2.4rem] font-extrabold leading-none">Zapošljavanje J-1 studenata</h3>
             <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-white/65">Naši studenti rade kod poslodavaca širom SAD — od obale Atlantika do Pacifika i Aljaske.</p>
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9">
@@ -160,7 +159,7 @@ export default function CooperationPage({
                 "Već si bio na Work and Travel programu i želiš da pomogneš kolegama sa fakulteta da dožive isto? Postani zvanični ambasador American Adventure agencije na svom univerzitetu!"
               )}
             </p>
-            <MailCta email={ambassadorEmail} subject="Prijava za Brand Ambasadora" variant="ink">
+            <MailCta email={ambassadorEmail} subject="Prijava za Brand Ambasadora">
               {tx("coop.ambCta", "Prijavi se za ambasadora")}
             </MailCta>
           </div>
@@ -189,7 +188,7 @@ export default function CooperationPage({
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/60">
               Ako imate preduzetnički duh, iskustvo u radu sa mladima ili turističku agenciju, franšiza vam daje proveren način rada i podršku centrale iz Beograda.
             </p>
-            <MailCta email={franchiseEmail} subject="Upit za Franšizu - American Adventure" variant="sun" tone="dark">
+            <MailCta email={franchiseEmail} subject="Upit za Franšizu - American Adventure" tone="dark">
               Zatraži franšizni plan
             </MailCta>
           </div>

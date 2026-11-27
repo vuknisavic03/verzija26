@@ -154,7 +154,7 @@ export default function ChatWidget({ getReply }) {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? t("chat.close") : t("chat.open")}
         aria-expanded={open}
-        className="chat-fab fixed bottom-5 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-ink text-brand shadow-lg ring-2 ring-brand transition-colors duration-150 hover:bg-neutral-950 sm:right-6"
+        className="chat-fab fixed bottom-5 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink shadow-[0_14px_30px_-12px_rgb(35_31_32/0.6)] ring-1 ring-ink/12 transition-colors duration-200 hover:bg-ink hover:text-brand sm:right-6"
       >
         {open ? <CloseIcon className="h-6 w-6" /> : <ChatIcon className="h-6 w-6" />}
       </button>

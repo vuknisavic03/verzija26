@@ -14,6 +14,7 @@ export const PHOTOS = {
   "posao-spasilac": { w: 1600, h: 2000, widths: [900, 600], color: "#bcbfb2", alt: "Spasilac na kuli na plaži", caption: "", pexels: 20696141 },
   "prijatelji-zalazak": { w: 1600, h: 2000, widths: [900, 600], color: "#a89a99", alt: "Četiri drugarice zagrljene gledaju zalazak", caption: "", pexels: 8393849 },
   "prijatelji-more": { w: 1800, h: 2250, widths: [900, 600], color: "#67513e", alt: "Dvoje prijatelja gleda zalazak nad morem", caption: "", pexels: 5458605 },
+  "grad-zalazak": { w: 3000, h: 2000, widths: [2400, 1600, 960], color: "#ac814f", alt: "Obris Menhetna naspram narandžastog neba u zalazak", caption: "Menhetn, Njujork", pexels: 18905695 },
   "staza-dine": { w: 1600, h: 2000, widths: [1000, 700], color: "#918e7f", alt: "Peščana staza kroz dine do okeana", caption: "Truro, Masačusets", pexels: 27692595 },
 };
 

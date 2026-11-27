@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { cx } from "../components/ui";
 import { ParallaxPhoto } from "./parallax";
 import { PLANE_PATH } from "./glyphs";
-import { SplitReveal, useMagnetic, useScrollProgress, useReducedMotion } from "./motion";
+import { SplitReveal, useMagnetic } from "./motion";
 
 export { cx };
 
@@ -19,38 +19,49 @@ export function Wrap({ className = "", children, ...props }) {
   );
 }
 
+// Sva dugmad su bela sa crnim slovima. Akcenat je na hoveru i zavisi od podloge:
+// light — dugme na beloj ili žutoj podlozi: na hover se puni crnom, slova postaju žuta;
+// dark — dugme na tamnoj podlozi ili fotografiji: na hover se puni žutom, slova ostaju crna.
 const BTN = {
-  ink: "bg-ink text-white hover:text-ink [--sun-fill:var(--color-brand)]",
-  sun: "bg-brand text-ink hover:text-brand [--sun-fill:var(--color-ink)]",
-  light: "bg-white text-ink hover:text-ink [--sun-fill:var(--color-brand)]",
-  line: "bg-transparent text-current ring-2 ring-inset ring-current hover:text-ink hover:ring-brand [--sun-fill:var(--color-brand)]",
+  light: "sbtn-light",
+  dark: "sbtn-dark",
 };
 const BTN_SIZE = {
-  md: "h-12 pl-10 pr-6 text-[15px]",
-  lg: "h-15 pl-12 pr-8 text-[17px]",
+  sm: "h-11 px-5 text-[15px] font-semibold tracking-[-0.01em]",
+  md: "h-12 px-6 text-[15px] font-semibold tracking-[-0.01em]",
+  lg: "h-14 px-8 text-[16.5px] font-semibold tracking-[-0.01em] sm:h-15",
+  // veliki odgovor (kviz): natpisno pismo
+  xl: "font-poster h-20 px-8 text-[2.6rem] font-extrabold rounded-[18px] sm:h-24 sm:text-[3rem]",
 };
 
-/** Dugme „sunce izlazi": tačka levo se na hover razlije preko celog dugmeta. */
-export function Btn({ variant = "ink", size = "md", block = false, href, className = "", children, onClick, type = "button", magnetic = true, ...props }) {
+/** Belo dugme: na hover se puni odozdo, a natpis se zamenjuje istim natpisom u boji akcenta. */
+export function Btn({ variant = "light", size = "md", block = false, href, className = "", children, onClick, type = "button", magnetic = true, ...props }) {
   const ref = useRef(null);
   useMagnetic(magnetic && !block ? ref : NO_REF);
   const cls = cx(
-    "btn-sun inline-flex select-none items-center justify-center rounded-[14px] font-semibold tracking-[-0.01em] transition-[color,box-shadow,transform] duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
-    BTN[variant],
+    "sbtn inline-flex select-none items-center justify-center bg-white text-ink transition-[box-shadow,transform] duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
+    size !== "xl" && "rounded-[14px]",
+    BTN[variant] || BTN.light,
     BTN_SIZE[size],
     block && "w-full",
     className
   );
+  const label = (
+    <span className="sbtn-label">
+      <span>{children}</span>
+      <span aria-hidden="true">{children}</span>
+    </span>
+  );
   if (href) {
     return (
       <a ref={ref} href={href} onClick={onClick} className={cls} {...props}>
-        {children}
+        {label}
       </a>
     );
   }
   return (
     <button ref={ref} type={type} onClick={onClick} className={cls} {...props}>
-      {children}
+      {label}
     </button>
   );
 }
@@ -76,43 +87,14 @@ export function Title({ as = "h2", text, className = "", size = "xl", delay = 0,
   return <SplitReveal as={as} text={text} delay={delay} immediate={immediate} className={cx("font-poster font-extrabold tracking-[-0.012em]", sizes[size], className)} />;
 }
 
-/** Sunčev disk — dekorativan. */
-export function Sun({ className = "", style }) {
-  return <span aria-hidden="true" className={cx("block rounded-full bg-brand", className)} style={style} />;
-}
-
 /**
  * Uvod unutrašnje strane: ogroman naslov + kratak uvod. Sa fotografijom (photo): ispod uvoda je velika
- * fotografija koja klizi sporije od strane, a iza nje sunce koje pri skrolu zalazi iza fotografije.
- * Bez fotografije: sunce izlazi iz donjeg desnog ugla i spušta se. children = dodatak ispod uvoda.
+ * fotografija koja klizi sporije od strane. children = dodatak ispod uvoda.
  */
 export function PageIntro({ title, lead, children, tone = "light", aside, photo, photoPosition }) {
-  const ref = useRef(null);
-  const sun = useRef(null);
-  const reduced = useReducedMotion();
-  useScrollProgress(
-    ref,
-    (p) => {
-      if (!sun.current) return;
-      if (photo) {
-        // Sunce iza fotografije: na vrhu strane viri, a dok skroluješ prvih ~70% ekrana zađe iza nje.
-        const k = Math.min(1, window.scrollY / (window.innerHeight * 0.7));
-        sun.current.style.transform = `translate3d(0, ${k * 75}%, 0)`;
-      } else sun.current.style.transform = `translate3d(0, ${p * 38}%, 0) scale(${1 - p * 0.12})`;
-    },
-    { mode: "pass", enabled: !reduced }
-  );
   const dark = tone === "dark";
   return (
-    <section
-      ref={ref}
-      className={cx("relative isolate overflow-hidden pt-36 sm:pt-44", photo ? "pb-2 sm:pb-4" : "pb-16 sm:pb-24", dark ? "bg-ink text-white" : "bg-white text-ink")}
-    >
-      {!photo && (
-        <div className="pointer-events-none absolute -bottom-[42vw] -right-[22vw] -z-10 sm:-bottom-[30vw] sm:-right-[10vw] lg:-bottom-[25vw] lg:-right-[6vw]" aria-hidden="true">
-          <span ref={sun} className="block h-[78vw] w-[78vw] rounded-full bg-brand will-change-transform sm:h-[58vw] sm:w-[58vw] lg:h-[46vw] lg:w-[46vw]" />
-        </div>
-      )}
+    <section className={cx("relative isolate overflow-hidden pt-36 sm:pt-44", photo ? "pb-2 sm:pb-4" : "pb-16 sm:pb-24", dark ? "bg-ink text-white" : "bg-white text-ink")}>
       <Wrap>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className={aside ? "lg:col-span-8" : "lg:col-span-11"}>
@@ -124,12 +106,15 @@ export function PageIntro({ title, lead, children, tone = "light", aside, photo,
         </div>
       </Wrap>
       {photo && (
-        <div className="relative mt-14 px-2 sm:mt-20 sm:px-4">
-          {/* sunce iza fotografije: viri iznad gornje ivice i zalazi dok skroluješ */}
-          <div className="pointer-events-none absolute -top-[13vw] right-[7%] -z-10 sm:-top-[9vw] lg:-top-[6.5vw]" aria-hidden="true">
-            <span ref={sun} className="block h-[40vw] w-[40vw] rounded-full bg-brand will-change-transform sm:h-[28vw] sm:w-[28vw] lg:h-[22vw] lg:w-[22vw]" />
-          </div>
-          <ParallaxPhoto name={photo} eager position={photoPosition} className="h-[clamp(19rem,62svh,46rem)] rounded-[2.25rem] sm:rounded-[3.5rem]" />
+        <div className="relative mt-12 px-2 sm:mt-20 sm:px-4">
+          <ParallaxPhoto
+            name={photo}
+            eager
+            position={photoPosition}
+            py="10%"
+            scale={1.24}
+            className="px-clip h-[clamp(22rem,64svh,46rem)] rounded-[2.25rem] [--cr:2.25rem] [--cr-end:2.25rem] [--cx:4%] [--cy:3%] sm:rounded-[3.5rem] sm:[--cr-end:3.5rem] sm:[--cr:3.5rem]"
+          />
         </div>
       )}
     </section>
@@ -145,10 +130,10 @@ export function Fold({ open, children, id }) {
   );
 }
 
-/** Plus koji se okreće u minus. */
-export function PlusSun({ open, onSun = false, className = "" }) {
-  const on = onSun ? "bg-ink text-brand" : "bg-brand text-ink";
-  const off = onSun ? "bg-ink/10 text-ink" : "bg-ink/[0.06] text-current";
+/** Plus koji se okreće u minus: belo dugme, otvoreno je crno sa žutim znakom. dark — na tamnoj podlozi. */
+export function PlusSun({ open, dark = false, className = "" }) {
+  const off = dark ? "bg-white text-ink" : "bg-white text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.14)]";
+  const on = dark ? "bg-brand text-ink" : "bg-ink text-brand";
   return (
     <span
       aria-hidden="true"
@@ -197,7 +182,7 @@ export function Tag({ children, tone = "ink", className = "" }) {
 export const goTo = (onNavigate) => (href) => (e) => onNavigate?.(e, href);
 
 /**
- * Traka za izbor (programi, rubrike): žuta podloga klizi do izabrane stavke.
+ * Traka za izbor (programi, rubrike): crna podloga sa žutim natpisom klizi do izabrane stavke.
  * Lepi se ispod plutajućeg zaglavlja. items: [{ id, label }]
  */
 export function PillBar({ items, value, onChange, label }) {
@@ -216,7 +201,7 @@ export function PillBar({ items, value, onChange, label }) {
   return (
     <div className="under-header sticky z-30 border-y border-ink/10 bg-white/92 backdrop-blur-xl">
       <div ref={list} className="no-scrollbar relative mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12" role="tablist" aria-label={label}>
-        <span ref={pill} className="pointer-events-none absolute left-0 top-3 h-11 rounded-[13px] bg-brand transition-[transform,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" aria-hidden="true" />
+        <span ref={pill} className="pointer-events-none absolute left-0 top-3 h-11 rounded-[13px] bg-ink transition-[transform,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" aria-hidden="true" />
         {items.map((it) => (
           <button
             key={it.id}
@@ -227,7 +212,7 @@ export function PillBar({ items, value, onChange, label }) {
             onClick={() => onChange(it.id)}
             className={cx(
               "relative z-10 h-11 shrink-0 whitespace-nowrap rounded-[13px] px-4 text-[15px] font-semibold transition-colors duration-300",
-              it.id === value ? "text-ink" : "text-ink/65 hover:text-ink"
+              it.id === value ? "text-brand" : "text-ink/65 hover:text-ink"
             )}
           >
             {it.label}

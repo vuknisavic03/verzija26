@@ -123,7 +123,7 @@ export default function SiteHeader({
     <>
       <header
         className={cx(
-          "site fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-5 sm:pt-4",
+          "site fixed inset-x-0 top-0 z-50 px-3 pt-3 [view-transition-name:site-header] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-5 sm:pt-4",
           hidden && !menuOpen && !searchOpen ? "-translate-y-[130%]" : "translate-y-0"
         )}
       >
@@ -206,7 +206,7 @@ export default function SiteHeader({
             </button>
             <div className="hidden items-center gap-1.5 xl:flex">
               {loggedIn ? (
-                <Btn variant="sun" href={appHref} onClick={(e) => handleNav(e, appHref)} className="h-11">
+                <Btn variant="dark" size="sm" href={appHref} onClick={(e) => handleNav(e, appHref)}>
                   {t(appLabelKey)}
                 </Btn>
               ) : (
@@ -214,7 +214,7 @@ export default function SiteHeader({
                   <button type="button" onClick={onLogin} className="h-11 rounded-[14px] px-4 text-[15px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white">
                     {t("header.account")}
                   </button>
-                  <Btn variant="sun" onClick={onApply} className="h-11 pl-9 pr-5">
+                  <Btn variant="dark" size="sm" onClick={onApply}>
                     {t("header.apply")}
                   </Btn>
                 </>
@@ -229,7 +229,7 @@ export default function SiteHeader({
               aria-controls="site-menu"
               className={cx(
                 "relative flex h-11 w-11 items-center justify-center rounded-[14px] transition-colors xl:hidden",
-                menuOpen ? "bg-brand text-ink" : "bg-white/10 text-white"
+                menuOpen ? "bg-white text-ink" : "bg-white/10 text-white"
               )}
             >
               <span className={cx("absolute h-[2px] w-5 rounded bg-current transition-transform duration-300", menuOpen ? "rotate-45" : "-translate-y-[4px]")} />
@@ -246,7 +246,6 @@ export default function SiteHeader({
         className="site fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink text-white transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] xl:hidden"
         style={{ clipPath: menuOpen ? `circle(150% at ${origin})` : `circle(0% at ${origin})`, visibility: menuOpen ? "visible" : "hidden" }}
       >
-        <span className="pointer-events-none absolute -bottom-[40vw] -left-[30vw] h-[90vw] w-[90vw] rounded-full bg-brand/95" aria-hidden="true" />
         <nav aria-label="American Adventure" className="relative flex-1 px-6 pb-6 pt-28">
           <ul>
             {navItems.map((item, i) => {
@@ -305,17 +304,17 @@ export default function SiteHeader({
           style={{ transitionDelay: menuOpen ? "520ms" : "0ms", opacity: menuOpen ? 1 : 0 }}
         >
           {loggedIn ? (
-            <Btn variant="light" size="lg" block href={appHref} onClick={(e) => handleNav(e, appHref)} tabIndex={menuOpen ? 0 : -1}>
+            <Btn variant="dark" size="lg" block href={appHref} onClick={(e) => handleNav(e, appHref)} tabIndex={menuOpen ? 0 : -1}>
               {t(appLabelKey)}
             </Btn>
           ) : (
             <>
-              <Btn variant="light" size="lg" block tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onApply?.())}>
+              <Btn variant="dark" size="lg" block tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onApply?.())}>
                 {t("header.apply")}
               </Btn>
-              <Btn variant="ink" size="lg" block tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onLogin?.())}>
-                {t("header.account")}
-              </Btn>
+              <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onLogin?.())} className="h-12 self-center px-4 text-[16px] font-semibold text-white/85 transition-colors hover:text-brand">
+                <span className="ln">{t("header.account")}</span>
+              </button>
             </>
           )}
         </div>
@@ -344,7 +343,7 @@ export default function SiteHeader({
         >
           <div className="flex items-center justify-between">
             <p className="text-[15px] font-semibold">{t("a11y.search")}</p>
-            <button type="button" onClick={() => setSearchOpen(false)} aria-label={t("a11y.closeSearch")} tabIndex={searchOpen ? 0 : -1} className="relative flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white">
+            <button type="button" onClick={() => setSearchOpen(false)} aria-label={t("a11y.closeSearch")} tabIndex={searchOpen ? 0 : -1} className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-ink hover:text-brand">
               <span className="absolute h-[2px] w-4 rotate-45 rounded bg-current" />
               <span className="absolute h-[2px] w-4 -rotate-45 rounded bg-current" />
             </button>
@@ -366,7 +365,7 @@ export default function SiteHeader({
               aria-label={t("a11y.search")}
               className="font-poster min-w-0 flex-1 bg-transparent text-[clamp(1.7rem,6vw,4.2rem)] font-extrabold leading-none text-ink placeholder:text-ink/35 focus:outline-none"
             />
-            <Btn type="submit" variant="ink" tabIndex={searchOpen ? 0 : -1} className="mb-1 shrink-0">
+            <Btn type="submit" tabIndex={searchOpen ? 0 : -1} className="mb-1 shrink-0">
               {t("search.button")}
             </Btn>
           </form>
@@ -378,7 +377,7 @@ export default function SiteHeader({
                 type="button"
                 tabIndex={searchOpen ? 0 : -1}
                 onClick={() => runSearch(t(key))}
-                className="rounded-full bg-ink/[0.08] px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-brand"
+                className="rounded-full bg-white px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-brand"
               >
                 {t(key)}
               </button>

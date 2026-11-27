@@ -89,7 +89,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                       ? t("contact.success") || "Javljamo se radnim danima od 9 do 17."
                       : `Pošalji je odatle da bi stigla do nas. Ako se program nije otvorio, piši nam direktno na ${contact.emails[0]?.email}.`}
                   </p>
-                  <Btn variant="ink" className="mt-8" onClick={reset}>
+                  <Btn className="mt-8" onClick={reset}>
                     Napiši novu poruku
                   </Btn>
                 </div>
@@ -145,7 +145,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                     <textarea id="c-message" required rows={6} value={form.message} onChange={update("message")} className={cx(field, "resize-y py-3.5")} />
                   </div>
                   <div className="sm:col-span-2">
-                    <Btn type="submit" variant="ink" size="lg" disabled={status === "sending"}>
+                    <Btn type="submit" size="lg" disabled={status === "sending"}>
                       {t("contact.send") || "Pošalji upit"}
                     </Btn>
                   </div>
@@ -156,7 +156,6 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
             {/* Kontakt podaci */}
             <aside className="lg:col-span-5">
               <div className="grain relative isolate overflow-hidden rounded-[2.25rem] bg-ink p-8 text-white sm:p-10">
-                <span className="pointer-events-none absolute -right-16 -top-16 -z-10 h-40 w-40 rounded-full bg-brand sm:-right-24 sm:-top-24 sm:h-64 sm:w-64" aria-hidden="true" />
                 <dl className="space-y-8">
                   <div>
                     <dt className="text-[14px] font-medium text-white/60">{t("contact.infoTitle") || "Kancelarija u Beogradu"}</dt>

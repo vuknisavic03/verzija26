@@ -4,8 +4,7 @@ import SiteHeader from "./site/SiteHeader";
 import SiteFooter from "./site/SiteFooter";
 import HomePage from "./site/HomePage";
 import { SplitReveal } from "./site/motion";
-import { CursorSun } from "./site/decor";
-import { SunWipe, canWipe, runWipe } from "./site/wipe";
+import { canSwap, runSwap } from "./site/wipe";
 import SmoothScroll, { scrollToTarget } from "./site/smooth";
 import { Btn } from "./site/ui";
 import navItems from "./data/navItems";
@@ -98,11 +97,9 @@ const ROUTE_LOAD = {
   "/registracija": load.register,
   "/prijava-online": load.apply,
 };
-const WIPE_NAMES = { "/": "Leto u Americi", "/akcije": "Akcije", "/popusti": "Akcije", "/foto-story": "Iskustva", "/iskustva": "Iskustva", "/prijava": "Prijava", "/prijava-online": "Online prijava", "/registracija": "Aktivacija naloga" };
 const PRIVATE_PATHS = ["/profil", "/nalog", "/admin"];
 const pathOf = (href) => href.split("?")[0].split("#")[0] || "/";
 const isArticle = (path) => /^\/(novosti|vesti)\/.+/.test(path);
-const wipeName = (path) => WIPE_NAMES[path] || (isArticle(path) ? "Novosti" : TITLES[path]) || "";
 const preload = (path) => (isArticle(path) ? load.article() : ROUTE_LOAD[path]?.()) || null;
 
 // Pretraga iz zaglavlja: naziv programa vodi na program, sve ostalo na vesti i vodiče.
@@ -135,23 +132,22 @@ function writeAdminSession(on) {
   }
 }
 
-/** Nepostojeća adresa: jasno šta se desilo i kuda dalje. Sunce je „zašlo" iza horizonta. */
+/** Nepostojeća adresa: jasno šta se desilo i kuda dalje. */
 function NotFound({ onNavigate }) {
   const go = (href) => (e) => onNavigate(e, href);
   return (
     <section className="relative isolate overflow-hidden bg-brand">
-      <span className="pointer-events-none absolute -bottom-[34vw] left-1/2 -z-10 h-[60vw] w-[60vw] -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
-      <div className="mx-auto max-w-[1400px] px-5 pb-[22vw] pt-36 sm:px-8 sm:pt-44 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44 lg:px-12">
         <p className="text-[17px] font-semibold text-ink">Greška 404</p>
         <SplitReveal as="h1" immediate text="Ova strana ne postoji" className="font-poster mt-4 max-w-[12ch] text-[clamp(3.6rem,11vw,10rem)] font-black leading-[0.82] text-ink" />
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/80">Adresa je pogrešno upisana ili je strana premeštena. Kreni sa početne ili pogledaj programe.</p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Btn variant="ink" size="lg" href="/" onClick={go("/")}>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Btn size="lg" href="/" onClick={go("/")}>
             Na početnu
           </Btn>
-          <Btn variant="line" size="lg" href="/programi" onClick={go("/programi")} className="text-ink">
-            Programi
-          </Btn>
+          <a href="/programi" onClick={go("/programi")} className="ln text-[16.5px] font-semibold text-ink">
+            Pogledaj programe
+          </a>
         </div>
       </div>
     </section>
@@ -186,13 +182,10 @@ export default function App() {
     if (!href) return;
     const from = pathOf(activeHref);
     const to = pathOf(href);
-    // Prelaz sa suncem samo između strana javnog sajta (ne u portal i admin, ne za skok unutar iste strane).
+    // Prelaz samo između strana javnog sajta (ne u portal i admin, ne za skok unutar iste strane).
     const privateHop = PRIVATE_PATHS.includes(to) || PRIVATE_PATHS.includes(from) || (loggedIn && to === "/prijava");
-    if (to !== from && !privateHop && canWipe()) {
-      const hasPoint = e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0);
-      runWipe({
-        point: hasPoint ? { x: e.clientX, y: e.clientY } : null,
-        name: wipeName(to),
+    if (to !== from && !privateHop && canSwap()) {
+      runSwap({
         ready: preload(to),
         swap: () => {
           flushSync(() => navigateTo(href));
@@ -458,8 +451,6 @@ export default function App() {
       </main>
 
       <SiteFooter onNavigate={handleNavigate} />
-      <CursorSun />
-      <SunWipe />
       <SmoothScroll />
 
       <Suspense fallback={null}>

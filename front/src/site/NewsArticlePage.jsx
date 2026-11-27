@@ -33,16 +33,14 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
     document.title = `${pageTitle} — American Adventure`;
   }, [pageTitle]);
 
-  // Slika se pri skrolu blago približava, sunce iza nje se spušta.
+  // Slika se pri skrolu blago približava.
   const frame = useRef(null);
   const img = useRef(null);
-  const sun = useRef(null);
   const reduced = useReducedMotion();
   useScrollProgress(
     frame,
     (p) => {
       if (img.current) img.current.style.transform = `scale(${1.12 - p * 0.12})`;
-      if (sun.current) sun.current.style.transform = `translate3d(0, ${p * 30}%, 0)`;
     },
     { mode: "pass", enabled: !reduced && Boolean(item) }
   );
@@ -53,7 +51,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
         <Wrap>
           <h1 className="font-poster text-[clamp(3rem,8vw,6rem)] font-black leading-[0.95] text-ink">Ova vest ne postoji</h1>
           <p className="mt-6 max-w-xl text-lg text-ink/70">Možda je uklonjena ili je adresa pogrešno upisana.</p>
-          <Btn variant="ink" size="lg" className="mt-10" href={backHref} onClick={goBack}>
+          <Btn size="lg" className="mt-10" href={backHref} onClick={goBack}>
             {backLabel}
           </Btn>
         </Wrap>
@@ -69,7 +67,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
       <header className="pb-12 pt-32 sm:pt-40">
         <Wrap>
           <div className="flex flex-wrap items-center gap-3">
-            <a href={backHref} onClick={goBack} className="group inline-flex h-10 items-center gap-2 rounded-full bg-ink/[0.06] pl-3 pr-4 text-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white">
+            <a href={backHref} onClick={goBack} className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-3 pr-4 text-[14px] font-semibold text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.15)] transition-colors hover:bg-ink hover:text-brand">
               <ArrowIcon dir="left" className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               {backLabel}
             </a>
@@ -81,7 +79,6 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
       </header>
 
       <div ref={frame} className="relative px-2 sm:px-4">
-        <span ref={sun} className="pointer-events-none absolute -top-16 right-[6%] -z-0 block h-40 w-40 rounded-full bg-brand sm:-top-24 sm:h-64 sm:w-64" aria-hidden="true" />
         <div className="relative overflow-hidden rounded-[2.5rem] sm:rounded-[3.5rem]">
           <div ref={img} className="will-change-transform" style={{ transform: reduced ? "none" : "scale(1.12)" }}>
             <NewsImage eager src={item.image} theme={item.theme} alt={tr(item.title)} className="aspect-[4/3] w-full sm:aspect-[21/9]" />

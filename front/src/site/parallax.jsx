@@ -119,7 +119,7 @@ export function PhotoChapter({ name, mask, big, title, line, label, position = "
         {shade && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-linear-to-t from-ink/70 via-ink/25 to-transparent" aria-hidden="true" />}
         {/* rečenica ispred fotografije i mesto snimka */}
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-6 sm:p-10 lg:p-14">
-          <p className={cx("max-w-[24ch] text-[clamp(1.3rem,2.3vw,2.1rem)] font-semibold leading-[1.15] tracking-[-0.01em]", lineClassName)}>{line}</p>
+          <p className={cx("font-poster max-w-[15ch] text-[clamp(2.15rem,4.6vw,4.6rem)] font-extrabold leading-[0.92] tracking-[-0.01em]", lineClassName)}>{line}</p>
           {p.caption && <p className="shrink-0 rounded-full bg-ink/55 px-3 py-1 text-[12px] font-medium text-white/90 backdrop-blur-sm sm:text-[13px]">{p.caption}</p>}
         </div>
         <h2 className="sr-only">{title}</h2>

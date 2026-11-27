@@ -174,7 +174,6 @@ function JobBoard({ initialSearch, onNavigate }) {
           <div className="mt-10 rounded-[2rem] bg-ink/[0.04] px-6 py-14 text-center">
             <p className="text-[17px] text-ink">Nijedan posao ne odgovara pretrazi.</p>
             <Btn
-              variant="ink"
               className="mt-5"
               onClick={() => {
                 setJobSearch("");
@@ -212,7 +211,7 @@ function JobBoard({ initialSearch, onNavigate }) {
             </div>
             {filteredJobs.length > JOBS_PREVIEW && (
               <div className="mt-10 text-center">
-                <Btn variant="line" className="text-ink" onClick={() => setShowAllJobs((v) => !v)}>
+                <Btn onClick={() => setShowAllJobs((v) => !v)}>
                   {showAllJobs ? "Prikaži manje" : `Prikaži sve poslove (${filteredJobs.length})`}
                 </Btn>
               </div>
@@ -292,7 +291,6 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
 
           <aside className="lg:col-span-5">
             <div className="grain relative isolate overflow-hidden rounded-[2.25rem] bg-ink p-7 text-white sm:p-9 lg:sticky lg:top-28">
-              <span className="pointer-events-none absolute -right-20 -top-20 -z-10 h-52 w-52 rounded-full bg-brand" aria-hidden="true" />
               <p className="font-poster max-w-[70%] text-[2.2rem] font-extrabold leading-[0.95]">{tabLabel(program.title)}</p>
               <dl className="mt-8 space-y-6">
                 {facts.map((fact) => (
@@ -315,7 +313,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
                 )}
               </dl>
               <div className="mt-9 border-t border-white/12 pt-7">
-                <Btn variant="sun" size="lg" block href={applyHref} onClick={go(applyHref)}>
+                <Btn variant="dark" size="lg" block href={applyHref} onClick={go(applyHref)}>
                   Prijavi se za ovaj program
                 </Btn>
                 <p className="mt-3 text-center text-[14px] text-white/65">Prijava je besplatna i ne obavezuje.</p>

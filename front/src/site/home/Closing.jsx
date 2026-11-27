@@ -32,7 +32,7 @@ export function ProgramsStrip({ onNavigate }) {
       </Marquee>
       <Wrap className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <Title text="Nisi student? Imamo program i za tebe." size="lg" className="max-w-2xl" />
-        <Btn variant="ink" size="lg" href="/programi" onClick={(e) => onNavigate(e, "/programi")} className="shrink-0">
+        <Btn size="lg" href="/programi" onClick={(e) => onNavigate(e, "/programi")} className="shrink-0">
           Svi programi i usluge
         </Btn>
       </Wrap>
@@ -65,9 +65,12 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
               </Reveal>
               <ParallaxPhoto
                 name="staza-dine"
-                sizes="(min-width: 1024px) 28vw, 0px"
+                sizes="(min-width: 1024px) 28vw, 92vw"
                 zoom={false}
-                className="mt-10 hidden h-[min(28rem,calc(100svh-25rem))] w-[min(100%,24rem)] rounded-[2rem] lg:block [@media(max-height:720px)]:!hidden"
+                py="10%"
+                scale={1.24}
+                position="50% 60%"
+                className="mt-10 aspect-[4/3] w-full rounded-[2rem] sm:aspect-[16/9] lg:aspect-auto lg:h-[min(28rem,calc(100svh-25rem))] lg:w-[min(100%,24rem)] lg:[@media(max-height:720px)]:hidden"
               />
             </div>
           </div>
@@ -122,9 +125,11 @@ export function StickyApply({ onNavigate }) {
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       )}
     >
-      <Btn block size="lg" variant="sun" href={APPLY} onClick={(e) => onNavigate(e, APPLY)} className="h-14 shadow-[0_16px_30px_-12px_rgb(35_31_32/0.5)]">
-        Prijavi se besplatno
-      </Btn>
+      <div className="rounded-[14px] shadow-[0_18px_38px_-14px_rgb(35_31_32/0.6)]">
+        <Btn block size="lg" href={APPLY} onClick={(e) => onNavigate(e, APPLY)}>
+          Prijavi se besplatno
+        </Btn>
+      </div>
     </div>
   );
 }

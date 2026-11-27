@@ -219,12 +219,12 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
         <p className="max-w-[34rem] text-[16px] leading-relaxed text-ink/80 sm:text-lg">{t("hero.subtitle")}</p>
         {/* na telefonu dugmad ostavljaju mesta za dugme ćaskanja u donjem desnom uglu */}
         <div className="flex flex-col gap-3 max-sm:pr-16 sm:flex-row">
-          <Btn size="lg" variant="ink" href={APPLY} onClick={go(APPLY)}>
+          <Btn size="lg" href={APPLY} onClick={go(APPLY)}>
             {t("hero.ctaApply")}
           </Btn>
-          <Btn size="lg" variant="line" href="#zarada" className="text-ink max-sm:self-start max-lg:[@media(max-height:760px)]:hidden">
-            Izračunaj zaradu
-          </Btn>
+          <a href="#zarada" className="inline-flex h-14 items-center self-start px-1 text-[16.5px] font-semibold text-ink sm:h-15 sm:self-auto sm:px-3 max-lg:[@media(max-height:760px)]:hidden">
+            <span className="ln-static">Izračunaj zaradu</span>
+          </a>
         </div>
         <ul className="hidden flex-wrap gap-x-6 gap-y-2 sm:flex [@media(max-height:640px)]:hidden">
           {PROMISES.map((x) => (

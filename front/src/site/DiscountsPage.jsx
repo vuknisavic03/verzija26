@@ -60,8 +60,8 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
         <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 text-white sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:px-20">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <span className="flex h-28 w-28 items-center justify-center rounded-full bg-brand text-ink sm:h-40 sm:w-40">
-                <CheckMark className="h-12 w-12 sm:h-16 sm:w-16" />
+              <span className="flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-white text-ink sm:h-32 sm:w-32 sm:rounded-[2.25rem]">
+                <CheckMark className="h-10 w-10 sm:h-14 sm:w-14" />
               </span>
             </div>
             <div className="lg:col-span-9">
@@ -135,7 +135,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
           <div className="text-white">
             <Title text={t("disc.clubTitle")} size="lg" />
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70 sm:text-lg">{t("disc.clubBody")}</p>
-            <Btn variant="sun" size="lg" className="mt-9" href="/kontakt" onClick={go("/kontakt")}>
+            <Btn variant="dark" size="lg" className="mt-9" href="/kontakt" onClick={go("/kontakt")}>
               {t("hero.ctaSecondary")}
             </Btn>
           </div>

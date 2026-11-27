@@ -112,7 +112,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
 
           {others.length > shown && (
             <div className="mt-16 flex justify-center">
-              <Btn variant="ink" size="lg" onClick={() => setShown((n) => n + 12)}>
+              <Btn size="lg" onClick={() => setShown((n) => n + 12)}>
                 Prikaži još ({others.length - shown})
               </Btn>
             </div>

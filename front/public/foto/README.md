@@ -18,7 +18,7 @@ Obrada: isti topli ton za sve (blaga S-kriva, toplije svetle zone, crna podignut
 | prijatelji-zalazak-* | 8393849 | Četiri drugarice u zalazak |
 | prijatelji-more-* | 5458605 | Dvoje prijatelja gleda zalazak |
 | staza-dine-* | 27692595 | Staza kroz dine, Truro |
+| grad-zalazak-* | 18905695 | Obris Menhetna u zalazak (završni poziv) |
 
 Maske (predmet ispred natpisa): kula je izdvojena modelom za uklanjanje pozadine (isnet), stene po boji neba.
-Obris Menhetna u `src/site/skyline.js` izvučen je iz fotografije Pexels 18905695.
 Fotografija N je na adresi https://www.pexels.com/photo/N/
