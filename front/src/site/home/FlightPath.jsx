@@ -18,7 +18,9 @@ const STEPS = [
   { title: "Viza", text: "Sponzor izdaje DS-2019, a mi te pripremamo za ambasadu." },
   { title: "Let", text: "Orijentacija, avio karta i podrška dok si u Americi." },
 ];
-const LEAD = "Pet stanica. Kroz svaku te vodi isti tim, a dok si u Americi, tu je i sponzor.";
+// Uvod ispod naslova: dve kratke rečenice, svaka u svom redu (belo, natpisnim pismom — ranije sivo i sitno).
+const LEAD = ["Pet stanica, kroz svaku te vodi isti tim.", "U Americi je uz tebe i sponzor."];
+const Lead = () => LEAD.map((line) => <span key={line} className="block">{line}</span>);
 const N = STEPS.length - 1;
 const LAND = 0.86; // od ovog dela skrola avion je u Njujorku i počinje sletanje
 const ease = (k) => k * k * (3 - 2 * k);
@@ -281,7 +283,9 @@ export default function FlightPath() {
       <section className="site bg-ink py-24 text-white sm:py-32">
         <Wrap>
           <Title text="Od prijave do aviona" size="xl" />
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{LEAD}</p>
+          <p className="section-lead mt-6 max-w-[34rem] text-white">
+            <Lead />
+          </p>
           <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-t-[3px] border-brand pt-5">
@@ -471,7 +475,9 @@ export default function FlightPath() {
         {/* Naslov */}
         <Wrap ref={head} data-fl="head" className="pointer-events-none relative pt-24 sm:pt-28">
           <Title text="Od prijave do aviona" size="lg" className="max-w-[12ch] sm:max-w-none" />
-          <p className="mt-4 max-w-md text-[17px] leading-relaxed text-white/75 [@media(max-height:700px)]:hidden">{LEAD}</p>
+          <p className="t-lead-sm mt-4 max-w-[30rem] text-white [@media(max-height:700px)]:hidden">
+            <Lead />
+          </p>
         </Wrap>
 
         {/* Kartica koraka */}
