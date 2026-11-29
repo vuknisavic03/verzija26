@@ -91,16 +91,16 @@ export default function Earnings({ onNavigate }) {
 
   return (
     <section id="zarada" className="site scroll-mt-24 bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-      <div className="grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
+      <div className="card-in grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
           <SectionHead
             tone="dark"
             title={["Koliko ti ostaje", "posle leta"]}
-            lead="Pomeri klizače i vidi računicu za celu sezonu. Satnice su od 10 do 20 dolara, a svaki sat preko četrdesetog u nedelji plaća se 50% više."
+            lead="Satnice su od $10 do $20, a sati preko 40 nedeljno plaćaju se 50% više."
           />
 
           {/* Telefon: ulazi, obračun, napomena. Desktop: ulazi i napomena levo (napomena na dnu), obračun desno. */}
-          <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
+          <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
             {/* Ulazi: paket i klizači */}
             <div className="lg:col-span-6 lg:row-start-1">
               {/* telefon: iznos ostaje na vrhu dok pomeraš klizače */}
@@ -199,7 +199,7 @@ export default function Earnings({ onNavigate }) {
             <div className="lg:col-span-6 lg:row-start-2 lg:self-end">
               <p className="t-note max-w-xl text-white/65">
                 Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}
-                {pkg === "lifeguard" ? ", a uključena je i obuka od $150" : ""}. Broj sati nije garantovan, poslodavac navodi prosek.
+                {pkg === "lifeguard" ? ", obuka kao $150" : ""}. Broj sati nije garantovan.
               </p>
               <Btn variant="dark" size="lg" href={APPLY} onClick={go(APPLY)} className="mt-7">
                 Hoću ovakvo leto

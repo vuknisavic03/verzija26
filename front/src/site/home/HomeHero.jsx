@@ -22,36 +22,82 @@ const smooth = (a, b, x) => {
 };
 const lerp = (a, b, k) => a + (b - a) * k;
 
-function Video({ poster }) {
+// Telefon dobija uspravni isečak i uspravni prvi kadar; ostali širok kadar.
+const CLIP = {
+  phone: { video: "/videos/hero-mobile.mp4", poster: "/videos/hero-poster-m.webp" },
+  wide: { video: "/videos/hero.mp4", poster: "/videos/hero-poster.webp" },
+};
+const pickClip = () => (typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches ? CLIP.phone : CLIP.wide);
+// Uz „uštedu podataka" ili na sporoj mreži ostaje samo prvi kadar — video bi pojeo paket, a ne bi stigao na vreme.
+const lightData = () => {
+  const c = typeof navigator !== "undefined" ? navigator.connection : null;
+  return !!c && (c.saveData || /2g|3g/.test(c.effectiveType || ""));
+};
+
+/**
+ * Video u krugu. Prvi kadar (slika) se preuzima tek posle prvog iscrtavanja, a sam video kad je strana
+ * gotova i pregledač slobodan — naslov, dugmad, fontovi i kod dobijaju mrežu prvi.
+ */
+function Video() {
   const ref = useRef(null);
+  const still = useReducedMotion();
+  const [clip] = useState(pickClip);
+  const [poster, setPoster] = useState(false);
+  const [src, setSrc] = useState(null);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setPoster(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  useEffect(() => {
+    if (still || lightData()) return;
+    let idle = 0;
+    let timer = 0;
+    const run = () => setSrc(clip.video);
+    const start = () => {
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(run, { timeout: 2500 });
+      else timer = window.setTimeout(run, 400);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (idle) window.cancelIdleCallback?.(idle);
+      window.clearTimeout(timer);
+    };
+  }, [still, clip]);
+
+  // Pušta se samo dok je na ekranu.
   useEffect(() => {
     const v = ref.current;
-    if (!v || typeof IntersectionObserver === "undefined") return;
+    if (!v || !src || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play?.().catch(() => {});
       else v.pause?.();
     });
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [src]);
+
   return (
     <>
-      <video
-        ref={ref}
-        className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-        poster={poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        tabIndex={-1}
-      >
-        <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
-      <img src={poster} alt="" className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block" />
+      {/* Bez pretapanja: slika se prikaže čim stigne (i ona je „glavni sadržaj" prvog ekrana). */}
+      {poster && <img src={clip.poster} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+      {/* Prvi kadar videa je isti kao slika ispod, pa se prelaz ne vidi. */}
+      {!still && src && (
+        <video
+          ref={ref}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
     </>
   );
 }
@@ -62,7 +108,7 @@ function Video({ poster }) {
  */
 function Ring({ className = "" }) {
   return (
-    <div className={cx("relative", className)} aria-hidden="true">
+    <div className={cx("hero-ring-in relative", className)} aria-hidden="true">
       <div className="absolute inset-0 animate-[spin-slow_38s_linear_infinite] will-change-transform">
         <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible">
           <defs>
@@ -99,7 +145,7 @@ function Ring({ className = "" }) {
   );
 }
 
-export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg" }) {
+export default function HomeHero({ onNavigate }) {
   const { t } = useTranslation();
   // Bez scene: uz smanjen pokret, i na položenom telefonu (nizak ekran ne može da primi naslov, krug i dugmad).
   const reducedMotion = useReducedMotion();
@@ -216,9 +262,11 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
       </div>
       {!reduced && <div ref={anchorM} className="pointer-events-none min-h-0 flex-1 lg:hidden" aria-hidden="true" />}
       <div className={cx("flex flex-col gap-5 px-5 sm:gap-6 sm:px-8 lg:px-12", !reduced && "lg:max-w-[58%]")}>
-        <p className="t-lead hero-lead max-w-[30rem] text-ink">{t("hero.subtitle")}</p>
+        <p className="hero-in t-lead hero-lead max-w-[30rem] text-ink" style={{ "--d": "360ms" }}>
+          {t("hero.subtitle")}
+        </p>
         {/* na telefonu dugmad ostavljaju mesta za dugme ćaskanja u donjem desnom uglu */}
-        <div className="flex flex-col gap-3 max-sm:pr-16 sm:flex-row">
+        <div className="hero-in flex flex-col gap-3 max-sm:pr-16 sm:flex-row" style={{ "--d": "480ms" }}>
           <Btn size="lg" href={APPLY} onClick={go(APPLY)}>
             {t("hero.ctaApply")}
           </Btn>
@@ -226,7 +274,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
             <span className="ln-static">Izračunaj zaradu</span>
           </a>
         </div>
-        <ul className="hidden flex-wrap gap-x-6 gap-y-2 sm:flex [@media(max-height:640px)]:hidden">
+        <ul className="hero-in hidden flex-wrap gap-x-6 gap-y-2 sm:flex [@media(max-height:640px)]:hidden" style={{ "--d": "600ms" }}>
           {PROMISES.map((x) => (
             <li key={x} className="t-label flex items-center gap-2 text-ink">
               <CheckMark className="h-4 w-4" />
@@ -259,7 +307,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
             <div className="lg:col-span-7">{headline}</div>
             <div className="relative px-5 pb-14 pt-4 sm:px-8 lg:col-span-5 lg:flex lg:items-center lg:pt-28">
               <div className="relative mx-auto aspect-square w-full max-w-[min(30rem,85svh)] overflow-hidden rounded-full">
-                <Video poster={poster} />
+                <Video />
               </div>
             </div>
           </div>
@@ -279,7 +327,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
           {/* Amerika u krugu sunca */}
           <div ref={lens} className="absolute inset-0 overflow-hidden bg-ink will-change-[clip-path]" style={{ clipPath: "circle(0px at 76% 60%)" }}>
             <div ref={media} className="absolute inset-0 will-change-transform [translate:calc(var(--mx,0)*-16px)_calc(var(--my,0)*-12px)]">
-              <Video poster={poster} />
+              <Video />
             </div>
             <div ref={shade} className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/25 opacity-0" aria-hidden="true" />
           </div>

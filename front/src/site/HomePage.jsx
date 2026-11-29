@@ -1,37 +1,33 @@
-// HomePage.jsx — početna strana, redosled prati put studenta do odluke:
-// mogu li ja → šta je aktuelno → [rad] → koliko zarađujem → gde → [putovanje] → šta me koči → kako ide → koliko košta →
-// šta kažu drugi → drugi programi → pitanja → prijava.
+// HomePage.jsx — početna strana. Uvod (HomeHero) je u glavnom paketu i iscrtava se odmah;
+// sve ispod njega (HomeBelow) je poseban paket koji se preuzima i iscrtava tek posle prvog prikaza,
+// u delovima (startTransition), pa prvi ekran ne čeka kalkulator, mapu leta i ostale sekcije.
+import { Suspense, lazy, startTransition, useEffect, useState } from "react";
 import HomeHero from "./home/HomeHero";
-import Eligibility from "./home/Eligibility";
-import Offers from "./home/Offers";
-import Earnings from "./home/Earnings";
-import Destinations from "./home/Destinations";
-import Objections from "./home/Objections";
-import FlightPath from "./home/FlightPath";
-import Pricing from "./home/Pricing";
-import Voices from "./home/Voices";
-import { TravelChapter, WorkChapter } from "./home/Chapters";
-import { Faq, ProgramsStrip, StickyApply } from "./home/Closing";
-import ClosingCta from "./ClosingCta";
+
+export const loadHomeBelow = () => import("./home/HomeBelow");
+const HomeBelow = lazy(loadHomeBelow);
 
 export default function HomePage({ onNavigate }) {
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    // Posle prvog iscrtavanja uvoda (dva frejma), ne pre.
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => startTransition(() => setBelow(true)));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  // Rezerva visine dok deo ispod uvoda ne stigne — ispod uvoda, pa se ništa na ekranu ne pomera.
+  const reserve = <div className="h-[300svh] bg-white" aria-hidden="true" />;
   return (
     <>
       <HomeHero onNavigate={onNavigate} />
-      <Eligibility onNavigate={onNavigate} />
-      <Offers onNavigate={onNavigate} />
-      <WorkChapter />
-      <Earnings onNavigate={onNavigate} />
-      <Destinations onNavigate={onNavigate} />
-      <TravelChapter />
-      <Objections />
-      <FlightPath />
-      <Pricing onNavigate={onNavigate} />
-      <Voices onNavigate={onNavigate} />
-      <ProgramsStrip onNavigate={onNavigate} />
-      <Faq onNavigate={onNavigate} />
-      <ClosingCta id="zavrsni-poziv" onNavigate={onNavigate} />
-      <StickyApply onNavigate={onNavigate} />
+      {below ? (
+        <Suspense fallback={reserve}>
+          <HomeBelow onNavigate={onNavigate} />
+        </Suspense>
+      ) : (
+        reserve
+      )}
     </>
   );
 }

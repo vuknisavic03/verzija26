@@ -116,7 +116,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
           </div>
 
           <nav className="lg:col-span-2" aria-label={t("footer.navTitle")}>
-            <h3 className={colTitle}>{t("footer.navTitle")}</h3>
+            <h2 className={colTitle}>{t("footer.navTitle")}</h2>
             <ul className="space-y-3">
               {navItems.map((item) => (
                 <li key={item.href}>
@@ -129,7 +129,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
           </nav>
 
           <nav className="lg:col-span-3" aria-label={t("footer.programsTitle")}>
-            <h3 className={colTitle}>{t("footer.programsTitle")}</h3>
+            <h2 className={colTitle}>{t("footer.programsTitle")}</h2>
             <ul className="space-y-3">
               {programs.map((item) => (
                 <li key={item.href}>
@@ -142,7 +142,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
           </nav>
 
           <div className="col-span-2 lg:col-span-3">
-            <h3 className={colTitle}>{t("footer.contactTitle")}</h3>
+            <h2 className={colTitle}>{t("footer.contactTitle")}</h2>
             <address className="space-y-4 text-[16px] not-italic leading-relaxed text-white/85">
               <p>
                 <span className="block font-semibold text-white">{CONTACT.city}</span>

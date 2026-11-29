@@ -2,6 +2,7 @@
 // Desktop: levo pitanja, desno odgovor koji se smenjuje. Telefon: harmonika.
 import { useState } from "react";
 import { Fold, PlusSun, SectionHead, Wrap, cx } from "../ui";
+import { Stagger } from "../motion";
 
 const OBJECTIONS = [
   { q: "Nemam novca unapred", a: "Program se plaća na rate. Uz „Platiš kad zaradiš“ veći deo plaćaš po povratku, a uz opciju „20% do vize“ ostatak tek kad dobiješ vizu." },
@@ -19,13 +20,13 @@ export default function Objections() {
   return (
     <section className="site relative isolate overflow-hidden bg-brand py-24 text-ink sm:py-32">
       <Wrap>
-        <SectionHead title="Šta te koči?" lead="Šest razloga zbog kojih studenti odlažu prijavu, i šta za svaki postoji." />
+        <SectionHead title="Šta te koči?" lead="Šest razloga za odlaganje prijave i rešenje za svaki." />
 
         {/* Desktop */}
         <div className="mt-16 hidden gap-16 lg:grid lg:grid-cols-12">
-          <ul className="lg:col-span-6" role="tablist" aria-label="Šta te koči" aria-orientation="vertical">
+          <Stagger as="ul" className="lg:col-span-6" role="tablist" aria-label="Šta te koči" aria-orientation="vertical">
             {OBJECTIONS.map((o, i) => (
-              <li key={o.q}>
+              <li key={o.q} role="none">
                 <button
                   type="button"
                   role="tab"
@@ -46,7 +47,7 @@ export default function Objections() {
                 </button>
               </li>
             ))}
-          </ul>
+          </Stagger>
           <div className="lg:col-span-6">
             <div id="obj-panel" role="tabpanel" aria-labelledby={`obj-tab-${active}`} className="sticky top-32 rounded-[2.5rem] bg-ink p-12 text-white">
               <p key={active} className="t-lead animate-[quiz-in_.6s_cubic-bezier(0.16,1,0.3,1)_both] text-white">
@@ -62,7 +63,7 @@ export default function Objections() {
         </div>
 
         {/* Telefon */}
-        <ul className="mt-12 border-t-2 border-ink/15 lg:hidden">
+        <Stagger as="ul" className="mt-12 border-t-2 border-ink/15 lg:hidden">
           {OBJECTIONS.map((o, i) => (
             <li key={o.q} className="border-b-2 border-ink/15">
               <button
@@ -80,7 +81,7 @@ export default function Objections() {
               </Fold>
             </li>
           ))}
-        </ul>
+        </Stagger>
       </Wrap>
     </section>
   );

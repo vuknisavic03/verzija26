@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import SiteHeader from "./site/SiteHeader";
 import SiteFooter from "./site/SiteFooter";
-import HomePage from "./site/HomePage";
+import HomePage, { loadHomeBelow } from "./site/HomePage";
 import { SplitReveal } from "./site/motion";
 import { canSwap, runSwap } from "./site/wipe";
 import SmoothScroll, { scrollToTarget } from "./site/smooth";
@@ -81,6 +81,7 @@ const TITLES = {
 
 // Prelaz između strana: kod strane koji treba učitati i ime koje se pojavi na suncu.
 const ROUTE_LOAD = {
+  "/": loadHomeBelow,
   "/programi": load.programs,
   "/akcije": load.discounts,
   "/popusti": load.discounts,
@@ -113,6 +114,7 @@ const searchTarget = (query) => {
 const newsSlugFor = (path) => /^\/(novosti|vesti)\/.+/.test(path);
 
 const currentHref = () => window.location.pathname + window.location.search + window.location.hash || "/";
+
 
 // Lokalni podsetnik samo za prvi prikaz (bez treptanja); pravu sesiju uvek potvrđuje server.
 function readAdminSession() {
@@ -156,8 +158,24 @@ function NotFound({ onNavigate }) {
   );
 }
 
+// Dok se kod strane preuzima: zauzima ceo ekran, pa futer ne iskoči i ne skoči kad strana stigne.
+/** true kad pregledač prvi put odahne posle učitavanja — za ono što ne mora odmah (ćaskanje). */
+function useIdle(timeout = 2500) {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    const go = () => setIdle(true);
+    if (window.requestIdleCallback) {
+      const id = window.requestIdleCallback(go, { timeout });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(go, 800);
+    return () => clearTimeout(t);
+  }, [timeout]);
+  return idle;
+}
+
 function PageFallback() {
-  return <div className="min-h-[70vh]" aria-busy="true" />;
+  return <div className="min-h-[100svh] bg-white" aria-busy="true" />;
 }
 
 export default function App() {
@@ -169,6 +187,7 @@ export default function App() {
 
   const loggedIn = isAdmin || Boolean(currentCandidate);
   const portalSynced = useRef(false);
+  const idle = useIdle();
 
 
   const navigateTo = (href, { replace = false } = {}) => {
@@ -298,10 +317,24 @@ export default function App() {
       scrollToTarget(0, { immediate: true });
       return;
     }
-    const timer = setTimeout(() => {
+    // Sekcija može da stigne malo kasnije (početna se slaže u talasima): čeka se da postoji i da joj se
+    // položaj ne menja (sekcije iznad su složene), pa tek onda skrol — inače bi stao pre cilja.
+    let tries = 0;
+    let timer = 0;
+    let last = null;
+    const seek = () => {
       const el = document.getElementById(hash);
-      if (el) scrollToTarget(el);
-    }, 150);
+      if (el) {
+        const y = Math.round(el.getBoundingClientRect().top + window.scrollY);
+        if (y === last || tries >= 40) {
+          scrollToTarget(el);
+          return;
+        }
+        last = y;
+      }
+      if (tries++ < 40) timer = setTimeout(seek, 120);
+    };
+    timer = setTimeout(seek, 150);
     return () => clearTimeout(timer);
   }, [basePath, hash]);
 
@@ -455,9 +488,11 @@ export default function App() {
       <SiteFooter onNavigate={handleNavigate} />
       <SmoothScroll />
 
-      <Suspense fallback={null}>
-        <ChatWidget />
-      </Suspense>
+      {idle && (
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
+      )}
     </>
   );
 }

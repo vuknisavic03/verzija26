@@ -8,7 +8,7 @@ import { APPLY, Btn, Title, Wrap } from "./ui";
 
 export default function ClosingCta({
   title = "Prijave za leto 2027. su otvorene",
-  text = "Prijava je besplatna i ne obavezuje. Popuni formular, a mi ti se javljamo sa procenom i sledećim koracima.",
+  text = "Prijava je besplatna i ne obavezuje. Javljamo ti se sa sledećim koracima.",
   href = APPLY,
   label = "Prijavi se besplatno",
   onNavigate = () => {},

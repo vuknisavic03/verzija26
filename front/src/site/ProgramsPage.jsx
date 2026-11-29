@@ -11,6 +11,7 @@ import { DEMO_MODE } from "../config";
 import ClosingCta from "./ClosingCta";
 import { Faq } from "./home/Closing";
 import { Btn, CheckMark, Fold, PageIntro, PillBar, PlusSun, Tag, Title, Wrap, cx } from "./ui";
+import { Stagger } from "./motion";
 
 // Pun tekst sa starog sajta — učitava se tek kad se program otvori (svaki fajl je poseban chunk).
 const DETAIL_LOADERS = import.meta.glob("../data/programDetails/*.js");
@@ -40,13 +41,13 @@ function JobTypes() {
         <div className="space-y-10 lg:col-span-8">
           <div>
             <h3 className="t-label text-ink/70">Najčešće pozicije</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <Stagger as="ul" step={50} className="mt-4 flex flex-wrap gap-2">
               {JOB_TYPES.map((x) => (
                 <li key={x} className={chip}>
                   {x}
                 </li>
               ))}
-            </ul>
+            </Stagger>
           </div>
           <div>
             <h3 className="t-label text-ink/70">Gde naši studenti rade</h3>
@@ -280,7 +281,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
             <p className="t-body mt-8 max-w-2xl text-ink">{program.description}</p>
 
             <h3 className="t-label mt-14 text-ink/70">Ključne prednosti i uslovi</h3>
-            <ul className="mt-5 space-y-3">
+            <Stagger as="ul" key={program.id} className="mt-5 space-y-3">
               {program.highlights.map((item) => (
                 <li key={item} className="t-body flex items-start gap-4 rounded-[1.25rem] bg-ink/[0.04] px-5 py-4 text-ink">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-brand">
@@ -289,7 +290,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
                   {item}
                 </li>
               ))}
-            </ul>
+            </Stagger>
           </div>
 
           <aside className="lg:col-span-5">

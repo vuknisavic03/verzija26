@@ -66,7 +66,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
             <article className="group grid overflow-hidden rounded-[2rem] bg-ink text-white sm:rounded-[2.5rem] lg:grid-cols-12">
               <a href={hrefOf(featured)} onClick={go(hrefOf(featured))} tabIndex={-1} aria-hidden="true" className="px-scope block overflow-hidden lg:col-span-7">
                 <div className="px-img h-full" style={{ "--py": "5%", "--ps": 1.1 }}>
-                  <NewsImage eager src={featured.image} theme={featured.theme} alt="" className="aspect-[16/10] h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+                  <NewsImage sizes="(min-width: 1024px) 58vw, 100vw" src={featured.image} theme={featured.theme} alt="" className="aspect-[16/10] h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
                 </div>
               </a>
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:p-12">
@@ -92,7 +92,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
                   <CircleReveal delay={(i % 3) * 90}>
                     <a href={hrefOf(item)} onClick={go(hrefOf(item))} tabIndex={-1} aria-hidden="true" className="px-scope block overflow-hidden rounded-[1.75rem]">
                       <div className="px-img" style={{ "--py": "5%", "--ps": 1.1 }}>
-                        <NewsImage src={item.image} theme={item.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
+                        <NewsImage sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" src={item.image} theme={item.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
                       </div>
                     </a>
                   </CircleReveal>

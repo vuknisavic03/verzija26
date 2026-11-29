@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import programItems from "../../data/programItems";
 import { SWT_FAQS } from "../../data/faq";
 import { useTranslation } from "../../i18n/LanguageContext";
-import { Marquee, Reveal } from "../motion";
+import { Marquee, Reveal, Stagger } from "../motion";
 import { APPLY, Btn, Fold, PlusSun, TLink, Title, Wrap, cx } from "../ui";
 import { ParallaxPhoto } from "../parallax";
 
@@ -12,7 +12,7 @@ export function ProgramsStrip({ onNavigate }) {
   const { t } = useTranslation();
   return (
     <section className="site bg-white px-2 sm:px-4">
-      <div className="overflow-hidden rounded-[2.5rem] bg-brand py-16 text-ink sm:rounded-[3.5rem] sm:py-20">
+      <div className="card-in overflow-hidden rounded-[2.5rem] bg-brand py-16 text-ink sm:rounded-[3.5rem] sm:py-20">
       <Marquee speed={60}>
         {programItems.map((p) => (
           <span key={p.href} className="flex items-center">
@@ -76,7 +76,7 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
               />
             </div>
           </div>
-          <ul className="lg:col-span-7">
+          <Stagger as="ul" className="lg:col-span-7">
             {items.map((faq, i) => (
               <li key={faq.q} className={cx("border-b-2 transition-colors duration-500", open === i ? "border-ink" : "border-ink/10")}>
                 <button
@@ -94,7 +94,7 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
                 </Fold>
               </li>
             ))}
-          </ul>
+          </Stagger>
         </div>
       </Wrap>
     </section>

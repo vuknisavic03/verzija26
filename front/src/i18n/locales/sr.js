@@ -70,7 +70,7 @@ export default {
 
   "hero.kicker": "Work & Travel USA",
   "hero.title": "Leto u Americi: posao, plata i putovanje",
-  "hero.subtitle": "Do četiri meseca rada u američkom letovalištu, pa još mesec dana putovanja. Nalazimo ti posao, vodimo te do vize i tu smo dok si tamo.",
+  "hero.subtitle": "Do četiri meseca rada u američkom letovalištu i mesec dana putovanja. Mi nalazimo posao i vodimo te do vize.",
   "hero.ctaPrimary": "Pogledaj programe",
   "hero.ctaSecondary": "Kontaktiraj nas",
   "hero.scroll": "Skroluj",
@@ -89,7 +89,7 @@ export default {
 
   "exp.kicker": "Iskustva",
   "exp.heading": "Iskustva studenata",
-  "exp.subtitle": "Izjave učesnika o agenciji, mestu i poslodavcu, onako kako su ih napisali, sa ocenama koje su sami dali.",
+  "exp.subtitle": "Izjave i ocene učesnika, onako kako su ih sami napisali.",
   "exp.agency": "Agencija",
   "exp.location": "Lokacija",
   "exp.employer": "Poslodavac",
@@ -104,10 +104,10 @@ export default {
 
   "disc.kicker": "Popusti",
   "disc.title": "Popusti i pogodnosti",
-  "disc.subtitle": "Popusti i načini plaćanja za sezonu 2027. Po prijavi se koristi jedna pogodnost.",
+  "disc.subtitle": "Popusti i načini plaćanja za sezonu 2027.",
   "disc.reasonsTitle": "8 razloga da se prijaviš ranije",
   "disc.clubTitle": "American Adventure Club",
-  "disc.clubBody": "Kartica za sve koji su već bili na programu preko nas. Donosi popust od 100 dolara na Work and Travel 2027, koji se obračunava na poslednjoj rati.",
+  "disc.clubBody": "Za sve koji su već bili na programu preko nas: $100 popusta na Work and Travel 2027, na poslednjoj rati.",
   "disc.ctaTitle": "Požuri i zauzmi svoje mesto!",
 
   "app.payNow": "Plaćanje odmah",
@@ -353,11 +353,11 @@ export default {
   "coop.title": "Hajde da sarađujemo",
   "coop.subtitle": "Za američke poslodavce, studente ambasadore, preduzetnike i fakultete.",
   "coop.ambTitle": "Brand ambasadori",
-  "coop.ambBody": "Imaš mnogo prijatelja, lako pričaš sa ljudima i znaš kako izgleda studentski život? Postani naš ambasador: pomozi vršnjacima da se prijave na program i dobij bonus za svakog ko se upiše sa tvojim kodom.",
+  "coop.ambBody": "Pomozi vršnjacima da se prijave na program i dobij bonus za svakog ko se upiše sa tvojim kodom.",
   "coop.ambNote": "Šta dobijaš kao ambasador",
   "coop.ambCta": "Pošalji CV",
   "coop.uniTitle": "Saradnja sa univerzitetima u Srbiji",
-  "coop.uniBody": "Hvala fakultetima i visokim školama koji svojim studentima omogućavaju da se kod nas informišu o programima kulturne razmene.",
+  "coop.uniBody": "Hvala fakultetima koji svojim studentima omogućavaju da se kod nas informišu o programima razmene.",
 
   "news.kicker": "Vesti",
   "news.heading": "Vesti i najave",

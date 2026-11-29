@@ -1,0 +1,11 @@
+# American Adventure — javni sajt je otvoren za pretragu; nalog, portal i admin nisu.
+User-agent: *
+Allow: /
+Disallow: /prijava
+Disallow: /registracija
+Disallow: /profil
+Disallow: /nalog
+Disallow: /admin
+Disallow: /zaboravljena-lozinka
+Disallow: /nova-lozinka
+Disallow: /potvrda-emaila

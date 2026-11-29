@@ -4,9 +4,26 @@ import { useRef } from "react";
 import Logo from "../components/Logo";
 import { useTranslation } from "../i18n/LanguageContext";
 import { discountGroups as defaultGroups, earlyReasons as defaultReasons, VISA_GUARANTEE } from "../data/discounts";
-import { Reveal, useReducedMotion } from "./motion";
+import { Reveal, Stagger, useReducedMotion } from "./motion";
 import ClosingCta from "./ClosingCta";
 import { Btn, CheckMark, cx, PageIntro, SectionHead, Tag, Title, Wrap } from "./ui";
+
+// Kratka verzija za ovu stranu: iznos stoji krupno, a kada se obračunava — u oznaci. Zato opis ne ponavlja
+// ni iznos ni „poslednju ratu" (podaci u data/discounts.js ostaju puni: koriste ih portal i ugovor).
+const SHORT = {
+  family: { text: "Za braću i sestre koji se finansiraju iz istog budžeta. Popust dobija svako.", value: "$50" },
+  group: { text: "Za grupu od najmanje pet kandidata prijavljenih istog dana, ako bar pet dobije vizu i posao.", value: "$100", unit: "svakom" },
+  adventure_club: { text: "Za ranije učesnike Work and Travel programa preko naše agencije.", value: "$100" },
+  cashback: { text: "Za svakog prijatelja kog prijaviš, kad dobije vizu i posao.", value: "$100", unit: "po prijatelju" },
+  pay_after_visa: { text: "Uz ugovor uplaćuješ 20% cene paketa, a ostatak posle vize (opcija A). Do popune mesta.", when: "Posle vize" },
+  pay_when_earn: { text: "Manji deo plaćaš pre polaska, a veći po povratku, najkasnije do 12. 10. 2027. Broj mesta je ograničen.", when: "Po povratku" },
+  pay_in_full_300: { text: "Ceo program plaćaš odjednom (opcija B).", value: "$300" },
+  lifeguard_early_bird: { text: "Za spasioce koji se prijave i dobiju posao dok traje akcija, do popune kvote.", value: "$300" },
+  "hs-installments": { when: "Na rate" },
+  "intern-250": { when: "Do vize" },
+  "intern-50-50": { when: "Pola-pola" },
+};
+const whenOf = (item) => SHORT[item.id]?.when || (item.timing === "immediate" ? "Odmah" : "Na poslednjoj rati");
 
 function ClubCard() {
   const card = useRef(null);
@@ -56,7 +73,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
 
       {/* Garancija — važi za sve, nije deo izbora popusta */}
       <section className="bg-white px-2 sm:px-4">
-        <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 text-white sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:px-20">
+        <div className="card-in grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 text-white sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:px-20">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <span className="flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-white text-ink sm:h-32 sm:w-32 sm:rounded-[2.25rem]">
@@ -67,7 +84,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
               <p className="t-label text-brand">Garancija za sve kandidate</p>
               <Title text={VISA_GUARANTEE.title} size="lg" className="mt-3" />
               <p className="t-lead-sm mt-6 max-w-3xl text-white/85">
-                {VISA_GUARANTEE.text} Garancija se ne računa kao popust i važi uz bilo koju izabranu pogodnost.
+                Ako ambasada odbije vizu, a ispunjavaš uslove iz ugovora, vraćamo sav novac uplaćen za program. Važi uz svaku pogodnost.
               </p>
             </div>
           </div>
@@ -79,26 +96,37 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
         <Wrap className="space-y-24">
           {groups.map((group) => (
             <div key={group.program}>
-              <SectionHead title={group.program} lead={group.notice} />
-              <ul className="mt-12 border-t-2 border-ink">
-                {group.items.map((item, i) => (
-                  <Reveal as="li" key={item.title} delay={i * 60} className="group relative isolate border-b border-ink/12">
-                    <span className="absolute inset-y-0 left-0 -z-10 w-0 bg-brand transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" aria-hidden="true" />
-                    <div className="grid gap-4 px-1 py-8 lg:grid-cols-12 lg:gap-10 lg:px-4">
-                      <h3 className="font-poster text-[clamp(2rem,3vw,2.8rem)] font-extrabold leading-[0.95] text-ink lg:col-span-4">{item.title}</h3>
-                      <p className="t-body text-ink/80 lg:col-span-5">{item.text}</p>
-                      <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end lg:text-right">
-                        {item.timing && (
-                          <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx("transition-colors duration-500", item.timing === "immediate" ? "group-hover:bg-ink group-hover:text-brand" : "group-hover:bg-ink/10")}>
-                            {item.timingLabel || (item.timing === "immediate" ? "Odmah" : "Na kraju")}
-                          </Tag>
-                        )}
-                        {item.conditionText && <p className="text-[15px] leading-snug text-ink/70">Uslov: {item.conditionText}</p>}
+              <SectionHead
+                title={group.program}
+                lead={group.notice ? "Jedna pogodnost po prijavi. Izbor možeš da promeniš do konačnog obračuna." : undefined}
+              />
+              <Stagger as="ul" step={60} className="mt-12 border-t-2 border-ink sm:mt-16">
+                {group.items.map((item) => {
+                  const short = SHORT[item.id] || {};
+                  return (
+                    <li key={item.title} className="group relative isolate border-b border-ink/12">
+                      <span className="absolute inset-y-0 left-0 -z-10 w-0 bg-brand transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" aria-hidden="true" />
+                      <div className="grid gap-3 px-1 py-7 sm:grid-cols-[1fr_auto] sm:gap-x-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-4">
+                        <h3 className="font-poster text-[clamp(2rem,3vw,2.8rem)] font-extrabold leading-[0.95] text-ink lg:col-span-4">{item.title}</h3>
+                        <p className="t-body max-w-[34rem] text-ink/80 sm:col-start-1 lg:col-span-5 lg:col-start-auto">{short.text || item.text}</p>
+                        <div className="flex items-center gap-4 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:flex-col sm:items-end sm:justify-center sm:text-right lg:col-span-3 lg:col-start-auto lg:row-span-1 lg:row-start-auto">
+                          {short.value && !item.title.includes(short.value) && (
+                            <p className="font-poster text-[clamp(2.4rem,3.4vw,3.2rem)] font-black leading-none text-ink tabular-nums">
+                              {short.value}
+                              {short.unit && <span className="t-label ml-2 text-ink/70">{short.unit}</span>}
+                            </p>
+                          )}
+                          {item.timing && (
+                            <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx("whitespace-nowrap transition-colors duration-500", item.timing === "immediate" ? "group-hover:bg-ink group-hover:text-brand" : "group-hover:bg-ink/10")}>
+                              {whenOf(item)}
+                            </Tag>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </ul>
+                    </li>
+                  );
+                })}
+              </Stagger>
             </div>
           ))}
         </Wrap>
@@ -106,7 +134,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
 
       {/* Razlozi za raniju prijavu: žuta kartica, a odmah ispod nje Club kartica (isti razmak kao između ostalih kartica) */}
       <section className="bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-        <div className="rounded-[2.5rem] bg-brand py-20 text-ink sm:rounded-[3.5rem] sm:py-28">
+        <div className="card-in rounded-[2.5rem] bg-brand py-20 text-ink sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
           <Title text={t("disc.reasonsTitle")} size="xl" className="max-w-4xl" />
           <ol className="mt-14 grid gap-x-16 sm:grid-cols-2">
@@ -123,7 +151,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
 
       {/* American Adventure Club */}
       <section className="bg-white px-2 sm:px-4">
-        <div className="grid items-center gap-14 rounded-[2.5rem] bg-ink px-7 py-16 sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:grid-cols-2 lg:px-20">
+        <div className="card-in grid items-center gap-14 rounded-[2.5rem] bg-ink px-7 py-16 sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:grid-cols-2 lg:px-20">
           <ClubCard />
           <div className="text-white">
             <Title text={t("disc.clubTitle")} size="lg" />

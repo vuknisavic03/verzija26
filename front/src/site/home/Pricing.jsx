@@ -1,7 +1,7 @@
 // Pricing.jsx — „Koliko košta" na početnoj: samo Full paket, kao jedan žuti blok — naziv i cena
 // krupno, šta dobijaš, fotografija sa paralaksom i prijava. Ostali paketi su na strani programa.
 // Ispod bloka: šta je u ceni, a šta se plaća posebno.
-import { CountUp } from "../motion";
+import { CountUp, Stagger } from "../motion";
 import { APPLY, Btn, CheckMark, SectionHead, TLink, Tag, Wrap } from "../ui";
 import { ParallaxPhoto } from "../parallax";
 
@@ -9,7 +9,7 @@ const FULL = {
   name: "Full",
   price: "2.275",
   text: "Posao i smeštaj nalazimo mi.",
-  points: ["Biraš među ponudama naših američkih partnera", "Pomažemo oko smeštaja u mestu gde radiš", "Najbolji izbor ako prvi put ideš u Ameriku"],
+  points: ["Biraš među ponudama naših američkih partnera", "Najbolji izbor ako prvi put ideš u Ameriku"],
 };
 const INCLUDED = ["DS-2019 i SEVIS", "Zdravstveno osiguranje", "Priprema za intervju i ambasadu", "Prevod dokumenata", "Orijentacija pred put"];
 const EXTRA = ["Viza, $185", "Avio karta", "Smeštaj i hrana u Americi"];
@@ -20,9 +20,9 @@ export default function Pricing({ onNavigate }) {
   return (
     <section className="site relative bg-white py-24 text-ink sm:py-32">
       <Wrap>
-        <SectionHead title="Koliko košta" lead="Program plaćaš na rate, poslednju najkasnije do 1. maja. Viza i avio karta plaćaju se posebno." />
+        <SectionHead title="Koliko košta" lead="Plaćaš na rate, poslednju najkasnije do 1. maja." />
 
-        <div className="mt-14 overflow-hidden rounded-[2rem] bg-brand sm:mt-20 sm:rounded-[2.5rem]">
+        <div className="card-in mt-12 overflow-hidden rounded-[2rem] bg-brand sm:mt-16 sm:rounded-[2.5rem]">
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col px-6 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10 lg:col-span-7 lg:px-12 lg:pb-12 lg:pt-12">
               <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -77,7 +77,7 @@ export default function Pricing({ onNavigate }) {
         <div className="mt-12 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <h3 className="t-label">U ceni</h3>
-            <ul className="mt-5 flex flex-wrap gap-2.5">
+            <Stagger as="ul" step={60} className="mt-5 flex flex-wrap gap-2.5">
               {INCLUDED.map((x) => (
                 <li key={x} className="flex items-center gap-2.5 rounded-full bg-ink/[0.05] py-2 pl-2 pr-4 text-[16px] font-medium">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-brand">
@@ -86,17 +86,17 @@ export default function Pricing({ onNavigate }) {
                   {x}
                 </li>
               ))}
-            </ul>
+            </Stagger>
           </div>
           <div className="lg:col-span-5">
             <h3 className="t-label">Plaća se posebno</h3>
-            <ul className="mt-5 flex flex-wrap gap-2.5">
+            <Stagger as="ul" step={60} className="mt-5 flex flex-wrap gap-2.5">
               {EXTRA.map((x) => (
                 <li key={x} className="rounded-full px-4 py-2 text-[16px] font-medium ring-1 ring-inset ring-ink/20">
                   {x}
                 </li>
               ))}
-            </ul>
+            </Stagger>
             <TLink href="/programi" onClick={go("/programi")} className="ln-static t-link mt-7 inline-block text-ink">
               Svi paketi i cene
             </TLink>

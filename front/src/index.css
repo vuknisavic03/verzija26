@@ -435,6 +435,17 @@ html:has(.site) .chat-panel .chat-title {
   line-height: 1;
   letter-spacing: 0.01em;
 }
+/* Sitan tekst u ćaskanju i formama javnog sajta: najmanje 14 px (oznake koraka i napomene ostaju čitljive). */
+html:has(.site) .chat-panel .text-xs {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.site-form .text-\[12px\],
+.site-form .text-\[13px\],
+.site-form .text-xs {
+  font-size: 14px;
+  line-height: 1.4;
+}
 
 /* Futer je tamna kartica sa istim marginama kao ostale kartice. Kad strana završava završnim pozivom
    (ClosingCta, [data-cta-end]), poziv je gornji deo iste kartice: futer kreće bez razmaka i bez gornjeg
@@ -1098,6 +1109,96 @@ html[data-header="shown"] .under-header {
     transform: none;
   }
 }
+/* ——— Sistem pokreta (v3, runda 10) ———
+   Jedna kriva (--ease-out) i tri pokreta:
+   card-in   zaobljena kartica „legne" na mesto dok ulazi u ekran (raste sa 94% na punu širinu, vezano za skrol);
+   st-item   stavke liste ulaze jedna za drugom (Stagger u motion.jsx, 70 ms razmaka, najviše 6 koraka);
+   lift      kartica sa slikom: na hover se blago podigne, slika se primakne.
+   Samo transform i opacity; uz smanjen pokret ništa se ne pomera. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card-in {
+      transform-origin: 50% 0%;
+      animation: card-in linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 55vh;
+    }
+  }
+}
+@keyframes card-in {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: none;
+  }
+}
+.st-item {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity 0.7s ease var(--d, 0ms),
+    transform 0.9s var(--ease-out) var(--d, 0ms),
+    color 0.5s ease,
+    background-color 0.5s ease,
+    border-color 0.5s ease;
+}
+[data-in="true"] > .st-item {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition: transform 0.6s var(--ease-out);
+  }
+  .lift:hover {
+    transform: translate3d(0, -6px, 0);
+  }
+  .lift .lift-img {
+    transition: transform 1.2s var(--ease-out);
+  }
+  .lift:hover .lift-img {
+    transform: scale(1.05);
+  }
+}
+/* Uvod početne: jedan orkestriran ulaz — reči naslova (SplitReveal), pa uvod, dugmad i obećanja;
+   krug sa natpisom se otvori i okrene na mesto. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 0.9s var(--ease-out) var(--d, 0ms) both;
+  }
+  .hero-ring-in {
+    animation: hero-ring-in 1.4s var(--ease-out) 0.15s both;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+@keyframes hero-ring-in {
+  from {
+    transform: scale(0.86) rotate(-24deg);
+  }
+}
+/* Dugme ćaskanja se pojavi kad se strana smiri (ne iskoči). */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-fab {
+    animation: pop-in 0.6s var(--ease-out) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Glatki skrol: pregledač ne sme da dodaje sopstveno ublažavanje. */
 html.lenis {
   scroll-behavior: auto;

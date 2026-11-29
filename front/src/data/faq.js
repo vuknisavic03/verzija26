@@ -2,23 +2,23 @@
 export const SWT_FAQS = [
   {
     q: "Ko može da se prijavi?",
-    a: "Redovni studenti od 19 do 26 godina koji su tekuću godinu upisali prvi put. Brucoši mogu ako nisu pravili pauzu posle srednje škole i ako su položili bar polovinu ispita predviđenih za taj deo godine. Minimalnog proseka nema.",
+    a: "Redovni studenti od 19 do 26 godina koji tekuću godinu upisuju prvi put. Brucoši mogu ako nisu pravili pauzu posle srednje škole i ako su položili bar pola ispita. Prosek nije uslov.",
   },
   {
     q: "Koliko mogu da zaradim?",
-    a: "Satnice su najčešće od 10 do 20 dolara, a svaki sat preko 40 nedeljno plaća se 50% više. Radi se obično 32 do 40 sati nedeljno. Broj sati i zaradu niko ne može da garantuje unapred.",
+    a: "Satnice su najčešće od $10 do $20, a sati preko 40 nedeljno plaćaju se 50% više. Radi se obično 32 do 40 sati nedeljno; zarada nije garantovana.",
   },
   {
     q: "Šta je radna ponuda (Job Offer)?",
-    a: "Dokument koji dobijaš pre puta. U njemu su poslodavac, posao, satnica, radno vreme i uslovi smeštaja. Potpisom prihvataš ta prava i obaveze.",
+    a: "Dokument koji dobijaš pre puta: poslodavac, posao, satnica, radno vreme i smeštaj. Potpisom prihvataš ta prava i obaveze.",
   },
   {
     q: "Mogu li da radim drugi posao?",
-    a: "Možeš, ali tek kada ga sponzor odobri. Prvi posao ostaje prioritet. Rad kod poslodavca koga sponzor nije odobrio može da dovede do prekida programa.",
+    a: "Možeš, kad ga sponzor odobri. Prvi posao ostaje prioritet, a rad bez odobrenja sponzora može da prekine program.",
   },
   {
     q: "Da li je smeštaj obezbeđen i koliko košta?",
-    a: "U Full paketu smeštaj je deo radne ponude. Plaća se posebno, obično od 50 do 200 dolara nedeljno, a u velikim gradovima više. U Self paketu smeštaj nalaziš sam i sponzor mora da ga odobri.",
+    a: "U Full paketu smeštaj je deo radne ponude i plaća se posebno, obično $50–200 nedeljno (u velikim gradovima više). U Self paketu ga nalaziš sam, uz odobrenje sponzora.",
   },
   {
     q: "Koju vizu dobijam i može li da se produži?",

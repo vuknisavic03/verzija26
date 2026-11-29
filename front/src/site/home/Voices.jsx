@@ -39,7 +39,7 @@ export default function Voices({ onNavigate }) {
       aria-roledescription="carousel"
       aria-label="Iskustva učesnika"
     >
-      <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
+      <div className="card-in grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
       <Wrap>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-3">

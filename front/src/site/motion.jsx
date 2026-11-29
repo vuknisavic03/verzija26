@@ -65,6 +65,33 @@ export function useInView(ref, { once = true, margin = "0px 0px -12% 0px", thres
 }
 
 /**
+ * true kad element priđe ekranu na `margin` (jednom). Za fotografije koje treba preuzeti malo pre nego
+ * što stignu — npr. u traci koja se pomera bočno, gde ih pregledač sam ne bi učitao na vreme.
+ */
+export function useNear(ref, margin = "120% 0px") {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: margin }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, margin]);
+  return near;
+}
+
+/**
  * Napredak skrola kroz element (0 → 1) — poziva onProgress u requestAnimationFrame,
  * bez ponovnog renderovanja. mode "pin": 0 kad vrh elementa dodirne vrh ekrana,
  * 1 kad dno elementa dodirne dno ekrana (za sticky scene).
@@ -126,6 +153,29 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, chil
   return (
     <Tag ref={ref} data-in={inView} className={`rv ${className}`} style={{ "--d": `${delay}ms`, ...style }} {...props}>
       {children}
+    </Tag>
+  );
+}
+
+/**
+ * Lista čije stavke ulaze jedna za drugom kad lista uđe u ekran: `step` ms razmaka, najviše `max` koraka
+ * (ostale stavke kreću zajedno sa poslednjom). Deca moraju biti obični elementi (li, div, a) bez sopstvenog
+ * transform-a na hover — inače se prelazi sudaraju.
+ */
+export function Stagger({ as: Tag = "div", step = 70, max = 6, className = "", children, ...props }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "0px 0px -10% 0px" });
+  let i = 0;
+  return (
+    <Tag ref={ref} data-in={inView} className={className} {...props}>
+      {Children.map(children, (child) => {
+        if (!isValidElement(child)) return child;
+        const d = Math.min(i++, max) * step;
+        return cloneElement(child, {
+          className: child.props.className ? `${child.props.className} st-item` : "st-item",
+          style: { ...child.props.style, "--d": `${d}ms` },
+        });
+      })}
     </Tag>
   );
 }

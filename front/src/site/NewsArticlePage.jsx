@@ -61,6 +61,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
 
   const related = items.filter((n) => n.slug !== item.slug && n.category === item.category).slice(0, 3);
   const paragraphs = Array.isArray(item.body?.[lang]) ? item.body[lang] : Array.isArray(item.body?.SR) ? item.body.SR : [tr(item.excerpt)];
+  const topLevel = paragraphs.some((p) => blockOf(p)[0] === "h1");
 
   return (
     <article className="bg-white">
@@ -81,7 +82,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
       <div ref={frame} className="relative px-2 sm:px-4">
         <div className="relative overflow-hidden rounded-[2.5rem] sm:rounded-[3.5rem]">
           <div ref={img} className="will-change-transform" style={{ transform: reduced ? "none" : "scale(1.12)" }}>
-            <NewsImage eager src={item.image} theme={item.theme} alt={tr(item.title)} className="aspect-[4/3] w-full sm:aspect-[21/9]" />
+            <NewsImage eager sizes="100vw" src={item.image} theme={item.theme} alt={tr(item.title)} className="aspect-[4/3] w-full sm:aspect-[21/9]" />
           </div>
         </div>
       </div>
@@ -90,7 +91,11 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
         {paragraphs.map((p, i) => {
           const [kind, text] = blockOf(p);
           if (kind === "h1") return <h2 key={i} className="font-poster pt-8 text-[2.6rem] font-extrabold leading-[0.95] text-ink">{renderInline(text)}</h2>;
-          if (kind === "h2") return <h3 key={i} className="font-poster pt-6 text-[2rem] font-extrabold leading-[1] text-ink">{renderInline(text)}</h3>;
+          // Međunaslov je h2 kad tekst nema krupnijih naslova (naslov vesti je h1), da red naslova ne preskače nivo.
+          if (kind === "h2") {
+            const H = topLevel ? "h3" : "h2";
+            return <H key={i} className="font-poster pt-6 text-[2rem] font-extrabold leading-[1] text-ink">{renderInline(text)}</H>;
+          }
           if (kind === "li")
             return (
               <p key={i} className="flex gap-4">
@@ -126,7 +131,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
                   <article key={r.slug} className="group">
                     <a href={href} onClick={(e) => onNavigate(e, href)} tabIndex={-1} aria-hidden="true" className="px-scope block overflow-hidden rounded-[1.75rem]">
                       <div className="px-img" style={{ "--py": "5%", "--ps": 1.1 }}>
-                        <NewsImage src={r.image} theme={r.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
+                        <NewsImage sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" src={r.image} theme={r.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
                       </div>
                     </a>
                     <h3 className="font-poster mt-5 text-[clamp(1.6rem,2.1vw,2rem)] font-bold leading-[1.02] text-ink">

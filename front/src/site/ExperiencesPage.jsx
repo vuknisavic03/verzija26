@@ -114,7 +114,7 @@ export default function ExperiencesPage({ items = experiencesData, onNavigate = 
         </Wrap>
       </section>
 
-      <UsaHighlights onNavigate={onNavigate} />
+      <UsaHighlights />
       <ClosingCta onNavigate={onNavigate} />
     </>
   );
@@ -123,13 +123,14 @@ export default function ExperiencesPage({ items = experiencesData, onNavigate = 
 /* =====================================================================
    Amerika ukratko: zanimljivosti i države (Prilog 1B, tačka 7)
    ===================================================================== */
+// Jedna rečenica po stavci: ono što je korisno znati pre puta.
 const USA_FACTS = [
-  { id: "tipping", title: "Napojnice su deo plate", summary: "U restoranima se ostavlja 15 do 20% računa, i to je veliki deo zarade konobara i barmena.", text: "Zato je osnovna satnica na pozicijama sa gostima često niža, a ukupna zarada veća nego na kasi ili u kuhinji.", tag: "Novac i posao" },
-  { id: "national-parks", title: "63 nacionalna parka", summary: "Od Jeloustona do Velikog kanjona, a posle posla imaš 30 dana za putovanje.", text: "Godišnja karta America the Beautiful važi za ulaz u sve nacionalne parkove, pa se isplati ako planiraš više od dva.", tag: "Putovanja" },
-  { id: "ssn", title: "SSN ostaje tvoj", summary: "Broj socijalnog osiguranja dobijaš u prvim nedeljama programa.", text: "Ako se jednom vratiš u Ameriku na praksu ili studije, koristiš isti broj. Treba ti i za povraćaj poreza.", tag: "Dokumenta" },
-  { id: "shopping", title: "Outleti i rasprodaje", summary: "Garderoba, patike i tehnika su u Americi često jeftiniji nego kod nas.", text: "Najveće rasprodaje su oko 4. jula i Praznika rada (Labor Day), prvog ponedeljka u septembru.", tag: "Kupovina" },
-  { id: "roadtrip", title: "Put kolima", summary: "Auto sa kolegama je najčešći način da se vidi više za manje para.", text: "Route 66 i Pacific Coast Highway su klasici. Proveri uslove agencija za iznajmljivanje: mnoge traže 21 ili 25 godina i naplaćuju doplatu mlađim vozačima.", tag: "Putovanja" },
-  { id: "connectivity", title: "Telefon i internet", summary: "Ponesi telefon otključan za sve mreže, a američki broj uzmi na licu mesta.", text: "Po dolasku se kupuje SIM ili eSIM kartica, sa paketom koji uključuje internet i pozive unutar SAD.", tag: "Telefon" },
+  { id: "tipping", title: "Napojnice su deo plate", text: "U restoranima se ostavlja 15–20% računa, pa se na poslovima sa gostima zarađuje više nego na kasi." },
+  { id: "national-parks", title: "63 nacionalna parka", text: "Posle posla imaš 30 dana za putovanje, a godišnja karta America the Beautiful važi za sve parkove." },
+  { id: "ssn", title: "SSN ostaje tvoj", text: "Broj socijalnog osiguranja dobijaš u prvim nedeljama. Važi i ako se vratiš, a treba ti za povraćaj poreza." },
+  { id: "shopping", title: "Outleti i rasprodaje", text: "Garderoba i tehnika su često jeftiniji nego kod nas, najviše oko 4. jula i Praznika rada." },
+  { id: "roadtrip", title: "Put kolima", text: "Sa kolegama vidiš više za manje para. Agencije za iznajmljivanje često traže 21 ili 25 godina." },
+  { id: "connectivity", title: "Telefon i internet", text: "Ponesi otključan telefon, a SIM ili eSIM sa američkim brojem kupi po dolasku." },
 ];
 
 const US_STATES = [
@@ -148,19 +149,18 @@ const TABS = [
   { id: "states", key: "usa.tabStates", fallback: "Države" },
 ];
 
-export function UsaHighlights({ onNavigate = () => {} }) {
+export function UsaHighlights() {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("facts");
   const tr = (key, fallback) => {
     const translated = t(key);
     return translated === key ? fallback : translated;
   };
-  const applyHref = "/prijava-online?program=work-and-travel";
   const facts = activeTab === "facts";
 
   return (
     <section className="bg-white px-2 sm:px-4">
-      <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
+      <div className="card-in grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-3xl">
@@ -193,10 +193,8 @@ export function UsaHighlights({ onNavigate = () => {} }) {
             <ul key="facts" className="mt-14 grid gap-x-12 gap-y-2 md:grid-cols-2">
               {USA_FACTS.map((fact, i) => (
                 <Reveal as="li" key={fact.id} delay={(i % 2) * 80} className="border-t border-white/12 py-7">
-                  <p className="t-label text-brand">{fact.tag}</p>
-                  <h3 className="font-poster mt-2 text-[2.3rem] font-extrabold leading-[0.95]">{fact.title}</h3>
-                  <p className="t-lead-sm mt-3 text-white">{fact.summary}</p>
-                  <p className="mt-3 text-[16px] leading-relaxed text-white/75">{fact.text}</p>
+                  <h3 className="font-poster text-[2.3rem] font-extrabold leading-[0.95]">{fact.title}</h3>
+                  <p className="t-lead-sm mt-3 max-w-[30rem] text-white/85">{fact.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -220,9 +218,6 @@ export function UsaHighlights({ onNavigate = () => {} }) {
                     </div>
                   </dl>
                   <p className="mt-4 flex-1 text-[15px] leading-relaxed text-white/70">{state.highlights}</p>
-                  <a href={applyHref} onClick={(e) => onNavigate(e, applyHref)} className="ln-static t-label mt-5 self-start text-brand">
-                    Prijavi se za ovu regiju
-                  </a>
                 </Reveal>
               ))}
             </ul>

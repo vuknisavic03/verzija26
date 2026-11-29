@@ -12,7 +12,7 @@ export const ALL_PROGRAMS = [
     price: "Self od $1.875 · Full od $2.275 · Lifeguard od $2.075",
     badge: "Najpopularnije",
     description:
-      "Program kulturne razmene na J-1 vizi. Preko leta radiš sezonski posao u turističkom mestu, a posle toga imaš još 30 dana za putovanje. U Full paketu posao i smeštaj obezbeđujemo mi, u Self paketu posao nalaziš sam, a Lifeguard paket vodi na bazene u okolini Vašingtona i Bostona.",
+      "Program kulturne razmene na J-1 vizi: leto na sezonskom poslu u turističkom mestu, pa 30 dana putovanja. U Full paketu posao i smeštaj nalazimo mi, u Self paketu posao nalaziš sam, a Lifeguard vodi na bazene oko Vašingtona i Bostona.",
     highlights: [
       "DS-2019 obrazac, SEVIS taksa i zdravstveno osiguranje su u ceni",
       "Priprema za intervju sa poslodavcem i za razgovor u ambasadi",

@@ -111,7 +111,7 @@ export default function Eligibility({ onNavigate }) {
   return (
     <section id="uslovi" className="tk-anim site scroll-mt-24 bg-white py-24 sm:py-32">
       <Wrap>
-        <SectionHead title={["Možeš li", "ovog leta?"]} lead="Tri pitanja, deset sekundi. Odgovori iskreno: uslove postavlja američki sponzor, ne mi." />
+        <SectionHead title={["Možeš li", "ovog leta?"]} lead="Tri pitanja, deset sekundi. Uslove postavlja američki sponzor, ne mi." />
 
         {/* Karta stiže kad uđe u ekran (blago iskošena, pa se ispravi) */}
         <div

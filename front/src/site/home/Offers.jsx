@@ -3,6 +3,7 @@
 // smanji i zatamni dok je sledeća prekriva.
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../motion";
+import { newsPhoto } from "../../data/newsPhotos";
 import { Photo } from "../parallax";
 import { SectionHead, TLink, Tag, Wrap, cx } from "../ui";
 
@@ -10,14 +11,14 @@ const OFFERS = [
   {
     tag: "Ograničen broj mesta",
     title: "Platiš kad zaradiš",
-    text: "Pre polaska plaćaš manji deo programa, a veći deo po povratku, od onoga što zaradiš.",
+    text: "Manji deo plaćaš pre polaska, a veći po povratku, od onoga što zaradiš.",
     href: "/novosti/platis-kad-zaradis-kako-funkcionise",
     img: "/news/platis-kad-zaradis.jpg",
   },
   {
     tag: "Do popune kvote",
     title: "Lifeguard za $300 manje",
-    text: "Spasilački paket za $1.775 umesto $2.075, uz bonus do $500 ako ostaneš do kraja ugovora.",
+    text: "Spasilački paket za $1.775 umesto $2.075, uz bonus do $500 ako ostaneš do kraja.",
     href: "/novosti/lifeguard-2027-satnice-lokacije-smestaj",
     photo: "posao-spasilac",
     position: "50% 28%",
@@ -25,7 +26,7 @@ const OFFERS = [
   {
     tag: "Garancija",
     title: "Novac nazad",
-    text: "Ako ispunjavaš uslove iz ugovora, a ambasada odbije vizu, vraćamo sav uplaćeni novac za program.",
+    text: "Ako ambasada odbije vizu, vraćamo sav novac uplaćen za program. Uslovi su u ugovoru.",
     href: "/novosti/novac-nazad-ako-viza-ne-bude-odobrena",
     img: "/news/novac-nazad.jpg",
   },
@@ -92,7 +93,6 @@ export default function Offers({ onNavigate }) {
       <Wrap>
         <SectionHead
           title={["Aktuelno za", "sezonu 2027"]}
-          lead="Koristiš jednu pogodnost po prijavi, a izbor možeš da promeniš do konačnog obračuna."
           link={
             <TLink href="/akcije" onClick={go("/akcije")} className="ln-static t-link text-ink">
               Svi popusti
@@ -100,7 +100,7 @@ export default function Offers({ onNavigate }) {
           }
         />
 
-        <ul ref={list} className="mt-12 flex flex-col gap-4 sm:mt-14 lg:h-[min(36rem,calc(100svh-7rem))] lg:min-h-[30rem] lg:flex-row lg:gap-3">
+        <ul ref={list} className="mt-12 flex flex-col gap-4 sm:mt-16 lg:h-[min(36rem,calc(100svh-7rem))] lg:min-h-[30rem] lg:flex-row lg:gap-3">
           {OFFERS.map((o, i) => {
             const on = active === i;
             return (
@@ -121,7 +121,7 @@ export default function Offers({ onNavigate }) {
                         {o.photo ? (
                           <Photo name={o.photo} alt="" sizes="(min-width: 1024px) 50vw, 92vw" className="h-full w-full object-cover" style={{ objectPosition: o.position }} />
                         ) : (
-                          <img src={o.img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                          <img src={newsPhoto(o.img)?.src || o.img} srcSet={newsPhoto(o.img)?.srcSet} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                         )}
                       </div>
                     </div>

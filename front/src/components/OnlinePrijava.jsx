@@ -258,15 +258,15 @@ export default function OnlinePrijava({
           {/* KORAK 2: DINAMIČKA PRIJAVNA FORMA PREMA PRILOGU 1B (SEKCIJA 4) */}
           {step === "form" && (
             <>
-              <div className="flex items-center justify-between mb-4">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <button
                   type="button"
                   onClick={() => setStep("program")}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-ink-2 transition-colors hover:text-ink"
                 >
                   <BackIcon /> Promeni program
                 </button>
-                <span className="rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-ink">
+                <span className="whitespace-nowrap rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-ink">
                   {destInfo.label}
                 </span>
               </div>

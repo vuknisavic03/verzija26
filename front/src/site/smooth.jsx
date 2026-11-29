@@ -10,6 +10,8 @@ let lenis = null;
 /** Skrol na vrh ili na element; poštuje glatki skrol kad je uključen. */
 export function scrollToTarget(target, { immediate = false, offset = 0 } = {}) {
   if (lenis) {
+    // Visina strane je možda porasla (sekcije koje stižu kasnije) — osveži granice pre skrola.
+    lenis.resize?.();
     lenis.scrollTo(target, { immediate, force: true, offset });
     return;
   }

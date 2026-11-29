@@ -2,7 +2,8 @@
 // Sekcija se zakuca (i na telefonu), a skrol nadole pomera traku ulevo; slika u luku zaostaje za lukom.
 // Uz smanjen pokret: obična traka koja se prevlači.
 import { useLayoutEffect, useRef, useState } from "react";
-import { Reveal, useReducedMotion, useScrollProgress } from "../motion";
+import { Reveal, useNear, useReducedMotion, useScrollProgress } from "../motion";
+import { newsPhoto } from "../../data/newsPhotos";
 import { TLink, Title, cx } from "../ui";
 import { CircleReveal } from "../decor";
 
@@ -31,6 +32,8 @@ export default function Destinations({ onNavigate }) {
   const lastTx = useRef(0);
   const [height, setHeight] = useState(null);
   const dist = useRef(0);
+  // Traka se pomera bočno, pa pregledač ne bi sam učitao slike na vreme: preuzimaju se kad sekcija priđe ekranu.
+  const near = useNear(scene);
 
   useLayoutEffect(() => {
     if (!pinned) {
@@ -83,7 +86,7 @@ export default function Destinations({ onNavigate }) {
         <Title text={["Radiš tamo", "gde drugi", "letuju"]} size="xl" className="text-ink" />
         <Reveal delay={120}>
           <p className="t-lead mt-7 max-w-[26rem] text-ink">
-            Letovališta, ostrva i zabavni parkovi: tamo leti fali ljudi. Šest mesta na koja studenti najčešće idu.
+            Letovališta, ostrva i zabavni parkovi, gde leti fali ljudi.
           </p>
         </Reveal>
       </div>
@@ -99,7 +102,7 @@ export default function Destinations({ onNavigate }) {
         <CircleReveal delay={(i % 3) * 90}>
         <span className={cx("relative block aspect-[3/4.4] overflow-hidden bg-ink/10", SHAPES[i % SHAPES.length])}>
           <span ref={(el) => (par.current[i] = el)} className={cx("block h-full w-full", pinned && "will-change-transform")} style={pinned ? { transform: "scale(1.2)" } : undefined}>
-            <img src={p.img} alt="" loading={pinned ? "eager" : "lazy"} fetchPriority="low" decoding="async" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
+            <img src={newsPhoto(p.img)?.src || p.img} alt="" loading={pinned && near ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
           </span>
           <span className="absolute inset-0 bg-linear-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
           <span className="absolute bottom-5 left-1/2 flex h-12 w-12 -translate-x-1/2 scale-0 items-center justify-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:scale-100" aria-hidden="true">

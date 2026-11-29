@@ -121,7 +121,7 @@ export default function CooperationPage({
           <div>
             <Title text="Poslodavci iz SAD" size="lg" className="text-ink" />
             <p className="t-lead mt-7 max-w-[34rem] text-ink">
-              Da li ste američki poslodavac, hotelski lanac, akva park ili nacionalni park u potrazi za pouzdanom i marljivom sezonskom radnom snagom?
+              Pouzdani sezonski radnici za hotele, akva parkove, restorane i nacionalne parkove.
             </p>
             <div className="mt-9">
               <PointList items={EMPLOYER_POINTS} />
@@ -133,7 +133,7 @@ export default function CooperationPage({
 
           <div className="grain relative isolate self-start overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:rounded-[2.5rem] sm:p-11">
             <h3 className="font-poster max-w-[75%] text-[2.4rem] font-extrabold leading-none">Zapošljavanje J-1 studenata</h3>
-            <p className="t-lead-sm mt-4 max-w-sm text-white/85">Naši studenti rade kod poslodavaca širom SAD — od obale Atlantika do Pacifika i Aljaske.</p>
+            <p className="t-lead-sm mt-4 max-w-sm text-white/85">Od Atlantika do Pacifika i Aljaske.</p>
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9">
               {EMPLOYER_STATS.map((stat) => (
                 <div key={stat.label}>
@@ -150,7 +150,7 @@ export default function CooperationPage({
 
       {/* 2. Brand ambasadori: žuta kartica, a odmah ispod nje tamna kartica franšize */}
       <section id="brand-ambasadori" className="scroll-mt-24 bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-        <div className="rounded-[2.5rem] bg-brand py-20 text-ink sm:rounded-[3.5rem] sm:py-28">
+        <div className="card-in rounded-[2.5rem] bg-brand py-20 text-ink sm:rounded-[3.5rem] sm:py-28">
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text={tx("coop.ambTitle", "Postani Brand Ambasador")} size="lg" />
@@ -181,23 +181,20 @@ export default function CooperationPage({
 
       {/* 3. Franšiza: tamna kartica */}
       <section id="fransiza" className="scroll-mt-24 bg-white px-2 sm:px-4">
-        <div className="grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
+        <div className="card-in grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text="Otvori American Adventure kancelariju" size="lg" />
             <p className="t-lead mt-7 max-w-[34rem] text-white">
-              Širimo mrežu i tražimo partnere za otvaranje novih centara u univerzitetskim gradovima Srbije (Novi Sad, Niš, Kragujevac, Subotica) i u regionu (Banja Luka, Podgorica, Skoplje, Sarajevo).
+              Tražimo partnere za nove centre u Novom Sadu, Nišu, Kragujevcu, Subotici, Banjoj Luci, Podgorici, Skoplju i Sarajevu.
             </p>
-            <p className="t-body mt-5 max-w-xl text-white/70">
-              Ako imate preduzetnički duh, iskustvo u radu sa mladima ili turističku agenciju, franšiza vam daje proveren način rada i podršku centrale iz Beograda.
-            </p>
+            <p className="t-body mt-5 max-w-xl text-white/70">Za preduzetnike i turističke agencije: proveren način rada i podrška centrale iz Beograda.</p>
             <MailCta email={franchiseEmail} subject="Upit za Franšizu - American Adventure" tone="dark">
               Zatraži franšizni plan
             </MailCta>
           </div>
           <div>
-            <h3 className="font-poster text-[2.4rem] font-extrabold leading-none">Franšizni paket American Adventure</h3>
-            <p className="t-lead-sm mb-7 mt-4 text-white/80">Šta dobijate uz franšizu:</p>
+            <h3 className="font-poster mb-7 text-[2.4rem] font-extrabold leading-none">Šta dobijate uz franšizu</h3>
             <PointList items={FRANCHISE_POINTS} dark />
           </div>
         </Wrap>
