@@ -1,15 +1,12 @@
-// Earnings.jsx — kalkulator zarade (ista računica kao ranije). Levo su paket i klizači, desno je
+// Earnings.jsx — kalkulator zarade za Full paket (ista računica kao ranije). Levo su klizači, desno je
 // „obračun" na papiru: stavke sa tačkastim linijama, ogroman iznos koji ti ostaje i traka nedelja
 // (koliko nedelja vraćaš troškove, a koliko radiš za sebe). Na telefonu iznos prati klizače.
+// Na početnoj je samo Full (kao i u cenama); Lifeguard i Self su na strani programa.
 import { useMemo, useState } from "react";
 import { useTween } from "../motion";
 import { APPLY, Btn, SectionHead, Wrap, cx } from "../ui";
 
-const CALC_PACKAGES = {
-  full: { label: "Full", price: 2275, rate: 14, hours: 40, living: 200 },
-  lifeguard: { label: "Lifeguard", price: 2075, extra: 150, rate: 17.5, hours: 50, living: 290 },
-  self: { label: "Self", price: 1875, rate: 14, hours: 40, living: 200 },
-};
+const FULL = { label: "Full", price: 2275, rate: 14, hours: 40, living: 200 };
 const VISA = 185;
 const FLIGHT = 950; // procena: $600–1.000 zavisno od destinacije
 
@@ -39,7 +36,7 @@ function Slider({ label, value, min, max, step, onChange, format, id }) {
         className="calc-range mt-2"
         style={{ "--pct": `${pct}%` }}
       />
-      <div className="flex justify-between text-[12px] font-medium text-white/40 tabular-nums" aria-hidden="true">
+      <div className="mt-1 flex justify-between text-[14px] font-medium text-white/45 tabular-nums" aria-hidden="true">
         <span>{format(min)}</span>
         <span>{format(max)}</span>
       </div>
@@ -59,30 +56,22 @@ function Line({ label, value, strong = false }) {
 }
 
 export default function Earnings({ onNavigate }) {
-  const [pkg, setPkg] = useState("full");
-  const [rate, setRate] = useState(CALC_PACKAGES.full.rate);
-  const [hours, setHours] = useState(CALC_PACKAGES.full.hours);
+  const [rate, setRate] = useState(FULL.rate);
+  const [hours, setHours] = useState(FULL.hours);
   const [weeks, setWeeks] = useState(14);
-  const [living, setLiving] = useState(200);
-
-  const pick = (k) => {
-    setPkg(k);
-    setRate(CALC_PACKAGES[k].rate);
-    setHours(CALC_PACKAGES[k].hours);
-    setLiving(CALC_PACKAGES[k].living);
-  };
+  const [living, setLiving] = useState(FULL.living);
 
   const r = useMemo(() => {
     const regular = rate * Math.min(hours, 40);
     const overtime = rate * 1.5 * Math.max(0, hours - 40);
     const weekly = regular + overtime;
     const gross = weekly * weeks;
-    const costs = CALC_PACKAGES[pkg].price + (CALC_PACKAGES[pkg].extra || 0) + VISA + FLIGHT;
+    const costs = FULL.price + VISA + FLIGHT;
     const life = living * weeks;
     const left = gross - costs - life;
     const payback = Math.ceil(costs / Math.max(1, weekly - living));
     return { regular, overtime, weekly, gross, costs, life, left, payback };
-  }, [pkg, rate, hours, weeks, living]);
+  }, [rate, hours, weeks, living]);
 
   const shown = useTween(r.left);
   const go = (href) => (e) => onNavigate(e, href);
@@ -101,7 +90,7 @@ export default function Earnings({ onNavigate }) {
 
           {/* Telefon: ulazi, obračun, napomena. Desktop: ulazi i napomena levo (napomena na dnu), obračun desno. */}
           <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
-            {/* Ulazi: paket i klizači */}
+            {/* Ulazi: klizači */}
             <div className="lg:col-span-6 lg:row-start-1">
               {/* telefon: iznos ostaje na vrhu dok pomeraš klizače */}
               <div className="under-header sticky z-20 -mx-1 pb-4 pt-3 lg:hidden" aria-hidden="true">
@@ -111,27 +100,7 @@ export default function Earnings({ onNavigate }) {
                 </div>
               </div>
 
-              <p className="t-label text-white/80" id="calc-pkg">
-                Paket
-              </p>
-              <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-[18px] bg-white/[0.07] p-1.5" role="group" aria-labelledby="calc-pkg">
-                {Object.entries(CALC_PACKAGES).map(([k, p]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    aria-pressed={pkg === k}
-                    onClick={() => pick(k)}
-                    className={cx(
-                      "h-12 rounded-[13px] text-[16px] font-semibold transition-colors duration-300",
-                      pkg === k ? "bg-white text-ink shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)]" : "text-white/75 hover:bg-white/10 hover:text-white"
-                    )}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-10 space-y-6">
+              <div className="space-y-6">
                 <Slider id="calc-rate" label="Satnica" value={rate} min={10} max={20} step={0.5} onChange={setRate} format={(v) => `$${v.toFixed(2).replace(".", ",")}`} />
                 <Slider id="calc-hours" label="Sati nedeljno" value={hours} min={30} max={56} step={1} onChange={setHours} format={(v) => `${v} h`} />
                 <Slider id="calc-weeks" label="Nedelja rada" value={weeks} min={8} max={17} step={1} onChange={setWeeks} format={(v) => `${v}`} />
@@ -144,7 +113,7 @@ export default function Earnings({ onNavigate }) {
               <div className="relative text-ink">
                 <div className="rounded-t-[1.75rem] bg-white px-6 pb-7 pt-7 sm:px-9 sm:pt-9">
                   <p className="t-label text-ink/65">
-                    {CALC_PACKAGES[pkg].label} paket, {weeks} {weeksWord(weeks)} rada
+                    {FULL.label} paket, {weeks} {weeksWord(weeks)} rada
                   </p>
                   <dl className="mt-4">
                     <Line label={`Redovno, ${Math.min(hours, 40)} h × ${weeks}`} value={usd(r.regular * weeks)} />
@@ -198,8 +167,7 @@ export default function Earnings({ onNavigate }) {
             {/* Napomena i prijava */}
             <div className="lg:col-span-6 lg:row-start-2 lg:self-end">
               <p className="t-note max-w-xl text-white/65">
-                Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}
-                {pkg === "lifeguard" ? ", obuka kao $150" : ""}. Broj sati nije garantovan.
+                Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}. Broj sati nije garantovan.
               </p>
               <Btn variant="dark" size="lg" href={APPLY} onClick={go(APPLY)} className="mt-7">
                 Hoću ovakvo leto
