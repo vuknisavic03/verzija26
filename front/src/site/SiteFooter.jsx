@@ -170,12 +170,12 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
         <p className="px-rise font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[11.6vw] font-black leading-[0.86] tracking-[-0.02em] text-white">American Adventure</p>
       </div>
 
+      {/* U donjem levom uglu kartice, poravnato sa početkom natpisa iznad (natpis počinje 6vw od ivice ekrana),
+          a ne sa sadržajem u sredini — na širokom ekranu je inače stajalo skoro na sredini. */}
       <div className="relative bg-ink">
-        <Wrap className="py-6 text-[14px] text-white/60">
-          <p>
-            © {year} American Adventure DOO. {t("footer.rights")}
-          </p>
-        </Wrap>
+        <p className="py-6 pl-[calc(6vw-0.5rem)] pr-5 text-[14px] text-white/60 sm:pl-[calc(6vw-1rem)]">
+          © {year} American Adventure DOO. {t("footer.rights")}
+        </p>
       </div>
       </div>
     </footer>
