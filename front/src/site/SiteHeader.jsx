@@ -273,9 +273,9 @@ export default function SiteHeader({
                         aria-label={t("a11y.toggleSubmenu")}
                         aria-expanded={openSub}
                         tabIndex={menuOpen ? 0 : -1}
-                        className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10"
+                        className={cx("flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-300", openSub ? "bg-brand text-ink" : "bg-white text-ink")}
                       >
-                        <span className={cx("block h-2.5 w-2.5 rotate-45 border-b-2 border-r-2 border-white transition-transform duration-300", openSub ? "translate-y-[2px] rotate-[225deg]" : "-translate-y-[2px]")} />
+                        <span className={cx("block h-2.5 w-2.5 rotate-45 border-b-2 border-r-2 border-current transition-transform duration-300", openSub ? "translate-y-[2px] rotate-[225deg]" : "-translate-y-[2px]")} />
                       </button>
                     )}
                   </div>
@@ -285,7 +285,7 @@ export default function SiteHeader({
                         <ul className="grid grid-cols-1 gap-0.5 pb-4 pl-1 pt-1">
                           {item.children.map((child) => (
                             <li key={child.href}>
-                              <a href={child.href} onClick={(e) => handleNav(e, child.href)} tabIndex={menuOpen && openSub ? 0 : -1} className="block py-2 text-[16px] text-white/70">
+                              <a href={child.href} onClick={(e) => handleNav(e, child.href)} tabIndex={menuOpen && openSub ? 0 : -1} className="block py-2 text-[17px] text-white/75 transition-colors hover:text-white">
                                 {label(child)}
                               </a>
                             </li>
@@ -312,8 +312,8 @@ export default function SiteHeader({
               <Btn variant="dark" size="lg" block tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onApply?.())}>
                 {t("header.apply")}
               </Btn>
-              <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onLogin?.())} className="h-12 self-center px-4 text-[16px] font-semibold text-white/85 transition-colors hover:text-brand">
-                <span className="ln">{t("header.account")}</span>
+              <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={() => (closeAll(), onLogin?.())} className="t-link h-12 self-center px-4 text-white transition-colors hover:text-brand">
+                <span className="ln-static">{t("header.account")}</span>
               </button>
             </>
           )}
@@ -370,7 +370,7 @@ export default function SiteHeader({
             </Btn>
           </form>
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-sm font-medium text-ink/60">{t("search.popular")}</span>
+            <span className="mr-1 text-sm font-medium text-ink/65">{t("search.popular")}</span>
             {SEARCH_SUGGESTION_KEYS.map((key) => (
               <button
                 key={key}

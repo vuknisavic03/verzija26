@@ -136,16 +136,16 @@ function writeAdminSession(on) {
 function NotFound({ onNavigate }) {
   const go = (href) => (e) => onNavigate(e, href);
   return (
-    <section className="relative isolate overflow-hidden bg-brand">
+    <section className="site relative isolate overflow-hidden bg-brand">
       <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44 lg:px-12">
-        <p className="text-[17px] font-semibold text-ink">Greška 404</p>
+        <p className="t-label text-ink/70">Greška 404</p>
         <SplitReveal as="h1" immediate text="Ova strana ne postoji" className="font-poster mt-4 max-w-[12ch] text-[clamp(3.6rem,11vw,10rem)] font-black leading-[0.82] text-ink" />
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/80">Adresa je pogrešno upisana ili je strana premeštena. Kreni sa početne ili pogledaj programe.</p>
+        <p className="t-lead mt-8 max-w-[32rem] text-ink">Adresa je pogrešno upisana ili je strana premeštena. Kreni sa početne ili pogledaj programe.</p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Btn size="lg" href="/" onClick={go("/")}>
             Na početnu
           </Btn>
-          <a href="/programi" onClick={go("/programi")} className="ln text-[16.5px] font-semibold text-ink">
+          <a href="/programi" onClick={go("/programi")} className="ln-static t-link text-ink">
             Pogledaj programe
           </a>
         </div>

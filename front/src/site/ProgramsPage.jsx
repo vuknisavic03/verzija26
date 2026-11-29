@@ -19,11 +19,12 @@ const JOBS_PREVIEW = 6;
 // Kratak naziv za traku: pun naziv programa bez godine.
 const tabLabel = (title) => title.replace(/\s*20\d\d(\/(20)?\d\d)?/, "");
 
-function SectionHead({ title, lead, children }) {
+/** Bočno zaglavlje sekcije (uska kolona levo): naslov i kratak uvod. */
+function SideHead({ title, lead, children }) {
   return (
     <div className="lg:col-span-4">
       <Title text={title} size="lg" className="text-ink" />
-      {lead && <p className="t-lead mt-5 max-w-[24rem] text-ink">{lead}</p>}
+      {lead && <p className="t-lead-sm mt-5 max-w-[24rem] text-ink">{lead}</p>}
       {children}
     </div>
   );
@@ -35,7 +36,7 @@ function JobTypes() {
   return (
     <section id="baza-poslova" className="scroll-mt-40 border-t border-ink/10 py-20 sm:py-24">
       <Wrap className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <SectionHead title="Poslovi i mesta" lead="Poslovi su sezonski, u turističkim mestima. Konkretne ponude sa satnicom i smeštajem dobijaš posle prijave." />
+        <SideHead title="Poslovi i mesta" lead="Poslovi su sezonski, u turističkim mestima. Konkretne ponude sa satnicom i smeštajem dobijaš posle prijave." />
         <div className="space-y-10 lg:col-span-8">
           <div>
             <h3 className="t-label text-ink/70">Najčešće pozicije</h3>
@@ -87,7 +88,7 @@ function ProgramDetails({ programId }) {
   return (
     <section id="detalji" className="scroll-mt-40 border-t border-ink/10 py-20 sm:py-24">
       <Wrap className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <SectionHead title="Sve o programu" lead="Uslovi, cene, koraci i pravila programa, u celosti.">
+        <SideHead title="Sve o programu" lead="Uslovi, cene, koraci i pravila programa, u celosti.">
           {files.length > 0 && (
             <ul className="mt-7 space-y-2.5 text-[16px]">
               {files.map((f) => (
@@ -99,12 +100,12 @@ function ProgramDetails({ programId }) {
               ))}
             </ul>
           )}
-        </SectionHead>
+        </SideHead>
         <div className="lg:col-span-8">
           <ul>
             {sections.map((sec, i) => (
               <li key={`${sec.title}-${i}`} className={cx("border-b-2 transition-colors duration-500", open === i ? "border-ink" : "border-ink/10")}>
-                <button type="button" aria-expanded={open === i} aria-controls={`det-${i}`} onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-6 py-5 text-left">
+                <button type="button" aria-expanded={open === i} aria-controls={`det-${i}`} onClick={() => setOpen(open === i ? -1 : i)} className="group flex w-full items-center justify-between gap-6 py-5 text-left">
                   <span className="t-lead-sm text-ink">{sec.title}</span>
                   <PlusSun open={open === i} />
                 </button>
@@ -200,7 +201,7 @@ function JobBoard({ initialSearch, onNavigate }) {
                     </p>
                     <p className="mt-4 flex-1 text-[16px] leading-relaxed text-ink/80">{job.summary}</p>
                     <p className="mt-5 border-t border-ink/10 pt-4 text-[15px] text-ink/75">
-                      <span className="text-ink/60">Smeštaj:</span> {job.housing}
+                      <span className="text-ink/65">Smeštaj:</span> {job.housing}
                     </p>
                     <a href={jobHref} onClick={(e) => onNavigate(e, jobHref)} className="ln-static t-link mt-5 self-start text-ink">
                       Prijavi se za ovaj posao
@@ -263,6 +264,8 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
     <div className="bg-white">
       <PageIntro photo="programi" photoPosition="50% 42%" title={tr("prog.title", "Programi i usluge")} lead={tr("prog.subtitle", "Izaberi program, pogledaj uslove i cenu, pa se prijavi. Prijava je besplatna.")} />
 
+      {/* Traka programa je lepljiva samo dok traje sadržaj programa (ne preko završnog poziva i futera). */}
+      <div className="relative">
       <PillBar label="Programi" items={ALL_PROGRAMS.map((p) => ({ id: p.id, label: tabLabel(p.title) }))} value={selectedId} onChange={setSelectedId} />
 
       <Wrap className="py-16 sm:py-24">
@@ -280,7 +283,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
             <ul className="mt-5 space-y-3">
               {program.highlights.map((item) => (
                 <li key={item} className="t-body flex items-start gap-4 rounded-[1.25rem] bg-ink/[0.04] px-5 py-4 text-ink">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-brand">
                     <CheckMark className="h-3.5 w-3.5" />
                   </span>
                   {item}
@@ -290,7 +293,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="grain relative isolate overflow-hidden rounded-[2.25rem] bg-ink p-7 text-white sm:p-9 lg:sticky lg:top-28">
+            <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:rounded-[2.5rem] sm:p-9 lg:sticky lg:top-28">
               <p className="font-poster max-w-[70%] text-[2.2rem] font-extrabold leading-[0.95]">{tabLabel(program.title)}</p>
               <dl className="mt-8 space-y-6">
                 {facts.map((fact) => (
@@ -334,6 +337,7 @@ export default function ProgramsPage({ onNavigate = () => {}, initialProgramId =
       )}
 
       <ProgramDetails programId={program.id} />
+      </div>
       <ClosingCta href={applyHref} onNavigate={onNavigate} />
     </div>
   );

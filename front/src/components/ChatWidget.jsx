@@ -93,7 +93,7 @@ export default function ChatWidget({ getReply }) {
               <ChatIcon className="h-5 w-5" />
             </span>
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-white">{t("chat.title")}</p>
+              <p className="chat-title text-sm font-semibold text-white">{t("chat.title")}</p>
               <p className="flex items-center gap-1.5 text-xs text-white/55">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                 {t("chat.subtitle")}

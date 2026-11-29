@@ -3,7 +3,7 @@
 // (koliko nedelja vraćaš troškove, a koliko radiš za sebe). Na telefonu iznos prati klizače.
 import { useMemo, useState } from "react";
 import { useTween } from "../motion";
-import { APPLY, Btn, Title, Wrap, cx } from "../ui";
+import { APPLY, Btn, SectionHead, Wrap, cx } from "../ui";
 
 const CALC_PACKAGES = {
   full: { label: "Full", price: 2275, rate: 14, hours: 40, living: 200 },
@@ -93,16 +93,16 @@ export default function Earnings({ onNavigate }) {
     <section id="zarada" className="site scroll-mt-24 bg-white px-2 pb-2 sm:px-4 sm:pb-4">
       <div className="grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <Title text={["Koliko ti ostaje", "posle leta"]} size="xl" className="lg:col-span-7" />
-            <p className="t-lead max-w-[32rem] text-white lg:col-span-5">
-              Pomeri klizače i vidi računicu za celu sezonu. Satnice su od 10 do 20 dolara, a svaki sat preko četrdesetog u nedelji plaća se 50% više.
-            </p>
-          </div>
+          <SectionHead
+            tone="dark"
+            title={["Koliko ti ostaje", "posle leta"]}
+            lead="Pomeri klizače i vidi računicu za celu sezonu. Satnice su od 10 do 20 dolara, a svaki sat preko četrdesetog u nedelji plaća se 50% više."
+          />
 
-          <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-16">
+          {/* Telefon: ulazi, obračun, napomena. Desktop: ulazi i napomena levo (napomena na dnu), obračun desno. */}
+          <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
             {/* Ulazi: paket i klizači */}
-            <div className="lg:col-span-6 xl:col-span-6">
+            <div className="lg:col-span-6 lg:row-start-1">
               {/* telefon: iznos ostaje na vrhu dok pomeraš klizače */}
               <div className="under-header sticky z-20 -mx-1 pb-4 pt-3 lg:hidden" aria-hidden="true">
                 <div className="flex items-center justify-between gap-4 rounded-[18px] bg-white px-5 py-3.5 text-ink shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)]">
@@ -140,7 +140,7 @@ export default function Earnings({ onNavigate }) {
             </div>
 
             {/* Obračun na papiru */}
-            <div className="lg:col-span-6 xl:col-span-5 xl:col-start-8">
+            <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 xl:col-span-5 xl:col-start-8">
               <div className="relative text-ink">
                 <div className="rounded-t-[1.75rem] bg-white px-6 pb-7 pt-7 sm:px-9 sm:pt-9">
                   <p className="t-label text-ink/65">
@@ -193,12 +193,15 @@ export default function Earnings({ onNavigate }) {
                 </div>
                 <div className="receipt-edge" aria-hidden="true" />
               </div>
+            </div>
 
-              <p className="t-note mt-7 max-w-xl text-white/65">
+            {/* Napomena i prijava */}
+            <div className="lg:col-span-6 lg:row-start-2 lg:self-end">
+              <p className="t-note max-w-xl text-white/65">
                 Procena pre poreza, bez napojnica i drugog posla. Karta je računata kao {usd(FLIGHT)}
                 {pkg === "lifeguard" ? ", a uključena je i obuka od $150" : ""}. Broj sati nije garantovan, poslodavac navodi prosek.
               </p>
-              <Btn variant="dark" size="lg" href={APPLY} onClick={go(APPLY)} className="mt-8">
+              <Btn variant="dark" size="lg" href={APPLY} onClick={go(APPLY)} className="mt-7">
                 Hoću ovakvo leto
               </Btn>
             </div>

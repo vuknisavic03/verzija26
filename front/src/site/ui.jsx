@@ -1,10 +1,10 @@
 // ui.jsx — osnovni delovi javnog sajta v3 („Letnja smena").
 // Žuta = sunce (akcija, pažnja), ink = noć (dubina, kontrast). Natpisi: Big Shoulders Display. Tekst: Onest.
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../components/ui";
 import { ParallaxPhoto } from "./parallax";
 import { PLANE_PATH } from "./glyphs";
-import { SplitReveal, useMagnetic } from "./motion";
+import { Reveal, SplitReveal, useMagnetic } from "./motion";
 
 export { cx };
 
@@ -88,6 +88,27 @@ export function Title({ as = "h2", text, className = "", size = "xl", delay = 0,
 }
 
 /**
+ * Zaglavlje sekcije, isto na celom sajtu: naslov levo, uvod (t-lead) i link desno, poravnati po dnu.
+ * Na telefonu uvod ide ispod naslova. tone="dark" na tamnoj podlozi.
+ */
+export function SectionHead({ title, size = "xl", lead, link, tone = "light", className = "" }) {
+  const dark = tone === "dark";
+  return (
+    <div className={cx("grid gap-6 sm:gap-7 lg:grid-cols-12 lg:items-end lg:gap-10", className)}>
+      <Title text={title} size={size} className={cx("lg:col-span-7", dark ? "text-white" : "text-ink")} />
+      {(lead || link) && (
+        <Reveal delay={140} className="lg:col-span-5 lg:pb-2">
+          <div className="max-w-[30rem] lg:ml-auto">
+            {lead && <p className={cx("t-lead", dark ? "text-white" : "text-ink")}>{lead}</p>}
+            {link && <div className={lead ? "mt-5" : ""}>{link}</div>}
+          </div>
+        </Reveal>
+      )}
+    </div>
+  );
+}
+
+/**
  * Uvod unutrašnje strane: ogroman naslov + kratak uvod. Sa fotografijom (photo): ispod uvoda je velika
  * fotografija koja klizi sporije od strane. children = dodatak ispod uvoda.
  */
@@ -113,7 +134,7 @@ export function PageIntro({ title, lead, children, tone = "light", aside, photo,
             position={photoPosition}
             py="10%"
             scale={1.24}
-            className="px-clip h-[clamp(22rem,64svh,46rem)] rounded-[2.25rem] [--cr:2.25rem] [--cr-end:2.25rem] [--cx:4%] [--cy:3%] sm:rounded-[3.5rem] sm:[--cr-end:3.5rem] sm:[--cr:3.5rem]"
+            className="px-clip h-[clamp(22rem,64svh,46rem)] rounded-[2.5rem] [--cr:2.5rem] [--cr-end:2.5rem] [--cx:4%] [--cy:3%] sm:rounded-[3.5rem] sm:[--cr-end:3.5rem] sm:[--cr:3.5rem]"
           />
         </div>
       )}
@@ -132,7 +153,10 @@ export function Fold({ open, children, id }) {
 
 /** Plus koji se okreće u minus: belo dugme, otvoreno je crno sa žutim znakom. dark — na tamnoj podlozi. */
 export function PlusSun({ open, dark = false, className = "" }) {
-  const off = dark ? "bg-white text-ink" : "bg-white text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.14)]";
+  // zatvoren: belo dugme; na hover reda (roditelj ima klasu group) puni se kao i ostala dugmad
+  const off = dark
+    ? "bg-white text-ink group-hover:bg-brand"
+    : "bg-white text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.14)] group-hover:bg-ink group-hover:text-brand group-hover:shadow-none";
   const on = dark ? "bg-brand text-ink" : "bg-ink text-brand";
   return (
     <span
@@ -175,7 +199,7 @@ export function Tag({ children, tone = "ink", className = "" }) {
     soft: "bg-ink/[0.07] text-ink",
     glass: "bg-white/12 text-white",
   };
-  return <span className={cx("inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-semibold", tones[tone], className)}>{children}</span>;
+  return <span className={cx("inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-semibold leading-tight", tones[tone], className)}>{children}</span>;
 }
 
 /** Navigacioni klik: SPA ruter iz App-a. */
@@ -188,6 +212,23 @@ export const goTo = (onNavigate) => (href) => (e) => onNavigate?.(e, href);
 export function PillBar({ items, value, onChange, label }) {
   const list = useRef(null);
   const pill = useRef(null);
+  // Ivice trake blede kad ima još stavki levo ili desno (da se vidi da traka može da se prevuče).
+  const [edges, setEdges] = useState({ l: false, r: false });
+  useEffect(() => {
+    const box = list.current;
+    if (!box) return;
+    const update = () => {
+      const max = box.scrollWidth - box.clientWidth;
+      setEdges({ l: box.scrollLeft > 4, r: box.scrollLeft < max - 4 });
+    };
+    update();
+    box.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      box.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [items.length]);
   useLayoutEffect(() => {
     const el = list.current?.querySelector(`[data-id="${CSS.escape(String(value))}"]`);
     if (!el || !pill.current) return;
@@ -200,7 +241,16 @@ export function PillBar({ items, value, onChange, label }) {
 
   return (
     <div className="under-header sticky z-30 border-y border-ink/10 bg-white/92 backdrop-blur-xl">
-      <div ref={list} className="no-scrollbar relative mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12" role="tablist" aria-label={label}>
+      <div
+        ref={list}
+        className="no-scrollbar relative mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12"
+        style={{
+          maskImage: `linear-gradient(to right, ${edges.l ? "transparent" : "#000"}, #000 3rem, #000 calc(100% - 3rem), ${edges.r ? "transparent" : "#000"})`,
+          WebkitMaskImage: `linear-gradient(to right, ${edges.l ? "transparent" : "#000"}, #000 3rem, #000 calc(100% - 3rem), ${edges.r ? "transparent" : "#000"})`,
+        }}
+        role="tablist"
+        aria-label={label}
+      >
         <span ref={pill} className="pointer-events-none absolute left-0 top-3 h-11 rounded-[13px] bg-ink transition-[transform,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" aria-hidden="true" />
         {items.map((it) => (
           <button

@@ -1,8 +1,8 @@
 // Pricing.jsx — „Koliko košta" na početnoj: samo Full paket, kao jedan žuti blok — naziv i cena
 // krupno, šta dobijaš, fotografija sa paralaksom i prijava. Ostali paketi su na strani programa.
 // Ispod bloka: šta je u ceni, a šta se plaća posebno.
-import { CountUp, Reveal } from "../motion";
-import { APPLY, Btn, CheckMark, TLink, Tag, Title, Wrap } from "../ui";
+import { CountUp } from "../motion";
+import { APPLY, Btn, CheckMark, SectionHead, TLink, Tag, Wrap } from "../ui";
 import { ParallaxPhoto } from "../parallax";
 
 const FULL = {
@@ -20,14 +20,9 @@ export default function Pricing({ onNavigate }) {
   return (
     <section className="site relative bg-white py-24 text-ink sm:py-32">
       <Wrap>
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Title text="Koliko košta" size="xxl" className="lg:col-span-7" />
-          <Reveal delay={120} className="lg:col-span-5">
-            <p className="t-lead max-w-[30rem] text-ink lg:ml-auto lg:pb-3">Program plaćaš na rate, poslednju najkasnije do 1. maja. Viza i avio karta plaćaju se posebno.</p>
-          </Reveal>
-        </div>
+        <SectionHead title="Koliko košta" lead="Program plaćaš na rate, poslednju najkasnije do 1. maja. Viza i avio karta plaćaju se posebno." />
 
-        <div className="mt-14 overflow-hidden rounded-[2rem] bg-brand sm:mt-20 sm:rounded-[2.75rem]">
+        <div className="mt-14 overflow-hidden rounded-[2rem] bg-brand sm:mt-20 sm:rounded-[2.5rem]">
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col px-6 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10 lg:col-span-7 lg:px-12 lg:pb-12 lg:pt-12">
               <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -35,9 +30,9 @@ export default function Pricing({ onNavigate }) {
                   <h3 className="font-poster text-[clamp(3.6rem,10vw,8.4rem)] font-black leading-[0.82] tracking-[-0.015em]">{FULL.name}</h3>
                   <Tag tone="ink">Najčešći izbor</Tag>
                 </div>
-                <p className="sm:text-right">
-                  <span className="t-label block text-ink/70">od</span>
-                  <span className="font-poster block text-[clamp(3rem,7.4vw,6.4rem)] font-black leading-[0.9] tracking-[-0.015em] tabular-nums">
+                <p className="flex items-baseline gap-2.5">
+                  <span className="t-label text-ink/70">od</span>
+                  <span className="font-poster text-[clamp(3rem,7.4vw,6.4rem)] font-black leading-[0.9] tracking-[-0.015em] tabular-nums">
                     <CountUp value={FULL.price} prefix="$" duration={1400} />
                   </span>
                 </p>
@@ -57,17 +52,17 @@ export default function Pricing({ onNavigate }) {
                 <Btn size="lg" href={APPLY} onClick={go(APPLY)}>
                   Prijavi se za Full
                 </Btn>
-                <a href="#zarada" className="ln t-link text-ink">
+                <a href="#zarada" className="ln-static t-link text-ink">
                   Izračunaj zaradu
                 </a>
               </div>
             </div>
             <div className="px-3 pb-3 sm:px-4 sm:pb-4 lg:col-span-5 lg:py-4 lg:pl-0 lg:pr-4">
               <ParallaxPhoto
-                name="programi"
+                name="posao-sladoled"
                 alt=""
                 sizes="(min-width: 1024px) 38vw, 94vw"
-                position="50% 45%"
+                position="50% 38%"
                 py="9%"
                 scale={1.22}
                 zoom={false}

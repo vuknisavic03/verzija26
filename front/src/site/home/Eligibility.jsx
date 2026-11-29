@@ -4,8 +4,8 @@
 // Pokret: karta „stigne" kad uđe u ekran; svaki „Da" štiklira uslov i puni traku; na kraju se karta
 // overi pečatom (udar, bljesak, konfete iz pečata), a na isečku iskoči „Sva tri uslova su ispunjena."
 import { useEffect, useRef, useState } from "react";
-import { APPLY, Btn, Title, Wrap, cx } from "../ui";
-import { Reveal, useInView } from "../motion";
+import { APPLY, Btn, SectionHead, Wrap, cx } from "../ui";
+import { useInView } from "../motion";
 import { Confetti } from "../decor";
 
 const ELIG_Q = [
@@ -111,14 +111,7 @@ export default function Eligibility({ onNavigate }) {
   return (
     <section id="uslovi" className="tk-anim site scroll-mt-24 bg-white py-24 sm:py-32">
       <Wrap>
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-end">
-          <Title text={["Možeš li", "ovog leta?"]} size="xl" className="text-ink lg:col-span-7" />
-          <Reveal delay={150} className="lg:col-span-5">
-            <p className="t-lead max-w-[30rem] text-ink lg:ml-auto lg:pb-2">
-              Tri pitanja, deset sekundi. Odgovori iskreno: uslove postavlja američki sponzor, ne mi.
-            </p>
-          </Reveal>
-        </div>
+        <SectionHead title={["Možeš li", "ovog leta?"]} lead="Tri pitanja, deset sekundi. Odgovori iskreno: uslove postavlja američki sponzor, ne mi." />
 
         {/* Karta stiže kad uđe u ekran (blago iskošena, pa se ispravi) */}
         <div
@@ -184,7 +177,7 @@ export default function Eligibility({ onNavigate }) {
                       <Btn size="lg" href={APPLY} onClick={go(APPLY)}>
                         Prijavi se besplatno
                       </Btn>
-                      <button type="button" onClick={restart} className="ln t-link self-start text-ink sm:self-center xl:self-center">
+                      <button type="button" onClick={restart} className="ln-static t-link self-start text-ink sm:self-center xl:self-center">
                         Kreni ispočetka
                       </button>
                     </div>
@@ -205,7 +198,7 @@ export default function Eligibility({ onNavigate }) {
                       <Btn size="lg" href="/programi" onClick={go("/programi")}>
                         Pogledaj druge programe
                       </Btn>
-                      <button type="button" onClick={restart} className="ln t-link self-start text-ink sm:self-center xl:self-center">
+                      <button type="button" onClick={restart} className="ln-static t-link self-start text-ink sm:self-center xl:self-center">
                         Kreni ispočetka
                       </button>
                     </div>

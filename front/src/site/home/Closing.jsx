@@ -53,7 +53,7 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
               <Reveal delay={120}>
                 <p className="t-lead mt-7 max-w-[24rem] text-ink">
                   Nisi našao odgovor? Pozovi{" "}
-                  <a href="tel:+381641072004" className="ln-static font-bold text-ink">
+                  <a href="tel:+381641072004" className="ln-static whitespace-nowrap font-bold text-ink">
                     064 107 2004
                   </a>{" "}
                   radnim danima od 9 do 17, ili{" "}
@@ -82,7 +82,7 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
                   aria-expanded={open === i}
                   aria-controls={`faq-${i}`}
                   onClick={() => setOpen(open === i ? -1 : i)}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                  className="group flex w-full items-center justify-between gap-6 py-6 text-left"
                 >
                   <span className="t-lead-sm text-ink">{faq.q}</span>
                   <PlusSun open={open === i} />

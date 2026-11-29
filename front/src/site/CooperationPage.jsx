@@ -55,7 +55,7 @@ function PointList({ items, dark = false }) {
     <ul className="space-y-3">
       {items.map((item, i) => (
         <Reveal as="li" key={item.title} delay={i * 70} className={cx("flex items-start gap-4 rounded-[1.25rem] px-5 py-4", dark ? "bg-white/[0.06]" : "bg-ink/[0.04]")}>
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
+          <span className={cx("mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full", dark ? "bg-brand text-ink" : "bg-ink text-brand")}>
             <CheckMark className="h-3.5 w-3.5" />
           </span>
           <span className={cx("t-body", dark ? "text-white/80" : "text-ink/80")}>
@@ -131,7 +131,7 @@ export default function CooperationPage({
             </MailCta>
           </div>
 
-          <div className="grain relative isolate self-start overflow-hidden rounded-[2.5rem] bg-ink p-8 text-white sm:p-11">
+          <div className="grain relative isolate self-start overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:rounded-[2.5rem] sm:p-11">
             <h3 className="font-poster max-w-[75%] text-[2.4rem] font-extrabold leading-none">Zapošljavanje J-1 studenata</h3>
             <p className="t-lead-sm mt-4 max-w-sm text-white/85">Naši studenti rade kod poslodavaca širom SAD — od obale Atlantika do Pacifika i Aljaske.</p>
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9">
@@ -177,8 +177,9 @@ export default function CooperationPage({
         </Wrap>
       </section>
 
-      {/* 3. Franšiza */}
-      <section id="fransiza" className={cx(section, "bg-ink text-white")}>
+      {/* 3. Franšiza: tamni panel koji sedi na žutoj sekciji iznad */}
+      <section id="fransiza" className="join-t join-brand scroll-mt-24 px-2 py-2 sm:px-4 sm:py-4">
+        <div className="grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text="Otvori American Adventure kancelariju" size="lg" />
@@ -198,6 +199,7 @@ export default function CooperationPage({
             <PointList items={FRANCHISE_POINTS} dark />
           </div>
         </Wrap>
+        </div>
       </section>
 
       {/* 4. Univerziteti */}

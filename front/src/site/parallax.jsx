@@ -65,7 +65,7 @@ export function ParallaxPhoto({
       </div>
       {children}
       {cap && (
-        <figcaption className="absolute bottom-4 left-4 z-10 rounded-full bg-ink/55 px-3 py-1 text-[12px] font-medium text-white/90 backdrop-blur-sm sm:bottom-5 sm:left-5 sm:text-[13px]">
+        <figcaption className="absolute bottom-4 left-4 z-10 rounded-full bg-ink/55 px-3 py-1 text-[13px] font-medium text-white/90 backdrop-blur-sm sm:bottom-5 sm:left-5 sm:text-[13px]">
           {cap}
         </figcaption>
       )}
@@ -123,7 +123,7 @@ export function PhotoChapter({ name, mask, big, title, line, label, position = "
         {/* rečenica ispred fotografije i mesto snimka */}
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-6 sm:p-10 lg:p-14">
           {line ? <p className={cx("font-poster max-w-[15ch] text-[clamp(2.15rem,4.6vw,4.6rem)] font-extrabold leading-[0.92] tracking-[-0.01em]", lineClassName)}>{line}</p> : <span aria-hidden="true" />}
-          {p.caption && <p className="shrink-0 rounded-full bg-ink/55 px-3 py-1 text-[12px] font-medium text-white/90 backdrop-blur-sm sm:text-[13px]">{p.caption}</p>}
+          {p.caption && <p className="shrink-0 rounded-full bg-ink/55 px-3 py-1 text-[13px] font-medium text-white/90 backdrop-blur-sm sm:text-[13px]">{p.caption}</p>}
         </div>
         <h2 className="sr-only">{title}</h2>
       </div>

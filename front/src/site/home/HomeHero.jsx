@@ -222,7 +222,7 @@ export default function HomeHero({ onNavigate, poster = "/videos/hero-poster.jpg
           <Btn size="lg" href={APPLY} onClick={go(APPLY)}>
             {t("hero.ctaApply")}
           </Btn>
-          <a href="#zarada" className="inline-flex h-14 items-center self-start px-1 text-[16.5px] font-semibold text-ink sm:h-15 sm:self-auto sm:px-3 max-lg:[@media(max-height:760px)]:hidden">
+          <a href="#zarada" className="t-link inline-flex h-14 items-center self-start px-1 text-ink sm:h-15 sm:self-auto sm:px-3 max-lg:[@media(max-height:760px)]:hidden">
             <span className="ln-static">Izračunaj zaradu</span>
           </a>
         </div>

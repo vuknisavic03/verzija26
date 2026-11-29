@@ -79,14 +79,14 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
             </a>
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <a href={`mailto:${CONTACT.email}`} className="ln t-link text-white">
+            <a href={`mailto:${CONTACT.email}`} className="ln-static t-link text-white">
               {CONTACT.email}
             </a>
           </div>
         </div>
 
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12 lg:gap-8">
+          <div className="col-span-2 lg:col-span-4">
             <a href={logoHref} onClick={go(logoHref)} aria-label={t("a11y.home") || "Početna"} className="inline-flex text-brand">
               <Logo className="h-14 w-auto" />
             </a>
@@ -138,7 +138,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h3 className={colTitle}>{t("footer.contactTitle")}</h3>
             <address className="space-y-4 text-[16px] not-italic leading-relaxed text-white/85">
               <p>

@@ -58,7 +58,7 @@ export default function Voices({ onNavigate }) {
           </div>
           <div className="lg:col-span-9">
             <figure key={i} aria-live={running ? "off" : "polite"}>
-              <blockquote className="max-w-[34em] text-[clamp(1.5rem,2.8vw,2.5rem)] font-medium leading-[1.3] tracking-[-0.02em] text-white" aria-label={tr(v.quote)}>
+              <blockquote className="font-poster max-w-[30em] text-[clamp(1.85rem,3.2vw,3rem)] font-semibold leading-[1.08] text-white" aria-label={tr(v.quote)}>
                 {tr(v.quote)
                   .split(" ")
                   .map((w, k, arr) => (
@@ -70,7 +70,7 @@ export default function Voices({ onNavigate }) {
                     </Fragment>
                   ))}
               </blockquote>
-              <figcaption className="mt-9 flex items-center gap-4">
+              <figcaption className="mt-9 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span className="font-poster text-[2rem] font-extrabold leading-none text-brand">{v.name}</span>
                 <span className="text-[16px] text-white/75">
                   {v.place}, leto {v.year}.

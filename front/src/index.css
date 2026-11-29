@@ -413,6 +413,29 @@ body[data-menu="open"] .chat-fab {
   font-size: min(clamp(1.6rem, 1.15rem + 1.3vw, 2.3rem), 4.6svh);
 }
 
+/* Forme (prijava, registracija, lozinke, online prijava) unutar javnog sajta: isti naslovi kao na sajtu.
+   Van slojeva, pa ima prednost nad pomoćnim klasama u komponentama portala. */
+.site-form h1 {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 1.9rem + 1.6vw, 3.1rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+/* Ćaskanje na javnom sajtu: pisma i oblik kao na sajtu (portal zadržava svoj izgled). */
+html:has(.site) .chat-panel {
+  font-family: var(--font-body);
+  border-radius: 1.75rem;
+}
+html:has(.site) .chat-panel .chat-title {
+  font-family: var(--font-poster);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
 /* Spoj panela sa sekcijom u boji ispod: donji pojas pozadine (iza zaobljenih uglova i bočnih margina)
    je boje sledeće sekcije, pa panel „sedi" na njoj umesto belih uglova. */
 @layer components {
@@ -423,6 +446,17 @@ body[data-menu="open"] .chat-fab {
   }
   @media (min-width: 640px) {
     .join-b {
+      --join: 4.5rem;
+    }
+  }
+  /* isto, ali gornji pojas: panel ispod sekcije u boji */
+  .join-t {
+    --join: 3rem;
+    background-color: #fff;
+    background-image: linear-gradient(to bottom, var(--join-c, #fff) var(--join), transparent var(--join));
+  }
+  @media (min-width: 640px) {
+    .join-t {
       --join: 4.5rem;
     }
   }
@@ -591,6 +625,30 @@ html[data-header="shown"] .under-header {
   background-position: 0 100%;
   background-repeat: no-repeat;
   padding-bottom: 2px;
+}
+/* stalno podvučen link: na hover se linija povuče udesno i ponovo iscrta sleva */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ln-static:hover {
+    animation: ln-redraw 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@keyframes ln-redraw {
+  0% {
+    background-size: 100% 2px;
+    background-position: 100% 100%;
+  }
+  48% {
+    background-size: 0% 2px;
+    background-position: 100% 100%;
+  }
+  52% {
+    background-size: 0% 2px;
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% 2px;
+    background-position: 0 100%;
+  }
 }
 
 /* Klizač u kalkulatoru: žuta popunjena šina, belo dugme. */

@@ -191,7 +191,7 @@ export default function OnlinePrijava({
   const req = <span className="text-red-600" aria-hidden="true"> *</span>;
 
   return (
-    <section className="bg-white px-5 py-14 sm:py-20">
+    <section className="site site-form bg-white px-5 py-14 sm:py-20">
       <div className="mx-auto w-full max-w-2xl">
         {/* Koraci selekcije (Prilog 1A) */}
         {step !== "done" && (

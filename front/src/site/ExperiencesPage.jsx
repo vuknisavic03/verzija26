@@ -7,16 +7,18 @@ import ClosingCta from "./ClosingCta";
 import { Fold, PageIntro, Btn, Title, Wrap, cx } from "./ui";
 import { Drop, Reveal } from "./motion";
 
-const RATING_TONE = {
-  Pozitivno: "bg-emerald-100 text-emerald-800",
-  Neutralno: "bg-ink/[0.07] text-ink/75",
-  Negativno: "bg-red-100 text-red-700",
+// Ocena: bela pločica u paleti sajta, a značenje nosi mala tačka (zelena, siva, crvena).
+const RATING_DOT = {
+  Pozitivno: "bg-emerald-500",
+  Neutralno: "bg-ink/35",
+  Negativno: "bg-red-500",
 };
 
 function Rating({ label, value }) {
   if (!value) return null;
   return (
-    <span className={cx("inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold", RATING_TONE[value] || RATING_TONE.Neutralno)}>
+    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-ink shadow-[inset_0_0_0_1px_rgb(35_31_32/0.1)]">
+      <span className={cx("h-2 w-2 rounded-full", RATING_DOT[value] || RATING_DOT.Neutralno)} aria-hidden="true" />
       {label}: {value.toLowerCase()}
     </span>
   );
@@ -36,7 +38,7 @@ function Story({ item, index, tr }) {
   const dark = tone === "ink";
   const facts = [item.wage && `Satnica: ${item.wage}`, item.hours && `Sati nedeljno: ${item.hours}`, item.tips && `Napojnice: ${item.tips}`].filter(Boolean);
   const hasMore = item.job || item.employerNote || item.extraJob;
-  const muted = dark ? "text-white/60" : "text-ink/60";
+  const muted = dark ? "text-white/60" : "text-ink/65";
 
   return (
     <Drop as="figure" delay={(index % 3) * 90} rotate={index % 2 ? 3 : -3} className={cx("mb-4 flex break-inside-avoid flex-col rounded-[2rem] p-7 sm:p-8", TONES[tone])}>
@@ -95,7 +97,7 @@ export default function ExperiencesPage({ items = experiencesData, onNavigate = 
     <>
       <PageIntro photo="iskustva" photoPosition="50% 62%" title={t("exp.heading")} lead={t("exp.subtitle")} />
 
-      <section className="bg-white pb-20 sm:pb-28">
+      <section className="bg-white pb-20 pt-16 sm:pb-28 sm:pt-24">
         <Wrap>
           <div className="gap-4 md:columns-2 lg:columns-3">
             {items.slice(0, shown).map((item, i) => (

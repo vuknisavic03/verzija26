@@ -74,13 +74,13 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
     <>
       <PageIntro photo="kontakt" photoPosition="62% 50%" title={t("contact.title") || "Javi nam se"} lead={t("contact.subtitle") || "Imaš pitanje o programu? Piši nam ili pozovi."} />
 
-      <section className="bg-white pb-20 sm:pb-28">
+      <section className="bg-white pb-20 pt-16 sm:pb-28 sm:pt-24">
         <Wrap>
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Formular */}
-            <div className="rounded-[2.25rem] bg-white p-1 lg:col-span-7 lg:pr-10">
+            <div className="rounded-[2rem] bg-white p-1 sm:rounded-[2.5rem] lg:col-span-7 lg:pr-10">
               {done ? (
-                <div role="status" className="relative isolate overflow-hidden rounded-[2.25rem] bg-brand p-8 sm:p-12">
+                <div role="status" className="relative isolate overflow-hidden rounded-[2rem] bg-brand p-8 sm:rounded-[2.5rem] sm:p-12">
                   <p className="font-poster text-[clamp(2.4rem,5vw,4rem)] font-black leading-[0.95] text-ink">
                     {status === "sent" ? "Poruka je poslata" : "Poruka je spremna u tvom programu za e-poštu"}
                   </p>
@@ -116,7 +116,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
                   </div>
                   <div>
                     <label htmlFor="c-phone" className={label}>
-                      {t("contact.phone") || "Telefon"} <span className="font-normal text-ink/60">({t("contact.optional") || "opciono"})</span>
+                      {t("contact.phone") || "Telefon"} <span className="font-normal text-ink/65">({t("contact.optional") || "opciono"})</span>
                     </label>
                     <input id="c-phone" type="tel" value={form.phone} onChange={update("phone")} className={cx(field, "h-14")} autoComplete="tel" placeholder="+381 6…" />
                   </div>
@@ -155,7 +155,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
 
             {/* Kontakt podaci */}
             <aside className="lg:col-span-5">
-              <div className="grain relative isolate overflow-hidden rounded-[2.25rem] bg-ink p-8 text-white sm:p-10">
+              <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:rounded-[2.5rem] sm:p-10">
                 <dl className="space-y-8">
                   <div>
                     <dt className="t-label text-white/60">{t("contact.infoTitle") || "Kancelarija u Beogradu"}</dt>
@@ -197,7 +197,7 @@ export default function ContactPage({ programs = programItems, contact = DEFAULT
           </div>
 
           {/* Jedna mapa (Prilog 1B, Sekcija 6) */}
-          <div className="group mt-6 overflow-hidden rounded-[2.25rem] bg-ink/5">
+          <div className="group mt-6 overflow-hidden rounded-[2rem] bg-ink/5 sm:rounded-[2.5rem]">
             <iframe
               title={`Mapa: ${contact.address}`}
               src={contact.mapEmbedUrl}

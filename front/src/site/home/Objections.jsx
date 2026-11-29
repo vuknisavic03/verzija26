@@ -1,8 +1,7 @@
 // Objections.jsx — „Šta te koči?" na žutoj podlozi.
 // Desktop: levo pitanja, desno odgovor koji se smenjuje. Telefon: harmonika.
 import { useState } from "react";
-import { Reveal } from "../motion";
-import { Fold, PlusSun, Title, Wrap, cx } from "../ui";
+import { Fold, PlusSun, SectionHead, Wrap, cx } from "../ui";
 
 const OBJECTIONS = [
   { q: "Nemam novca unapred", a: "Program se plaća na rate. Uz „Platiš kad zaradiš“ veći deo plaćaš po povratku, a uz opciju „20% do vize“ ostatak tek kad dobiješ vizu." },
@@ -20,12 +19,7 @@ export default function Objections() {
   return (
     <section className="site relative isolate overflow-hidden bg-brand py-24 text-ink sm:py-32">
       <Wrap>
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Title text="Šta te koči?" size="xxl" className="lg:col-span-8" />
-          <Reveal delay={120} className="lg:col-span-4">
-            <p className="t-lead max-w-[26rem] text-ink">Šest razloga zbog kojih studenti odlažu prijavu, i šta za svaki postoji.</p>
-          </Reveal>
-        </div>
+        <SectionHead title="Šta te koči?" lead="Šest razloga zbog kojih studenti odlažu prijavu, i šta za svaki postoji." />
 
         {/* Desktop */}
         <div className="mt-16 hidden gap-16 lg:grid lg:grid-cols-12">
@@ -76,7 +70,7 @@ export default function Objections() {
                 aria-expanded={open === i}
                 aria-controls={`obj-a-${i}`}
                 onClick={() => setOpen(open === i ? -1 : i)}
-                className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                className="group flex w-full items-center justify-between gap-4 py-5 text-left"
               >
                 <span className="font-poster text-[2rem] font-extrabold leading-[0.95]">„{o.q}“</span>
                 <PlusSun open={open === i} />

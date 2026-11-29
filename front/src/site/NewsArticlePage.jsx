@@ -99,7 +99,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
               </p>
             );
           return i === 0 ? (
-            <p key={i} className="text-[22px] font-medium leading-[1.5] tracking-[-0.01em] text-ink">
+            <p key={i} className="t-lead-sm text-ink">
               {renderInline(text)}
             </p>
           ) : (
@@ -129,7 +129,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
                         <NewsImage src={r.image} theme={r.theme} alt="" className="aspect-[4/3] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
                       </div>
                     </a>
-                    <h3 className="mt-5 text-[1.3rem] font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[1.4rem]">
+                    <h3 className="font-poster mt-5 text-[clamp(1.6rem,2.1vw,2rem)] font-bold leading-[1.02] text-ink">
                       <a href={href} onClick={(e) => onNavigate(e, href)} className="ln">
                         {tr(r.title)}
                       </a>

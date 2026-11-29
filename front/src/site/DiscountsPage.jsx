@@ -6,7 +6,7 @@ import { useTranslation } from "../i18n/LanguageContext";
 import { discountGroups as defaultGroups, earlyReasons as defaultReasons, VISA_GUARANTEE } from "../data/discounts";
 import { Reveal, useReducedMotion } from "./motion";
 import ClosingCta from "./ClosingCta";
-import { Btn, CheckMark, PageIntro, Tag, Title, Wrap, cx } from "./ui";
+import { Btn, CheckMark, cx, PageIntro, SectionHead, Tag, Title, Wrap } from "./ui";
 
 function ClubCard() {
   const card = useRef(null);
@@ -30,13 +30,12 @@ function ClubCard() {
         className="relative flex aspect-[1.586/1] w-full max-w-md flex-col justify-between overflow-hidden rounded-[1.75rem] bg-brand p-7 text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] transition-transform duration-300 ease-out"
         style={{ backgroundImage: "radial-gradient(circle at var(--gx,30%) var(--gy,20%), rgb(255 255 255 / 0.45), transparent 45%)" }}
       >
-        <span className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full border-[18px] border-ink/10" aria-hidden="true" />
         <div className="relative flex items-start justify-between">
           <Logo className="h-10 w-auto" />
           <span className="font-poster text-2xl font-extrabold">Club</span>
         </div>
         <div className="relative">
-          <p className="text-[14px] font-medium opacity-60">Member</p>
+          <p className="t-label opacity-60">Member</p>
           <p className="font-poster text-[2rem] font-extrabold leading-none">American Adventure Club</p>
         </div>
       </div>
@@ -80,15 +79,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
         <Wrap className="space-y-24">
           {groups.map((group) => (
             <div key={group.program}>
-              <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-                <Title text={group.program} size="xl" className="text-ink" />
-                {group.notice && (
-                  <p className="t-lead-sm flex max-w-md gap-3 text-ink">
-                    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand ring-4 ring-brand/30" aria-hidden="true" />
-                    {group.notice}
-                  </p>
-                )}
-              </div>
+              <SectionHead title={group.program} lead={group.notice} />
               <ul className="mt-12 border-t-2 border-ink">
                 {group.items.map((item, i) => (
                   <Reveal as="li" key={item.title} delay={i * 60} className="group relative isolate border-b border-ink/12">
@@ -98,7 +89,7 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
                       <p className="t-body text-ink/80 lg:col-span-5">{item.text}</p>
                       <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end lg:text-right">
                         {item.timing && (
-                          <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx(item.timing !== "immediate" && "group-hover:bg-ink/10")}>
+                          <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx("transition-colors duration-500", item.timing === "immediate" ? "group-hover:bg-ink group-hover:text-brand" : "group-hover:bg-ink/10")}>
                             {item.timingLabel || (item.timing === "immediate" ? "Odmah" : "Na kraju")}
                           </Tag>
                         )}
@@ -128,8 +119,8 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
         </Wrap>
       </section>
 
-      {/* American Adventure Club */}
-      <section className="bg-white px-2 py-2 sm:px-4 sm:py-4">
+      {/* American Adventure Club (panel sedi na žutoj sekciji iznad) */}
+      <section className="join-t join-brand px-2 py-2 sm:px-4 sm:py-4">
         <div className="grid items-center gap-14 rounded-[2.5rem] bg-ink px-7 py-16 sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:grid-cols-2 lg:px-20">
           <ClubCard />
           <div className="text-white">

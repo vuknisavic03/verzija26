@@ -1,9 +1,10 @@
-// Offers.jsx — tri aktuelne pogodnosti. Desktop: paneli koji se šire na hover.
+// Offers.jsx — tri aktuelne pogodnosti, fotografije sa tamnim prelazom. Desktop: paneli koji se šire na hover.
 // Telefon: fotografske kartice koje se pri skrolu slažu jedna preko druge — prethodna se blago
 // smanji i zatamni dok je sledeća prekriva.
 import { useEffect, useRef, useState } from "react";
-import { Reveal, useReducedMotion } from "../motion";
-import { TLink, Tag, Title, Wrap, cx } from "../ui";
+import { useReducedMotion } from "../motion";
+import { Photo } from "../parallax";
+import { SectionHead, TLink, Tag, Wrap, cx } from "../ui";
 
 const OFFERS = [
   {
@@ -18,7 +19,8 @@ const OFFERS = [
     title: "Lifeguard za $300 manje",
     text: "Spasilački paket za $1.775 umesto $2.075, uz bonus do $500 ako ostaneš do kraja ugovora.",
     href: "/novosti/lifeguard-2027-satnice-lokacije-smestaj",
-    img: "/news/lifeguard-satnice.jpg",
+    photo: "posao-spasilac",
+    position: "50% 28%",
   },
   {
     tag: "Garancija",
@@ -88,22 +90,19 @@ export default function Offers({ onNavigate }) {
   return (
     <section className="site bg-white pb-24 sm:pb-32">
       <Wrap>
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-          <div className="max-w-3xl">
-            <Title text="Aktuelno za sezonu 2027" size="xl" className="text-ink" />
-            <Reveal delay={120}>
-              <p className="t-lead mt-6 max-w-[34rem] text-ink">Koristiš jednu pogodnost po prijavi, a izbor možeš da promeniš do konačnog obračuna.</p>
-            </Reveal>
-          </div>
-          <TLink href="/akcije" onClick={go("/akcije")} className="ln-static t-link text-ink">
-            Svi popusti
-          </TLink>
-        </div>
+        <SectionHead
+          title={["Aktuelno za", "sezonu 2027"]}
+          lead="Koristiš jednu pogodnost po prijavi, a izbor možeš da promeniš do konačnog obračuna."
+          link={
+            <TLink href="/akcije" onClick={go("/akcije")} className="ln-static t-link text-ink">
+              Svi popusti
+            </TLink>
+          }
+        />
 
         <ul ref={list} className="mt-12 flex flex-col gap-4 sm:mt-14 lg:h-[min(36rem,calc(100svh-7rem))] lg:min-h-[30rem] lg:flex-row lg:gap-3">
           {OFFERS.map((o, i) => {
             const on = active === i;
-            const first = i === 0;
             return (
               <li
                 key={o.title}
@@ -115,32 +114,25 @@ export default function Offers({ onNavigate }) {
                   on ? "lg:grow-[2.4]" : "lg:grow"
                 )}
               >
-                <div className="group relative isolate h-full origin-top overflow-hidden rounded-[2rem] bg-ink text-white shadow-[0_-18px_40px_-28px_rgb(35_31_32/0.55)] will-change-transform lg:shadow-none lg:will-change-auto">
+                <div className="group relative isolate h-full origin-top overflow-hidden rounded-[2rem] bg-ink sm:rounded-[2.5rem] text-white shadow-[0_-18px_40px_-28px_rgb(35_31_32/0.55)] will-change-transform lg:shadow-none lg:will-change-auto">
                   <div className="px-scope absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
                     <div className="px-img absolute inset-0" style={{ "--py": "8%", "--ps": 1.18 }}>
-                      <img
-                        src={o.img}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className={cx("h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "lg:scale-100" : "lg:scale-110")}
-                      />
+                      <div className={cx("h-full w-full transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "lg:scale-100" : "lg:scale-110")}>
+                        {o.photo ? (
+                          <Photo name={o.photo} alt="" sizes="(min-width: 1024px) 50vw, 92vw" className="h-full w-full object-cover" style={{ objectPosition: o.position }} />
+                        ) : (
+                          <img src={o.img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                        )}
+                      </div>
                     </div>
                   </div>
-                  {/* telefon: tamni prelaz odozdo, tekst je na dnu */}
-                  <span className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 to-ink/10 lg:hidden" aria-hidden="true" />
-                  {/* desktop: prva kartica žuta, ostale tamne */}
-                  <span
-                    className={cx(
-                      "absolute inset-0 -z-10 hidden transition-colors duration-700 lg:block",
-                      first ? (on ? "bg-brand/88" : "bg-brand/95") : on ? "bg-ink/62" : "bg-ink/80"
-                    )}
-                    aria-hidden="true"
-                  />
+                  {/* tamni prelaz odozdo (tekst je na dnu); sklopljen panel na desktopu je tamniji */}
+                  <span className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/50 to-ink/5" aria-hidden="true" />
+                  <span className={cx("absolute inset-0 -z-10 hidden bg-ink transition-opacity duration-700 lg:block", on ? "opacity-0" : "opacity-60")} aria-hidden="true" />
                   {/* zatamnjenje dok je kartica prekrivena sledećom (telefon) */}
                   <span className="pointer-events-none absolute inset-0 z-10 bg-ink opacity-[var(--shade,0)] lg:hidden" aria-hidden="true" />
-                  <a href={o.href} onClick={go(o.href)} className={cx("relative flex h-full flex-col justify-between p-7 sm:p-9", first && "lg:text-ink")}>
-                    <Tag tone="sun" className={cx("self-start transition-opacity duration-500", first && "lg:bg-ink lg:text-white", !on && "lg:opacity-0")}>
+                  <a href={o.href} onClick={go(o.href)} className="relative flex h-full flex-col justify-between p-7 sm:p-9">
+                    <Tag tone="sun" className={cx("self-start transition-opacity duration-500", !on && "lg:opacity-0")}>
                       {o.tag}
                     </Tag>
                     {/* Sklopljen panel (desktop): naslov uspravno, čita se odozdo nagore */}
@@ -156,7 +148,7 @@ export default function Offers({ onNavigate }) {
                     <div className={cx("transition-opacity duration-500", on ? "lg:opacity-100 lg:delay-200" : "lg:opacity-0")}>
                       <h3 className="font-poster text-[clamp(2.7rem,4.4vw,4.4rem)] font-extrabold leading-[0.95]">{o.title}</h3>
                       <div className={cx("transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]", on ? "lg:translate-y-0 lg:opacity-100" : "lg:translate-y-6 lg:opacity-0")}>
-                        <p className={cx("t-lead-sm mt-4 max-w-[26rem] text-white sm:mt-5", first && "lg:text-ink")}>{o.text}</p>
+                        <p className="t-lead-sm mt-4 max-w-[26rem] text-white sm:mt-5">{o.text}</p>
                         <span className="ln-static t-link mt-6 inline-block">Kako funkcioniše</span>
                       </div>
                     </div>

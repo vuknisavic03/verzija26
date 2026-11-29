@@ -63,7 +63,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
 
           {/* Istaknuta vest: noćni panel, slika levo */}
           {featured && (
-            <article className="group grid overflow-hidden rounded-[2.5rem] bg-ink text-white lg:grid-cols-12">
+            <article className="group grid overflow-hidden rounded-[2rem] bg-ink text-white sm:rounded-[2.5rem] lg:grid-cols-12">
               <a href={hrefOf(featured)} onClick={go(hrefOf(featured))} tabIndex={-1} aria-hidden="true" className="px-scope block overflow-hidden lg:col-span-7">
                 <div className="px-img h-full" style={{ "--py": "5%", "--ps": 1.1 }}>
                   <NewsImage eager src={featured.image} theme={featured.theme} alt="" className="aspect-[16/10] h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
@@ -98,7 +98,7 @@ export default function NewsPage({ items: itemsProp, initialQuery = "", onNaviga
                   </CircleReveal>
                   <div className="mt-5 px-1">
                     <Meta item={item} />
-                    <h3 className="mt-4 text-[1.3rem] font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-[1.4rem]">
+                    <h3 className="font-poster mt-4 text-[clamp(1.6rem,2.1vw,2rem)] font-bold leading-[1.02] text-ink">
                       <a href={hrefOf(item)} onClick={go(hrefOf(item))} className="ln">
                         {tr(item.title)}
                       </a>
