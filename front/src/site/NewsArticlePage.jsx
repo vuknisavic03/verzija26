@@ -7,7 +7,7 @@ import { getNews } from "../data/newsStore";
 import { renderInline, blockOf } from "../components/richText";
 import ClosingCta from "./ClosingCta";
 import { useReducedMotion, useScrollProgress, SplitReveal } from "./motion";
-import { ArrowIcon, Btn, Tag, Wrap } from "./ui";
+import { ArrowIcon, Btn, Tag, Wrap, cx } from "./ui";
 
 // „Nazad na vesti" po jeziku (kratko, drži se ovde).
 const BACK_LABEL = {
@@ -86,7 +86,7 @@ export default function NewsArticlePage({ slug, items: itemsProp, onNavigate = (
         </div>
       </div>
 
-      <div className="mx-auto mt-16 max-w-[44rem] space-y-6 px-5 text-[18px] leading-[1.75] text-ink sm:px-8">
+      <div className={cx("mx-auto mt-16 max-w-[44rem] space-y-6 px-5 text-[18px] leading-[1.75] text-ink sm:px-8", related.length === 0 && "pb-20 sm:pb-28")}>
         {paragraphs.map((p, i) => {
           const [kind, text] = blockOf(p);
           if (kind === "h1") return <h2 key={i} className="font-poster pt-8 text-[2.6rem] font-extrabold leading-[0.95] text-ink">{renderInline(text)}</h2>;

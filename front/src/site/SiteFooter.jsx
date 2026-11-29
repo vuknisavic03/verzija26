@@ -1,5 +1,7 @@
 // SiteFooter.jsx — noć posle smene: veliki broj telefona, mape sajta, a na dnu natpis
 // „American Adventure" koji izranja dok stižeš do kraja strane.
+// Futer je tamna kartica sa istim marginama kao ostale kartice. Kad strana završava završnim pozivom
+// (ClosingCta, data-cta-end), futer se nastavlja na njega bez šava (pravila u index.css: .site-footer*).
 import Logo from "../components/Logo";
 import { useTranslation } from "../i18n/LanguageContext";
 import defaultNavItems from "../data/navItems";
@@ -65,8 +67,9 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
   const colLink = "ln text-[16px] text-white/85 hover:text-white";
 
   return (
-    <footer className="site relative isolate overflow-hidden bg-ink text-white">
-      <Wrap className="pt-20 sm:pt-28">
+    <footer className="site site-footer bg-white px-2 pb-2 pt-2 sm:px-4 sm:pb-4 sm:pt-4">
+      <div className="site-footer-card relative isolate overflow-hidden bg-ink text-white">
+      <Wrap className="site-footer-top">
         {/* Najkraći put do nas */}
         <div className="grid gap-10 border-b border-white/12 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -163,8 +166,8 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
       </Wrap>
 
       {/* Natpis izranja odozdo dok stižeš do kraja strane */}
-      <div className="px-scope relative mt-6 h-[30vw] overflow-hidden" aria-hidden="true">
-        <p className="px-rise font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[12.4vw] font-black leading-[0.86] tracking-[-0.02em] text-white">American Adventure</p>
+      <div className="px-scope relative mt-6 h-[28vw] overflow-hidden" aria-hidden="true">
+        <p className="px-rise font-poster absolute inset-x-0 bottom-[0.05em] select-none whitespace-nowrap text-center text-[11.6vw] font-black leading-[0.86] tracking-[-0.02em] text-white">American Adventure</p>
       </div>
 
       <div className="relative bg-ink">
@@ -173,6 +176,7 @@ export default function SiteFooter({ navItems = defaultNavItems, programs = prog
             © {year} American Adventure DOO. {t("footer.rights")}
           </p>
         </Wrap>
+      </div>
       </div>
     </footer>
   );

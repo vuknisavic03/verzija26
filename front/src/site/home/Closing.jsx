@@ -7,11 +7,12 @@ import { Marquee, Reveal } from "../motion";
 import { APPLY, Btn, Fold, PlusSun, TLink, Title, Wrap, cx } from "../ui";
 import { ParallaxPhoto } from "../parallax";
 
-/** Nisi student? — žuta traka sa programima koja klizi. */
+/** Nisi student? — žuta kartica sa programima koji klize (odmah ispod kartice sa iskustvima). */
 export function ProgramsStrip({ onNavigate }) {
   const { t } = useTranslation();
   return (
-    <section className="site overflow-hidden bg-brand py-16 text-ink sm:py-20">
+    <section className="site bg-white px-2 sm:px-4">
+      <div className="overflow-hidden rounded-[2.5rem] bg-brand py-16 text-ink sm:rounded-[3.5rem] sm:py-20">
       <Marquee speed={60}>
         {programItems.map((p) => (
           <span key={p.href} className="flex items-center">
@@ -36,6 +37,7 @@ export function ProgramsStrip({ onNavigate }) {
           Svi programi i usluge
         </Btn>
       </Wrap>
+      </div>
     </section>
   );
 }

@@ -148,8 +148,9 @@ export default function CooperationPage({
         </Wrap>
       </section>
 
-      {/* 2. Brand ambasadori */}
-      <section id="brand-ambasadori" className={cx(section, "bg-brand text-ink")}>
+      {/* 2. Brand ambasadori: žuta kartica, a odmah ispod nje tamna kartica franšize */}
+      <section id="brand-ambasadori" className="scroll-mt-24 bg-white px-2 pb-2 sm:px-4 sm:pb-4">
+        <div className="rounded-[2.5rem] bg-brand py-20 text-ink sm:rounded-[3.5rem] sm:py-28">
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Title text={tx("coop.ambTitle", "Postani Brand Ambasador")} size="lg" />
@@ -175,10 +176,11 @@ export default function CooperationPage({
             </ul>
           </div>
         </Wrap>
+        </div>
       </section>
 
-      {/* 3. Franšiza: tamni panel koji sedi na žutoj sekciji iznad */}
-      <section id="fransiza" className="join-t join-brand scroll-mt-24 px-2 py-2 sm:px-4 sm:py-4">
+      {/* 3. Franšiza: tamna kartica */}
+      <section id="fransiza" className="scroll-mt-24 bg-white px-2 sm:px-4">
         <div className="grain relative isolate rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>

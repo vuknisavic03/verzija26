@@ -104,8 +104,9 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
         </Wrap>
       </section>
 
-      {/* Razlozi za raniju prijavu */}
-      <section className="bg-brand py-20 text-ink sm:py-28">
+      {/* Razlozi za raniju prijavu: žuta kartica, a odmah ispod nje Club kartica (isti razmak kao između ostalih kartica) */}
+      <section className="bg-white px-2 pb-2 sm:px-4 sm:pb-4">
+        <div className="rounded-[2.5rem] bg-brand py-20 text-ink sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
           <Title text={t("disc.reasonsTitle")} size="xl" className="max-w-4xl" />
           <ol className="mt-14 grid gap-x-16 sm:grid-cols-2">
@@ -117,10 +118,11 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
             ))}
           </ol>
         </Wrap>
+        </div>
       </section>
 
-      {/* American Adventure Club (panel sedi na žutoj sekciji iznad) */}
-      <section className="join-t join-brand px-2 py-2 sm:px-4 sm:py-4">
+      {/* American Adventure Club */}
+      <section className="bg-white px-2 sm:px-4">
         <div className="grid items-center gap-14 rounded-[2.5rem] bg-ink px-7 py-16 sm:rounded-[3.5rem] sm:px-12 sm:py-20 lg:grid-cols-2 lg:px-20">
           <ClubCard />
           <div className="text-white">

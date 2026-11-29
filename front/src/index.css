@@ -436,36 +436,39 @@ html:has(.site) .chat-panel .chat-title {
   letter-spacing: 0.01em;
 }
 
-/* Spoj panela sa sekcijom u boji ispod: donji pojas pozadine (iza zaobljenih uglova i bočnih margina)
-   je boje sledeće sekcije, pa panel „sedi" na njoj umesto belih uglova. */
-@layer components {
-  .join-b {
-    --join: 3rem;
-    background-color: #fff;
-    background-image: linear-gradient(to bottom, transparent calc(100% - var(--join)), var(--join-c, #fff) calc(100% - var(--join)));
+/* Futer je tamna kartica sa istim marginama kao ostale kartice. Kad strana završava završnim pozivom
+   (ClosingCta, [data-cta-end]), poziv je gornji deo iste kartice: futer kreće bez razmaka i bez gornjeg
+   zaobljenja, a tanka linija deli poziv od kontakata. Van slojeva, da ima prednost nad pomoćnim klasama. */
+.site-footer-card {
+  border-radius: 2.5rem;
+}
+.site-footer-top {
+  padding-top: 5rem;
+}
+@media (min-width: 640px) {
+  .site-footer-card {
+    border-radius: 3.5rem;
   }
-  @media (min-width: 640px) {
-    .join-b {
-      --join: 4.5rem;
-    }
+  .site-footer-top {
+    padding-top: 7rem;
   }
-  /* isto, ali gornji pojas: panel ispod sekcije u boji */
-  .join-t {
-    --join: 3rem;
-    background-color: #fff;
-    background-image: linear-gradient(to bottom, var(--join-c, #fff) var(--join), transparent var(--join));
-  }
-  @media (min-width: 640px) {
-    .join-t {
-      --join: 4.5rem;
-    }
-  }
-  .join-brand {
-    --join-c: var(--color-brand);
-  }
-  .join-ink {
-    --join-c: var(--color-ink);
-  }
+}
+main:has([data-cta-end]) + .site-footer {
+  padding-top: 0;
+}
+main:has([data-cta-end]) + .site-footer .site-footer-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+main:has([data-cta-end]) + .site-footer .site-footer-top {
+  padding-top: 0;
+}
+main:has([data-cta-end]) + .site-footer .site-footer-top::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 3.5rem;
+  background: rgb(255 255 255 / 0.12);
 }
 
 /* Dok je mobilni meni otvoren, lepljivo dugme za prijavu se sklanja. */

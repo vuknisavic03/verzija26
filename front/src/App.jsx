@@ -136,7 +136,8 @@ function writeAdminSession(on) {
 function NotFound({ onNavigate }) {
   const go = (href) => (e) => onNavigate(e, href);
   return (
-    <section className="site relative isolate overflow-hidden bg-brand">
+    <section className="site bg-white px-2 pt-2 sm:px-4 sm:pt-4">
+      <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-brand sm:rounded-[3.5rem]">
       <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-36 sm:px-8 sm:pb-32 sm:pt-44 lg:px-12">
         <p className="t-label text-ink/70">Greška 404</p>
         <SplitReveal as="h1" immediate text="Ova strana ne postoji" className="font-poster mt-4 max-w-[12ch] text-[clamp(3.6rem,11vw,10rem)] font-black leading-[0.82] text-ink" />
@@ -149,6 +150,7 @@ function NotFound({ onNavigate }) {
             Pogledaj programe
           </a>
         </div>
+      </div>
       </div>
     </section>
   );

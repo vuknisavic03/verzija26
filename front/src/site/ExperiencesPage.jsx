@@ -159,7 +159,7 @@ export function UsaHighlights({ onNavigate = () => {} }) {
   const facts = activeTab === "facts";
 
   return (
-    <section className="bg-white px-2 pb-2 sm:px-4 sm:pb-4">
+    <section className="bg-white px-2 sm:px-4">
       <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <Wrap>
           <div className="flex flex-wrap items-end justify-between gap-8">

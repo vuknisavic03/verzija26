@@ -23,8 +23,9 @@ export function WorkChapter() {
       }
       // Beli natpis. Telefon i tablet: na nebu, ispred kule. Desktop: iza stepenica kule (vidi se kroz ogradu).
       // Fotografija iza natpisa je blago zatamnjena (telefon odozgo, desktop sleva), kula ispred ostaje svetla.
-      bigClassName="flex flex-col left-[6%] top-[8%] text-white text-[clamp(4.6rem,min(24vw,16svh),9rem)] [text-shadow:0_2px_30px_rgb(35_31_32/0.3)] lg:left-[4%] lg:top-[29%] lg:text-[clamp(5rem,min(15vw,26svh),17rem)]"
-      veil="bg-[linear-gradient(180deg,rgb(35_31_32/0.55)_0%,rgb(35_31_32/0.3)_30%,transparent_52%)] lg:bg-[linear-gradient(90deg,rgb(35_31_32/0.6)_0%,rgb(35_31_32/0.34)_32%,rgb(35_31_32/0.08)_52%,transparent_64%)]"
+      // Natpis počinje dovoljno daleko od ugla (gornja ivica i zaobljenje): telefon ~12 %, tablet ~13 % visine kartice.
+      bigClassName="flex flex-col left-[8%] top-[16%] text-white text-[clamp(4.3rem,min(22vw,15svh),9rem)] [text-shadow:0_2px_30px_rgb(35_31_32/0.3)] sm:left-[7%] sm:top-[17%] lg:left-[4%] lg:top-[29%] lg:text-[clamp(5rem,min(15vw,26svh),17rem)]"
+      veil="bg-[linear-gradient(180deg,rgb(35_31_32/0.5)_0%,rgb(35_31_32/0.34)_34%,transparent_60%)] lg:bg-[linear-gradient(90deg,rgb(35_31_32/0.6)_0%,rgb(35_31_32/0.34)_32%,rgb(35_31_32/0.08)_52%,transparent_64%)]"
       fgClassName="hidden lg:block"
     />
   );
@@ -48,7 +49,8 @@ export function TravelChapter() {
       line="Putovanje posle sezone"
       lineClassName="text-white"
       shade
-      join="brand"
+      // ispod kartice beli razmak pre žute sekcije: kartica ne „ulazi" u sledeću sekciju
+      className="pb-16 pt-2 sm:pb-24 sm:pt-4"
     />
   );
 }

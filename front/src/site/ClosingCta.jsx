@@ -1,5 +1,7 @@
 // ClosingCta.jsx — završni poziv na prijavu, isti na svim javnim stranama.
 // Menhetn u zalazak: fotografija klizi sporije od strane, a natpis i akcija stoje na tamnom obrisu grada.
+// Poziv je gornji deo iste tamne kartice kao futer: fotografija se pri dnu pretapa u tamnu boju futera,
+// pa poziv i futer izgledaju kao jedna celina (bez šava). Zato poziv nema donji razmak ni donje zaobljenje.
 import { Photo } from "./parallax";
 import { PHOTOS } from "./photos";
 import { APPLY, Btn, Title, Wrap } from "./ui";
@@ -13,15 +15,16 @@ export default function ClosingCta({
   id,
 }) {
   return (
-    <section id={id} className="site join-b join-ink scroll-mt-24 px-2 pb-2 pt-2 sm:px-4 sm:pb-4">
+    <section id={id} data-cta-end className="site scroll-mt-24 bg-white px-2 pt-2 sm:px-4 sm:pt-4">
       <div
-        className="px-scope relative isolate flex min-h-[min(94svh,54rem)] flex-col justify-end overflow-hidden rounded-[2.5rem] text-white sm:min-h-[min(100svh,58rem)] sm:rounded-[3.5rem]"
+        className="px-scope relative isolate flex min-h-[min(94svh,54rem)] flex-col justify-end overflow-hidden rounded-t-[2.5rem] text-white sm:min-h-[min(100svh,58rem)] sm:rounded-t-[3.5rem]"
         style={{ backgroundColor: PHOTOS["grad-zalazak"].color }}
       >
         <div className="px-img absolute inset-0 -z-10" style={{ "--py": "9%", "--ps": 1.22 }}>
           <Photo name="grad-zalazak" sizes="100vw" alt="" className="h-full w-full object-cover" style={{ objectPosition: "40% 58%" }} />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[72%] bg-linear-to-t from-ink via-ink/80 to-transparent" aria-hidden="true" />
+        {/* pretapanje u boju futera: poslednjih ~18 % je čista tamna boja */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[74%] bg-[linear-gradient(to_top,var(--color-ink)_0%,var(--color-ink)_18%,rgb(35_31_32/0.8)_48%,transparent_100%)]" aria-hidden="true" />
         <Wrap className="pb-10 pt-[38svh] sm:pb-14 lg:pb-16">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <Title text={title} size="xxl" className="max-w-[13ch] lg:col-span-7" />

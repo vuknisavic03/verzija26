@@ -31,7 +31,7 @@ export default function Voices({ onNavigate }) {
   return (
     <section
       ref={ref}
-      className="site join-b join-brand px-2 [--join:2.5rem] sm:px-4 sm:[--join:3.5rem]"
+      className="site bg-white px-2 pb-2 sm:px-4 sm:pb-4"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
