@@ -85,7 +85,7 @@ export default function Destinations({ onNavigate }) {
       <div>
         <Title text={["Radiš tamo", "gde drugi", "letuju"]} size="xl" className="text-ink" />
         <Reveal delay={120}>
-          <p className="t-lead mt-7 max-w-[26rem] text-ink">
+          <p className="section-lead mt-7 max-w-[26rem] text-ink">
             Letovališta, ostrva i zabavni parkovi, gde leti fali ljudi.
           </p>
         </Reveal>

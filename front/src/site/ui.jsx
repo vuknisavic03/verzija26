@@ -88,20 +88,18 @@ export function Title({ as = "h2", text, className = "", size = "xl", delay = 0,
 }
 
 /**
- * Zaglavlje sekcije, isto na celom sajtu: naslov levo, uvod (t-lead) i link desno, poravnati po dnu.
- * Na telefonu uvod ide ispod naslova. tone="dark" na tamnoj podlozi.
+ * Zaglavlje sekcije, isto na celom sajtu: naslov, ispod njega uvod (section-lead, krupnije od t-lead) i link,
+ * sve levo poravnato. Kratak uvod u desnom uglu je izgledao kao zalutao potpis. tone="dark" na tamnoj podlozi.
  */
 export function SectionHead({ title, size = "xl", lead, link, tone = "light", className = "" }) {
   const dark = tone === "dark";
   return (
-    <div className={cx("grid gap-6 sm:gap-7 lg:grid-cols-12 lg:items-end lg:gap-10", className)}>
-      <Title text={title} size={size} className={cx("lg:col-span-7", dark ? "text-white" : "text-ink")} />
+    <div className={className}>
+      <Title text={title} size={size} className={cx("max-w-[46rem]", dark ? "text-white" : "text-ink")} />
       {(lead || link) && (
-        <Reveal delay={140} className="lg:col-span-5 lg:pb-2">
-          <div className="max-w-[30rem] lg:ml-auto">
-            {lead && <p className={cx("t-lead", dark ? "text-white" : "text-ink")}>{lead}</p>}
-            {link && <div className={lead ? "mt-5" : ""}>{link}</div>}
-          </div>
+        <Reveal delay={140} className="mt-6 sm:mt-7">
+          {lead && <p className={cx("section-lead max-w-[36rem]", dark ? "text-white" : "text-ink")}>{lead}</p>}
+          {link && <div className={lead ? "mt-6" : ""}>{link}</div>}
         </Reveal>
       )}
     </div>

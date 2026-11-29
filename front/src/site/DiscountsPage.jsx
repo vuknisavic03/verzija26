@@ -106,22 +106,25 @@ export default function DiscountsPage({ groups = defaultGroups, reasons = defaul
                   return (
                     <li key={item.title} className="group relative isolate border-b border-ink/12">
                       <span className="absolute inset-y-0 left-0 -z-10 w-0 bg-brand transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" aria-hidden="true" />
-                      <div className="grid gap-3 px-1 py-7 sm:grid-cols-[1fr_auto] sm:gap-x-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-4">
-                        <h3 className="font-poster text-[clamp(2rem,3vw,2.8rem)] font-extrabold leading-[0.95] text-ink lg:col-span-4">{item.title}</h3>
-                        <p className="t-body max-w-[34rem] text-ink/80 sm:col-start-1 lg:col-span-5 lg:col-start-auto">{short.text || item.text}</p>
-                        <div className="flex items-center gap-4 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:flex-col sm:items-end sm:justify-center sm:text-right lg:col-span-3 lg:col-start-auto lg:row-span-1 lg:row-start-auto">
-                          {short.value && !item.title.includes(short.value) && (
-                            <p className="font-poster text-[clamp(2.4rem,3.4vw,3.2rem)] font-black leading-none text-ink tabular-nums">
-                              {short.value}
-                              {short.unit && <span className="t-label ml-2 text-ink/70">{short.unit}</span>}
-                            </p>
-                          )}
+                      {/* Naziv i kada se obračunava levo, opis u sredini, iznos desno — iznosi su poravnati udesno, jedan ispod drugog. */}
+                      <div className="grid gap-x-10 gap-y-3 px-1 py-7 sm:grid-cols-[1fr_auto] lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-4">
+                        <div className="lg:col-span-4">
+                          <h3 className="font-poster text-[clamp(2rem,3vw,2.8rem)] font-extrabold leading-[0.95] text-ink">{item.title}</h3>
                           {item.timing && (
-                            <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx("whitespace-nowrap transition-colors duration-500", item.timing === "immediate" ? "group-hover:bg-ink group-hover:text-brand" : "group-hover:bg-ink/10")}>
-                              {whenOf(item)}
-                            </Tag>
+                            <div className="mt-3">
+                              <Tag tone={item.timing === "immediate" ? "sun" : "soft"} className={cx("whitespace-nowrap transition-colors duration-500", item.timing === "immediate" ? "group-hover:bg-ink group-hover:text-brand" : "group-hover:bg-ink/10")}>
+                                {whenOf(item)}
+                              </Tag>
+                            </div>
                           )}
                         </div>
+                        <p className="t-body max-w-[34rem] text-ink/80 sm:col-start-1 lg:col-span-5 lg:col-start-auto">{short.text || item.text}</p>
+                        {short.value && !item.title.includes(short.value) && (
+                          <p className="text-ink sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:self-center sm:text-right lg:col-span-3 lg:col-start-auto lg:row-span-1 lg:row-start-auto">
+                            <span className="font-poster block text-[clamp(2.6rem,3.6vw,3.4rem)] font-black leading-none tabular-nums">{short.value}</span>
+                            {short.unit && <span className="t-label mt-1.5 block text-ink/70">{short.unit}</span>}
+                          </p>
+                        )}
                       </div>
                     </li>
                   );

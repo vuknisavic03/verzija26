@@ -2,7 +2,7 @@
 // krupno, šta dobijaš, fotografija sa paralaksom i prijava. Ostali paketi su na strani programa.
 // Ispod bloka: šta je u ceni, a šta se plaća posebno.
 import { CountUp, Stagger } from "../motion";
-import { APPLY, Btn, CheckMark, SectionHead, TLink, Tag, Wrap } from "../ui";
+import { APPLY, Btn, CheckMark, SectionHead, TLink, Wrap } from "../ui";
 import { ParallaxPhoto } from "../parallax";
 
 const FULL = {
@@ -26,10 +26,7 @@ export default function Pricing({ onNavigate }) {
           <div className="grid lg:grid-cols-12">
             <div className="flex flex-col px-6 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10 lg:col-span-7 lg:px-12 lg:pb-12 lg:pt-12">
               <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <h3 className="font-poster text-[clamp(3.6rem,10vw,8.4rem)] font-black leading-[0.82] tracking-[-0.015em]">{FULL.name}</h3>
-                  <Tag tone="ink">Najčešći izbor</Tag>
-                </div>
+                <h3 className="font-poster text-[clamp(3.6rem,10vw,8.4rem)] font-black leading-[0.82] tracking-[-0.015em]">{FULL.name}</h3>
                 <p className="flex items-baseline gap-2.5">
                   <span className="t-label text-ink/70">od</span>
                   <span className="font-poster text-[clamp(3rem,7.4vw,6.4rem)] font-black leading-[0.9] tracking-[-0.015em] tabular-nums">

@@ -53,7 +53,7 @@ export function Faq({ onNavigate, items = SWT_FAQS.slice(0, 6), title = "Pitanja
             <div className="lg:sticky lg:top-32">
               <Title text={title} size="xl" className="text-ink" />
               <Reveal delay={120}>
-                <p className="t-lead mt-7 max-w-[24rem] text-ink">
+                <p className="section-lead mt-7 max-w-[24rem] text-ink">
                   Nisi našao odgovor? Pozovi{" "}
                   <a href="tel:+381641072004" className="ln-static whitespace-nowrap font-bold text-ink">
                     064 107 2004

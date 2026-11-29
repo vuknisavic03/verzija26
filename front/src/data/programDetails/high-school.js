@@ -11,7 +11,7 @@ export default {
   ],
   "sections": [
     {
-      "title": "✅ Mogućnost odabira škola u svim saveznim državama, regijama",
+      "title": "Mogućnost odabira škola u svim saveznim državama, regijama",
       "blocks": [
         "(na ekskurziciji sa host porodicom u Majamiju)"
       ]

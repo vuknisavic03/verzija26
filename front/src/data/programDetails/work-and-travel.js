@@ -624,7 +624,7 @@ export default {
         "Ukoliko odete u medicinsku ustanovu sa kojom Vaša osiguravajuća kuća nema direktnu saradnju, moraćete da platite celokupni trošak lečenja. U ovom slučaju, obavezno uzmite račun kako biste mogli da dobijete refundaciju od osiguravajuće kuće.",
         "Ponesite sa sobom brošuru o osiguranju koju ste dobili u agenciji, prilikom davanja medicinskog tretmana trebaće Vam informacije o osiguravajućoj kući.",
         "Osiguranje često pokriva lečenje do određenog iznosa tako da ostatak troškova sami morate da snosite. Isto tako, veoma često postoji i učešće sa Vaše strane tzv DEDUCTABLE, u plaćanju troškova lečenja iako imate zdravstveno osiguranje. Obično je to učešće 50$ ili 100$ sve u zavisnoti od Vaše polise.",
-        "Za kraj, zato je uvek BOLJE SPREČITI NEGO LEČITI 🙂 Čuvajte se i ne izlažite rizičnim i opasnim situacijama po Vaše zdravlje."
+        "Za kraj, zato je uvek BOLJE SPREČITI NEGO LEČITI. Čuvajte se i ne izlažite rizičnim i opasnim situacijama po Vaše zdravlje."
       ]
     },
     {

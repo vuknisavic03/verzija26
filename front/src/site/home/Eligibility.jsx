@@ -23,6 +23,15 @@ function DrawCheck({ className = "h-4 w-4", delay = 0 }) {
   );
 }
 
+/** Krstić za odgovor „Ne" — isti potez kao štikla (bez znaka iz fonta, koji se na nekim sistemima crta kao emoji). */
+function DrawCross({ className = "h-3.5 w-3.5" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" className={className} aria-hidden="true">
+      <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+    </svg>
+  );
+}
+
 /** Pečat kojim se karta overi: dvostruki krug, natpis u krugu i velika štikla, sa „istrošenim" mastilom. */
 function Stamp({ className = "" }) {
   return (
@@ -240,7 +249,7 @@ export default function Eligibility({ onNavigate }) {
                           style={ok ? { animationDelay: `${680 + i * 120}ms` } : undefined}
                           aria-hidden="true"
                         >
-                          {v === true ? <DrawCheck delay={ok ? 0 : 120} /> : v === false ? "✕" : i + 1}
+                          {v === true ? <DrawCheck delay={ok ? 0 : 120} /> : v === false ? <DrawCross /> : i + 1}
                         </span>
                         <span className={cx("t-lead-sm", v === undefined && !current ? "text-white/55" : "text-white")}>{x.short}</span>
                       </button>

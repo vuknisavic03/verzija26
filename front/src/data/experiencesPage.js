@@ -233,8 +233,8 @@ const experiencesPage = [
     },
     "employerRating": "Pozitivno",
     "employerNote": {
-      "SR": "Ja sam radila kao server u jednom restoran-klubu. Bukvalno živiš od tipsa koji je jako veliki. Radiš puno ali vredi…i jako te cene ukoliko si dobar radnik. Server je kao konobar u Srbiji i mogućnosti za zaradu su jako velike. Za one komunikativnije ovo je posao koji je super i doneće vam mnogo zabave. 🙂",
-      "EN": "I worked as a server in a restaurant-club. You literally live off a tip that is very big. You work a lot but it is worth a lot if you are a good worker. Server is like a waiter in Serbia and the earning opportunities are very great. For those who are more communicative, this is a job that is great and will bring you a lot of fun. 🙂"
+      "SR": "Ja sam radila kao server u jednom restoran-klubu. Bukvalno živiš od tipsa koji je jako veliki. Radiš puno ali vredi…i jako te cene ukoliko si dobar radnik. Server je kao konobar u Srbiji i mogućnosti za zaradu su jako velike. Za one komunikativnije ovo je posao koji je super i doneće vam mnogo zabave.",
+      "EN": "I worked as a server in a restaurant-club. You literally live off a tip that is very big. You work a lot but it is worth a lot if you are a good worker. Server is like a waiter in Serbia and the earning opportunities are very great. For those who are more communicative, this is a job that is great and will bring you a lot of fun."
     },
     "wage": "$4,95",
     "hours": "60",
@@ -1012,8 +1012,8 @@ const experiencesPage = [
     "image": "https://workandtravel.rs/wp-content/uploads/2016/11/Bethany-Beach-Delaware-2.jpg",
     "agencyRating": "Pozitivno",
     "quote": {
-      "SR": "Izuzetno pozitivno iskustvo. Prijavila sam se za program krajem marta i sve je na vreme odradjeno tako da sam prvog juna već počela da radim. 🙂 Sad već prikupljam papire za sledeću godinu, pa ponovo sa istom agencijom.",
-      "EN": "Extremely positive experience. I applied for the program at the end of March and everything was done on time, so I already started working on the first of June. 🙂 I am already collecting papers for next year, and again with the same agency."
+      "SR": "Izuzetno pozitivno iskustvo. Prijavila sam se za program krajem marta i sve je na vreme odradjeno tako da sam prvog juna već počela da radim. Sad već prikupljam papire za sledeću godinu, pa ponovo sa istom agencijom.",
+      "EN": "Extremely positive experience. I applied for the program at the end of March and everything was done on time, so I already started working on the first of June. I am already collecting papers for next year, and again with the same agency."
     },
     "extraJobRating": "Neutralno",
     "extraJob": {
